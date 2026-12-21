@@ -54,8 +54,9 @@ public GitHub repo.
   Streamlit tries to replay it and crashes. Models are cached one at a time (`c_run_one`) and the
   progress bar is updated between them.
 - After changing `core.py`, restart the Streamlit server: the running app can keep the old version.
-  The same happens on Streamlit Cloud: after pushing a `core.py` change, the live app must be rebooted
-  (Manage app → ⋮ → Reboot app), or it crashes with an AttributeError on `core.`.
+  The same happens on Streamlit Cloud: after pushing a change to `core.py`, `i18n.py` or `report.py` (any
+  module `app.py` imports), the live app must be rebooted (Manage app → ⋮ → Reboot app), or it crashes
+  (e.g. an AttributeError on `core.`, or a missing text key). Only `app.py`-only changes reload by themselves.
 - When days are added up into weeks/months, incomplete first/last periods are dropped
   (`prepare_series`): a "week" holding 1 day looks like a slump and skews everything downstream.
 - On/off switches with translated labels use `stable_toggle(...)` (same reason as `stable(...)`).

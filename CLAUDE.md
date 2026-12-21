@@ -24,7 +24,8 @@ public GitHub repo.
   LightGBM per series and global, lasting-change detection, "ignore anomalies" switch, portfolio KPIs,
   ABC-XYZ grid (ABC by forecast value, XYZ by benchmark error), Total row, Method tab with book credit.
 - Languages: English and Italian with a switch. Default theme: light.
-- Footer: "Built by Francesco Calore" + LinkedIn + GitHub (set at the top of `app.py`).
+- Footer: "✨ Vibe coded by Francesco Calore using Claude Code" (same English text in both languages, key
+  `footer_credit`) + LinkedIn + GitHub (set at the top of `app.py`). The Excel report keeps its "Built by" row.
 
 ## How the code is organised
 - `app.py`: the screens (Streamlit UI). No modelling logic here.

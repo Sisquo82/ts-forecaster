@@ -9,7 +9,9 @@ _T = {
     "title": ("📈 Time Series Analyzer & Forecaster", "📈 Analisi e Previsione di Serie Temporali"),
     "subtitle": ("Upload your business data, discover its patterns, spot anomalies and forecast what comes next.",
                  "Carica i tuoi dati aziendali, scopri i loro andamenti, individua le anomalie e prevedi il futuro."),
-    "built_by": ("Built by", "Realizzato da"),
+    "built_by": ("Built by", "Realizzato da"),  # Excel report only
+    # App footer: the same English text in both languages, by choice
+    "footer_credit": ("✨ Vibe coded by {name} using Claude Code", "✨ Vibe coded by {name} using Claude Code"),
     "welcome": ("👈 Upload a CSV or Excel file in the sidebar, or try the sample dataset to start.",
                 "👈 Carica un file CSV o Excel nella barra laterale, oppure prova i dati di esempio."),
     "welcome_format": (

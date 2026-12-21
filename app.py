@@ -165,7 +165,7 @@ def footer():
     st.divider()
     st.markdown(
         f"<div style='text-align:center;color:#6b7280;font-size:0.9rem;padding-bottom:0.5rem'>"
-        f"{t('built_by')} <b>{AUTHOR_NAME}</b>{' · ' + links if links else ''}</div>",
+        f"{t('footer_credit', name=f'<b>{AUTHOR_NAME}</b>')}{' · ' + links if links else ''}</div>",
         unsafe_allow_html=True,
     )
 

@@ -180,6 +180,11 @@ _T = {
                   "({low_v}).",
                   "Una **stagionalità {cycle} {w}**: punto più alto **{top}** ({top_v} rispetto alla tendenza), più "
                   "basso **{low}** ({low_v})."),
+    # Hourly data: the season's positions are clock times, so "at 19:00" / "alle 19:00"
+    "fi_season_h": ("A **{w} {cycle} pattern**: highest at **{top}** ({top_v} vs. trend), lowest at **{low}** "
+                    "({low_v}).",
+                    "Una **stagionalità {cycle} {w}**: punto più alto alle **{top}** ({top_v} rispetto alla "
+                    "tendenza), più basso alle **{low}** ({low_v})."),
     "fi_extra_cycle": ("There is also a **{cycle} cycle** in the data (e.g. busy and quiet seasons).",
                        "Nei dati c'è anche un **ciclo {cycle}** (es. stagioni intense e tranquille)."),
     "fi_forecastability": ("Forecastability: **{label}**. A simple average is off by about **{e}**; demand type: "
@@ -312,6 +317,10 @@ _T = {
                        "**lowest** is **{low}** ({low_v}).",
                        "In genere il punto **più alto** della stagione è **{top}** ({top_v} rispetto alla "
                        "tendenza) e il **più basso** è **{low}** ({low_v})."),
+    "p_profile_text_h": ("Typically the **highest** point of the day is at **{top}** ({top_v} vs. trend) and the "
+                         "**lowest** at **{low}** ({low_v}).",
+                         "In genere il punto **più alto** della giornata è alle **{top}** ({top_v} rispetto alla "
+                         "tendenza) e il **più basso** alle **{low}** ({low_v})."),
     "p_stationarity": ("Is the series stable over time? (stationarity)",
                        "La serie è stabile nel tempo? (stazionarietà)"),
     "p_stationary": ("**Looks stationary** (ADF test p-value = {p}). The series wobbles around a stable average, "
@@ -468,6 +477,24 @@ _T = {
                         "note si possono aggiungere come fattori esterni."),
 
     # --- Forecast ----------------------------------------------------------------
+    # Hourly data: unusual hours grouped into events
+    "a_events": ("Events found", "Eventi trovati"),
+    "a_events_help": ("Unusual hours at most {gap} hours apart, all going the same way (all spikes or all drops), "
+                      "count as one event.",
+                      "Le ore insolite distanti al massimo {gap} ore, tutte nella stessa direzione (tutti picchi o "
+                      "tutti cali), contano come un solo evento."),
+    "a_hours": ("Unusual hours", "Ore insolite"),
+    "a_share_hours": ("Share of all hours", "Quota sul totale delle ore"),
+    "a_events_caption": ("One row per event: back-to-back unusual hours (a heatwave afternoon, an outage) are "
+                         "grouped. The peak is the most unusual hour.",
+                         "Una riga per evento: le ore insolite consecutive (un pomeriggio di caldo, un guasto) sono "
+                         "raggruppate. Il picco è l'ora più insolita."),
+    "col_start": ("Start", "Inizio"),
+    "col_end": ("End", "Fine"),
+    "col_hours": ("Unusual hours", "Ore insolite"),
+    "col_peak": ("Peak", "Picco"),
+    "col_actual_peak": ("Actual at peak", "Reale al picco"),
+    "col_expected_peak": ("Expected at peak", "Atteso al picco"),
     "f_no_future_factors": ("Your file has no future rows for {cols}, so these factors are used to analyze the past "
                             "but not in the forecast. To use them, add rows with future dates, the factor values "
                             "filled in, and the value left empty.",
@@ -701,6 +728,7 @@ _T = {
     "r_tests": ("Tested on", "Testato su"),
     "r_tests_value": ("{folds} blocks of {n} steps", "{folds} blocchi da {n} periodi"),
     "r_anomalies": ("Anomalies found", "Anomalie trovate"),
+    "r_events_value": ("{events} events ({hours} unusual hours)", "{events} eventi ({hours} ore insolite)"),
     "r_generated": ("Generated on", "Generato il"),
 
     # --- Phase 2: optional columns (out of stock, my forecast, price) ---

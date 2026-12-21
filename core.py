@@ -1205,6 +1205,51 @@ def detect_anomalies(y: pd.Series, m: int, threshold: float, X: pd.DataFrame | N
     return out
 
 
+EVENT_GAP = 3  # hourly: flagged hours at most 3 hours apart belong to the same event
+
+
+def group_events(an: pd.DataFrame, max_gap: int = EVENT_GAP) -> pd.DataFrame:
+    """Hourly data: turn flagged hours into events. A heatwave afternoon flags 6-10 hours in a
+    row; a planner thinks of it as one event ("Tuesday's heatwave"), not 10 separate surprises.
+    Flagged hours close together (at most `max_gap` steps apart) and going the same way (all
+    spikes or all drops) form one event. Detection itself is unchanged: only the grouping is new.
+    Returns one row per event: start, end, hours flagged, and the peak (the most unusual hour)."""
+    cols = ["start", "end", "hours", "peak", "actual", "expected", "spike"]
+    pos = np.flatnonzero(an["anomaly"].to_numpy())
+    if not len(pos):
+        return pd.DataFrame(columns=cols)
+    spike = (an["actual"] > an["expected"]).to_numpy()
+    groups, current = [], [pos[0]]
+    for p in pos[1:]:
+        if p - current[-1] <= max_gap and spike[p] == spike[current[0]]:
+            current.append(p)
+        else:
+            groups.append(current)
+            current = [p]
+    groups.append(current)
+    rows = []
+    for g in groups:
+        peak = g[int(np.argmax(an["score"].abs().to_numpy()[g]))]
+        rows.append({"start": an.index[g[0]], "end": an.index[g[-1]], "hours": len(g), "peak": an.index[peak],
+                     "actual": float(an["actual"].iloc[peak]), "expected": float(an["expected"].iloc[peak]),
+                     "spike": bool(spike[g[0]])})
+    return pd.DataFrame(rows, columns=cols)
+
+
+def _rest_vs_last_year(v, best, L, year, plain):
+    """Hourly data: did the level stay changed? "The months after vs. the 2 weeks before" is fooled
+    by summer/winter swings (August is high, the winter after it low). So subtract the same
+    comparison one year earlier (or later, near the start): the seasons cancel, a real change stays.
+    Uses up to one year after the change. Falls back to the plain comparison when there's too little data."""
+    o = best - year if best - year >= L else best + year
+    span = min(year, len(v) - best, len(v) - o)
+    if span < L or o - L < 0:
+        return plain
+    here = np.median(v[best:best + span]) - np.median(v[best - L:best])
+    there = np.median(v[o:o + span]) - np.median(v[o - L:o])
+    return here - there
+
+
 SHIFT_WINDOW = {"h": 336, "D": 63, "W": 9, "MS": 4, "QS": 2, "YS": 2}  # steps compared on each side
 SHIFT_MIN = 0.10  # a lasting change smaller than 10% isn't worth flagging to a business user
 
@@ -1217,7 +1262,8 @@ def detect_shifts(y: pd.Series, m: int, freq: str, X: pd.DataFrame | None = None
     one year earlier (or later): a seasonal jump happens every year and cancels out; a real shift
     doesn't. Returns a list of {"date", "change" (in %), "before", "after"} (levels in the data's units)."""
     L = SHIFT_WINDOW.get(freq, 4)
-    year = {"D": 364, "W": 52, "MS": 12, "QS": 4}.get(freq)  # 364 days keeps weekdays aligned
+    # 364 days keeps weekdays aligned; hourly uses the same 364 days in hours (same weekday, same hour)
+    year = {"h": 364 * 24, "D": 364, "W": 52, "MS": 12, "QS": 4}.get(freq)
     n = len(y)
     if n < 2 * L + 2:
         return []
@@ -1257,6 +1303,8 @@ def detect_shifts(y: pd.Series, m: int, freq: str, X: pd.DataFrame | None = None
         best = c + int(np.nanargmax(np.abs(excess[c:end + 1])))
         # Lasting: the whole rest of the series stays on the new side
         rest = np.median(v[best:]) - np.median(v[best - L:best])
+        if compare_year and freq == "h":
+            rest = _rest_vs_last_year(v, best, L, year, rest)
         if np.sign(rest) == np.sign(local[best]) and abs(rest) >= 0.5 * abs(local[best]):
             found.append(best)
         c = end + L  # the next shift must be at least one window later

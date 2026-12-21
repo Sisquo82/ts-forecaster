@@ -17,7 +17,13 @@ HEADER_FILL = PatternFill("solid", fgColor=BLUE)
 HEADER_FONT = Font(bold=True, color="FFFFFF")
 
 
-def _style_table(ws, n_cols, date_cols=(), number_cols=(), pct_cols=(), start_row=1):
+# Hourly data: dates need their time too, or every hour of a day shows the same date
+DATE_FMT, DATETIME_FMT = "yyyy-mm-dd", "yyyy-mm-dd hh:mm"
+# Hourly anomaly sheet = one row per event: start, end, hours, peak, actual, expected, diff %, type
+EVENT_COLS = {"date_cols": (1, 2, 4), "number_cols": (5, 6), "pct_cols": (7,)}
+
+
+def _style_table(ws, n_cols, date_cols=(), number_cols=(), pct_cols=(), start_row=1, date_fmt=DATE_FMT):
     for col in range(1, n_cols + 1):
         cell = ws.cell(row=start_row, column=col)
         cell.fill, cell.font = HEADER_FILL, HEADER_FONT
@@ -28,7 +34,7 @@ def _style_table(ws, n_cols, date_cols=(), number_cols=(), pct_cols=(), start_ro
         for row in ws.iter_rows(min_row=start_row + 1, min_col=col, max_col=col):
             c = row[0]
             if col in date_cols:
-                c.number_format = "yyyy-mm-dd"
+                c.number_format = date_fmt
             elif col in number_cols:
                 c.number_format = "#,##0.00"
             elif col in pct_cols:
@@ -95,9 +101,10 @@ def _portfolio_sheet(xw, t, kpis, grid, caption):
 
 
 def build_report(t, meta, y, forecast_df, scores_df, anomalies, all_part, level, agg, analysis=None,
-                 shifts=None, portfolio=None) -> bytes:
+                 shifts=None, portfolio=None, hourly=False) -> bytes:
     buf = io.BytesIO()
-    with pd.ExcelWriter(buf, engine="openpyxl", datetime_format="yyyy-mm-dd", date_format="yyyy-mm-dd") as xw:
+    dfmt = DATETIME_FMT if hourly else DATE_FMT
+    with pd.ExcelWriter(buf, engine="openpyxl", datetime_format=dfmt, date_format=DATE_FMT) as xw:
         # --- Summary ---------------------------------------------------------
         pd.DataFrame(meta, columns=["", ""]).to_excel(xw, sheet_name=t("r_sheet_summary"), index=False, startrow=2,
                                                       header=False)
@@ -123,7 +130,7 @@ def build_report(t, meta, y, forecast_df, scores_df, anomalies, all_part, level,
         })
         fc_sheet.to_excel(xw, sheet_name=t("r_sheet_forecast"), index=False)
         ws = xw.sheets[t("r_sheet_forecast")]
-        _style_table(ws, 5, date_cols=(1,), number_cols=(2, 3, 4, 5))
+        _style_table(ws, 5, date_cols=(1,), number_cols=(2, 3, 4, 5), date_fmt=dfmt)
         n = len(fc_sheet)
 
         chart = LineChart()
@@ -155,8 +162,8 @@ def build_report(t, meta, y, forecast_df, scores_df, anomalies, all_part, level,
         # --- Anomalies -----------------------------------------------------------
         if len(anomalies):
             anomalies.to_excel(xw, sheet_name=t("r_sheet_anomalies"), index=False)
-            _style_table(xw.sheets[t("r_sheet_anomalies")], anomalies.shape[1], date_cols=(1,),
-                         number_cols=(2, 3), pct_cols=(4,))
+            layout = EVENT_COLS if hourly else {"date_cols": (1,), "number_cols": (2, 3), "pct_cols": (4,)}
+            _style_table(xw.sheets[t("r_sheet_anomalies")], anomalies.shape[1], date_fmt=dfmt, **layout)
         else:
             pd.DataFrame({t("r_sheet_anomalies"): [t("a_none")]}).to_excel(
                 xw, sheet_name=t("r_sheet_anomalies"), index=False)
@@ -166,7 +173,7 @@ def build_report(t, meta, y, forecast_df, scores_df, anomalies, all_part, level,
         if shifts is not None:
             shifts.to_excel(xw, sheet_name=t("r_sheet_shifts"), index=False)
             _style_table(xw.sheets[t("r_sheet_shifts")], shifts.shape[1], date_cols=(1,), number_cols=(3, 4),
-                         pct_cols=(2,))
+                         pct_cols=(2,), date_fmt=dfmt)
 
         # --- All series ------------------------------------------------------------
         if all_part is not None:
@@ -201,5 +208,6 @@ def build_report(t, meta, y, forecast_df, scores_df, anomalies, all_part, level,
                                                "forecast": t("f_forecast"), "lower": t("col_lower", level=95),
                                                "upper": t("col_upper", level=95)})
                 fc.to_excel(xw, sheet_name=t("r_sheet_all_fc"), index=False)
-                _style_table(xw.sheets[t("r_sheet_all_fc")], 5, date_cols=(2,), number_cols=(3, 4, 5))
+                _style_table(xw.sheets[t("r_sheet_all_fc")], 5, date_cols=(2,), number_cols=(3, 4, 5),
+                             date_fmt=dfmt)
     return buf.getvalue()

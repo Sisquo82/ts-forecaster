@@ -147,6 +147,22 @@ trend/season chart 22 s. The cause was the number of points per series, not the 
 Also: on series over 5,000 points the trend/season split smooths every few points (as R's `stl()` does by
 default). Result on the hourly window: anomalies 19.5 s → 4.6 s, nearly the same points flagged.
 
+## Hourly data polish (21 Dec 2026)
+At medium sensitivity the PJM file flagged 243 single hours in 2 years, mostly runs of back-to-back hours.
+
+51. **Hours read as clock times**: "19:00", and "highest **at** 19:00" ("alle 19:00"), in findings, the seasonal
+    profile and the report. Weekdays and months keep their wording.
+52. **Hourly anomalies are grouped into events**: flagged hours at most 3 hours apart, all spikes or all drops,
+    form one event (start, end, hours, peak). Detection itself is unchanged; the chart still marks each hour.
+    The Excel report lists the same events. Daily, weekly and monthly data keep one row per date.
+53. **Lasting changes on hourly data compare with 364 days earlier** (same weekday, same hour), as daily data
+    already did. The "did it stay?" check also subtracts the same months one year earlier, on hourly data only,
+    so a summer-to-winter swing isn't mistaken for "the change didn't last". [MMTSF ch.6.4]
+54. **Excel dates keep their time on hourly data** (`yyyy-mm-dd hh:mm`): before, every hour of a day showed the same date.
+
+Known limit: the % shown for a lasting change is the raw jump, seasonal movement included (on a made-up test
+with a planted +25% change at the start of September, it showed +15.9%). Daily data behaves the same way.
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

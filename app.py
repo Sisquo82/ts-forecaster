@@ -459,10 +459,15 @@ def season_labels(idx):
         names = DAYS[LANG]
         return [names[i] for i in idx.dayofweek], names
     if freq_label == "hourly" and m == 24:
-        return [str(h) for h in idx.hour], [str(h) for h in range(24)]
+        return [f"{h:02d}:00" for h in idx.hour], [f"{h:02d}:00" for h in range(24)]  # "19:00", not "19"
     if freq_label == "quarterly" and m == 4:
         return [f"Q{q}" for q in idx.quarter], ["Q1", "Q2", "Q3", "Q4"]
     return [str(i % m + 1) for i in range(len(idx))], [str(i) for i in range(1, m + 1)]
+
+
+def hourly_day():
+    """True when the season is the 24-hour day, so its positions are clock times ("19:00")."""
+    return freq_label == "hourly" and m == 24
 
 
 def strength_words(v):
@@ -525,8 +530,9 @@ def build_findings(A, stl, quality):
                      word=t("fi_up") if g["pct"] >= 0 else t("fi_down")))
     if stl is not None and A["strengths"][1] > 0.3:
         prof = seasonal_profile(stl)
-        out.append(t("fi_season", cycle=cycle_name(m), w=strength_words(A["strengths"][1]),
-                     top=prof.idxmax(), top_v=pct(prof.max()), low=prof.idxmin(), low_v=pct(prof.min())))
+        # Hours read "at 19:00" ("alle 19:00"); weekdays and months keep "on Monday"
+        out.append(t("fi_season_h" if hourly_day() else "fi_season", cycle=cycle_name(m),
+                     w=strength_words(A["strengths"][1]), top=prof.idxmax(), top_v=pct(prof.max()), low=prof.idxmin(), low_v=pct(prof.min())))
     extra = [p for p, _ in seasons if p != m]
     if extra:
         out.append(t("fi_extra_cycle", cycle=cycle_name(extra[0])))
@@ -710,8 +716,8 @@ with tabs[0]:
             fig = go.Figure(go.Bar(x=prof.index, y=prof.values, marker_color=np.where(prof.values >= 0, TEAL, ORANGE)))
             fig.update_layout(height=300, margin=dict(t=10, b=10), yaxis_title=t("p_vs_trend"), yaxis_ticksuffix="%")
             st.plotly_chart(fig, width="stretch")
-            st.markdown(t("p_profile_text", top=prof.idxmax(), top_v=pct(prof.max()),
-                          low=prof.idxmin(), low_v=pct(prof.min())))
+            st.markdown(t("p_profile_text_h" if hourly_day() else "p_profile_text", top=prof.idxmax(),
+                          top_v=pct(prof.max()), low=prof.idxmin(), low_v=pct(prof.min())))
 
             st.markdown(f"**{t('p_decomp')}**")
             parts = [(t("p_observed"), y), (t("p_trend"), stl.trend), (t("p_seasonal"), stl.seasonal),
@@ -875,6 +881,31 @@ def anomaly_table(an):
     return tbl
 
 
+def event_table(ev):
+    """Hourly data: one row per event (back-to-back unusual hours), not one per hour.
+    Column order matters: the Excel report formats columns by position (report.EVENT_COLS)."""
+    expected = ev["expected"].replace(0, np.nan)
+    tbl = pd.DataFrame({
+        t("col_start"): ev["start"].to_numpy(),
+        t("col_end"): ev["end"].to_numpy(),
+        t("col_hours"): ev["hours"].to_numpy(),
+        t("col_peak"): ev["peak"].to_numpy(),
+        t("col_actual_peak"): ev["actual"].to_numpy(),
+        t("col_expected_peak"): ev["expected"].to_numpy(),
+        t("col_diff"): ((ev["actual"] / expected - 1) * 100).to_numpy(),
+        t("col_type"): np.where(ev["spike"], t("a_spike"), t("a_drop")),
+    })
+    if country and len(ev):
+        cal = core.holiday_calendar(country, range(ev["start"].min().year, ev["end"].max().year + 1), LANG)
+        tbl[t("col_holiday")] = [cal.get(d.date(), "") for d in ev["start"]]
+    return tbl
+
+
+def fdatetime(d):
+    """Date and time, always with the time (an event starting at 00:00 must still show it)."""
+    return pd.Timestamp(d).strftime(("%d/%m/%Y" if LANG == "it" else "%d %b %Y") + " %H:%M")
+
+
 with tabs[1]:
     st.subheader(t("a_title"))
     st.caption(t("a_intro"))
@@ -884,9 +915,18 @@ with tabs[1]:
         st.info(t("a_tip"))
     an = c_anomalies(y, m, SENSITIVITY[sens], X_known)
     flagged = an[an.anomaly]
-    c1, c2 = st.columns(2)
-    c1.metric(t("a_count"), len(flagged))
-    c2.metric(t("a_share"), pct(len(flagged) / len(an) * 100, signed=False))
+    # Hourly data: back-to-back unusual hours are one event (a heatwave afternoon, an outage),
+    # so a planner sees "12 events" instead of "47 anomalies". Other frequencies: one row per date.
+    events = core.group_events(an) if freq == "h" else None
+    if events is not None:
+        c1, c2, c3 = st.columns(3)
+        c1.metric(t("a_events"), len(events), help=t("a_events_help", gap=core.EVENT_GAP))
+        c2.metric(t("a_hours"), len(flagged))
+        c3.metric(t("a_share_hours"), pct(len(flagged) / len(an) * 100, signed=False))
+    else:
+        c1, c2 = st.columns(2)
+        c1.metric(t("a_count"), len(flagged))
+        c2.metric(t("a_share"), pct(len(flagged) / len(an) * 100, signed=False))
 
     fig = go.Figure()
     fig.add_scatter(x=an.index, y=an["actual"], name=t("col_actual"), line=dict(color=BLUE, width=1.3))
@@ -905,6 +945,13 @@ with tabs[1]:
 
     if flagged.empty:
         st.success(t("a_none"))
+    elif events is not None:
+        tbl = event_table(events)
+        st.dataframe(tbl.style.format({t("col_start"): fdatetime, t("col_end"): fdatetime,
+                                       t("col_peak"): fdatetime, t("col_actual_peak"): fmt,
+                                       t("col_expected_peak"): fmt, t("col_diff"): lambda v: pct(v)}),
+                     width="stretch", hide_index=True)
+        st.caption(t("a_events_caption") + " " + t("a_table_caption"))
     else:
         tbl = anomaly_table(an)
         st.dataframe(tbl.style.format({t("col_actual"): fmt, t("col_expected"): fmt,
@@ -1410,6 +1457,7 @@ if forecast_ctx:
                   (t("p_season_strength"), num(A["strengths"][1]) if A["strengths"] else "–")],
     }
     an_report = c_anomalies(y, m, SENSITIVITY[st.session_state.get("_keep_sensitivity", "medium")], X_known)
+    ev_report = core.group_events(an_report) if freq == "h" else None  # hourly: events, as on screen
     res_all = st.session_state.get("all_results")
     all_part = portfolio_part = None
     if res_all and res_all["sig"][:len(base_sig)] == base_sig and "best" in res_all["summary"]:
@@ -1451,13 +1499,16 @@ if forecast_ctx:
         (t("r_tests"), t("r_tests_value", folds=ctx["folds"], n=ctx["size"])),
         (t("f_band_inside", level=ctx["level"]), pct(ctx["results"][ctx["best"]]["coverage"], False)),
         *planner_rows,
-        (t("r_anomalies"), int(an_report["anomaly"].sum())),
+        (t("r_anomalies"), int(an_report["anomaly"].sum()) if ev_report is None else
+         t("r_events_value", events=len(ev_report), hours=int(an_report["anomaly"].sum()))),
         (t("r_shifts"), "; ".join(f"{fdate(s['date'])}: {pct(s['change'])}" for s in shifts) or "–"),
         (t("r_generated"), pd.Timestamp.now().strftime("%Y-%m-%d %H:%M")),
         (t("built_by"), AUTHOR_NAME),
     ]
-    xlsx = report.build_report(t, meta, y, forecast_df, scores_df, anomaly_table(an_report), all_part,
-                               ctx["level"], agg, analysis_part, shifts_df, portfolio_part)
+    an_sheet = anomaly_table(an_report) if ev_report is None else event_table(ev_report)
+    xlsx = report.build_report(t, meta, y, forecast_df, scores_df, an_sheet, all_part,
+                               ctx["level"], agg, analysis_part, shifts_df, portfolio_part,
+                               hourly=freq == "h")
     with ctx["slot"]:
         st.download_button(t("dl_report"), xlsx, file_name=f"forecast_report_{str(target).replace(' ', '_')}.xlsx",
                            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

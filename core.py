@@ -298,6 +298,12 @@ MODEL_KEYS = ["ma", "naive", "ets", "theta", "ces", "arima", "mstl", "croston", 
 BENCHMARK = "ma"
 USES_FACTORS = {"arima", "regression", "lgbm"}
 SLOW_MODELS = {"arima"}  # left out by default in "All series" (many series to run)
+# The classic models get very slow on long hourly series (minutes each on the free hosting with 17,500
+# points). They learn from the most recent weeks only: still several daily and weekly cycles, and
+# exponential smoothing gives old data almost no weight anyway [MMTSF ch.5]. LightGBM and Regression
+# are fast and keep the whole window.
+SHORT_HISTORY_MODELS = {"ets", "theta", "ces", "arima", "mstl"}
+SHORT_HISTORY = {"h": 8 * 168}  # 8 weeks of hourly data (1,344 points)
 
 
 def _usable(X, Xf):
@@ -715,17 +721,26 @@ def test_plan(n, horizon, m, folds=3):
 def run_one(key, y, X, X_future, horizon, m, freq, cycles, size, starts):
     """One model: forecast each of the test blocks using only the data before it, then fit on ALL the
     data and forecast `horizon` steps ahead. Returns {"mean", "tests", "note"} or {"error"}."""
+    # Classic models on long hourly data: learn from the last few weeks only (see SHORT_HISTORY)
+    cap = SHORT_HISTORY.get(freq, 0) if key in SHORT_HISTORY_MODELS else 0
+
+    def train(end):  # the training data: everything before `end`, or only its most recent part
+        first = max(0, end - cap) if cap else 0
+        return y.iloc[first:end], None if X is None else X.iloc[first:end]
+
     try:
         tests, found = [], {}  # found: settings a model searched once and reuses (ARIMA)
         for s in starts:
+            y_tr, X_tr = train(s)
             ctx = {"freq": freq, "cycles": cycles, **found,
-                   "X": None if X is None else X.iloc[:s], "Xf": None if X is None else X.iloc[s:s + size]}
-            fc, note = MODEL_FUNCS[key](y.iloc[:s], size, m, ctx)
+                   "X": X_tr, "Xf": None if X is None else X.iloc[s:s + size]}
+            fc, note = MODEL_FUNCS[key](y_tr, size, m, ctx)
             tests.append(np.asarray(fc, float))
             if "spec" in note[1]:
                 found = {"arima_spec": note[1]["spec"]}
-        ctx = {"freq": freq, "cycles": cycles, "X": X, "Xf": X_future, **found}
-        mean, note = MODEL_FUNCS[key](y, horizon, m, ctx)
+        y_tr, X_tr = train(len(y))
+        ctx = {"freq": freq, "cycles": cycles, "X": X_tr, "Xf": X_future, **found}
+        mean, note = MODEL_FUNCS[key](y_tr, horizon, m, ctx)
         tests, mean = np.array(tests), np.asarray(mean, float)
         if not (np.isfinite(tests).all() and np.isfinite(mean).all()):
             raise ValueError("the model produced invalid numbers")

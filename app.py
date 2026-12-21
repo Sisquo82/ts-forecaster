@@ -955,6 +955,9 @@ with tabs[2]:
         clean = stable_toggle(t("f_clean"), "clean_anomalies", help=t("f_clean_help"))
     if shifts:
         st.caption(t("f_shift_note", date=fdate(shifts[-1]["date"])))
+    cap = core.SHORT_HISTORY.get(freq, 0)
+    if cap and len(y) > cap and core.SHORT_HISTORY_MODELS & set(chosen):  # long hourly data
+        st.caption(t("f_short_history", weeks=cap // 168))
 
     # The history the models learn from: optionally with flagged anomalies replaced by "expected"
     y_model = y

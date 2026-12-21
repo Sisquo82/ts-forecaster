@@ -138,6 +138,9 @@ trend/season chart 22 s. The cause was the number of points per series, not the 
 46. **Anomalies and the trend/season chart** use the same recent window.
 47. **Tip** to use a coarser level (hourly to daily, daily to weekly) for long detailed files; the user decides. [DFBP ch.5]
 48. **Fast chart drawing** (WebGL) for lines over 5,000 points.
+49. **Classic models on hourly data learn from the last 8 weeks** (ETS, Theta, CES, ARIMA, MSTL). On the live app,
+    with 17,500 hourly points, ETS took over a minute and Theta over 2½ minutes. LightGBM and Regression keep the
+    whole window. [MMTSF ch.5: exponential smoothing weighs recent data most]
 
 Also: on series over 5,000 points the trend/season split smooths every few points (as R's `stl()` does by
 default). Result on the hourly window: anomalies 19.5 s → 4.6 s, nearly the same points flagged.

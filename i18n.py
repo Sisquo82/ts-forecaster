@@ -126,6 +126,12 @@ _T = {
                     "often enough, and much faster: change it under Time settings in the sidebar.",
                     "Suggerimento: {years} anni di dati, un dato ogni {freq}. Per pianificare spesso basta un dato "
                     "ogni {coarser}, ed è molto più veloce: cambialo in Impostazioni temporali nella barra laterale."),
+    "f_short_history": ("Long hourly data: ETS, Theta, CES, ARIMA and MSTL learn from the last {weeks} weeks "
+                        "(much faster, and they rely mostly on recent data anyway). The other models use the "
+                        "whole history chosen in the sidebar.",
+                        "Dati orari lunghi: ETS, Theta, CES, ARIMA e MSTL imparano dalle ultime {weeks} settimane "
+                        "(molto più veloce, e comunque si basano soprattutto sui dati recenti). Gli altri modelli "
+                        "usano tutto lo storico scelto nella barra laterale."),
     "a_window_note": ("Anomalies are looked for from {start} on (the recent history chosen under Time settings).",
                       "Le anomalie sono cercate dal {start} in poi (lo storico recente scelto in Impostazioni "
                       "temporali)."),
@@ -907,7 +913,9 @@ bar every model must clear.
 **Long histories.** For very detailed data over many years (e.g. hourly for more than 2 years, daily for more
 than 5), the analysis, anomalies and forecasts use only the most recent years. Recent patterns describe
 tomorrow better than old ones, and the app stays fast. The overview charts still show the whole file, and
-the window can be changed in the sidebar.
+the window can be changed in the sidebar. On hourly data, the classic models (ETS, Theta, CES, ARIMA, MSTL)
+learn from the last 8 weeks only: they weigh recent data most anyway, and on thousands of hours they would
+take minutes each.
 
 ### 2 · Out-of-stock periods are demand, not sales
 When a product is out of stock, low sales don't mean low demand. Periods marked out of stock are treated as
@@ -986,7 +994,9 @@ che ogni modello deve superare.
 **Storici lunghi.** Con dati molto dettagliati su molti anni (es. orari per più di 2 anni, giornalieri per più
 di 5), analisi, anomalie e previsioni usano solo gli anni più recenti. Gli andamenti recenti descrivono il
 domani meglio di quelli vecchi, e l'app resta veloce. I grafici di panoramica mostrano comunque tutto il file,
-e la finestra si può cambiare nella barra laterale.
+e la finestra si può cambiare nella barra laterale. Sui dati orari, i modelli classici (ETS, Theta, CES, ARIMA,
+MSTL) imparano solo dalle ultime 8 settimane: danno comunque più peso ai dati recenti, e su migliaia di ore
+impiegherebbero minuti ciascuno.
 
 ### 2 · I periodi esauriti sono domanda, non vendite
 Quando un prodotto è esaurito, vendite basse non significano domanda bassa. I periodi segnati come esauriti

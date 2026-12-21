@@ -47,12 +47,15 @@ public GitHub repo.
   models on the live app. Never change Windows security settings to get around it.
 - Long histories: analysis, anomalies and models use a recent window (`core.WINDOW_YEARS`: hourly 2 years,
   daily 5), applied in `app.py` with `windowed(...)`. Overview charts, data checks and lasting changes use the
-  full history (`y_all`, `P_all`). Keep that split when adding features.
+  full history (`y_all`, `P_all`). Keep that split when adding features. On hourly data the classic
+  statsforecast models also learn from only the last 8 weeks (`core.SHORT_HISTORY`, applied in `run_one`).
 - Pass plain values (not `DatetimeIndex`) into `@st.cache_data` functions: indexes can't be cached.
 - Never update a Streamlit element (progress bar, status) from inside an `@st.cache_data` function:
   Streamlit tries to replay it and crashes. Models are cached one at a time (`c_run_one`) and the
   progress bar is updated between them.
 - After changing `core.py`, restart the Streamlit server: the running app can keep the old version.
+  The same happens on Streamlit Cloud: after pushing a `core.py` change, the live app must be rebooted
+  (Manage app → ⋮ → Reboot app), or it crashes with an AttributeError on `core.`.
 - When days are added up into weeks/months, incomplete first/last periods are dropped
   (`prepare_series`): a "week" holding 1 day looks like a slump and skews everything downstream.
 - On/off switches with translated labels use `stable_toggle(...)` (same reason as `stable(...)`).

@@ -107,6 +107,28 @@ _T = {
     "season_detected": ("Found in the data: {cycles}.", "Trovato nei dati: {cycles}."),
     "season_none": ("No clear repeating cycle found in the data: using the usual one for this frequency.",
                     "Nessun ciclo chiaro trovato nei dati: uso quello abituale per questa frequenza."),
+    # Recent window for long histories
+    "win_label": ("History used for analysis and forecasts", "Storico usato per analisi e previsioni"),
+    "win_help": ("Long, detailed histories are slow to analyse, and old patterns matter less than recent ones. "
+                 "Analysis, anomalies and forecasts then use only the most recent years. The overview charts, "
+                 "the data checks and the lasting changes still cover the whole file.",
+                 "Gli storici lunghi e dettagliati sono lenti da analizzare, e gli andamenti vecchi contano meno "
+                 "di quelli recenti. Analisi, anomalie e previsioni usano quindi solo gli anni più recenti. I "
+                 "grafici di panoramica, i controlli sui dati e i cambiamenti duraturi coprono comunque tutto il file."),
+    "win_last1": ("Last year", "Ultimo anno"),
+    "win_years": ("Last {n} years", "Ultimi {n} anni"),
+    "win_all": ("All the history (slower)", "Tutto lo storico (più lento)"),
+    "win_caption": ("Analysis, anomalies and forecasts use: {years} (from {start}, {n} of {total} points). "
+                    "You can change this under Time settings.",
+                    "Analisi, anomalie e previsioni usano: {years} (dal {start}, {n} punti su {total}). "
+                    "Puoi cambiarlo in Impostazioni temporali."),
+    "tip_coarser": ("Tip: {years} years of data, one point per {freq}. For planning, one point per {coarser} is "
+                    "often enough, and much faster: change it under Time settings in the sidebar.",
+                    "Suggerimento: {years} anni di dati, un dato ogni {freq}. Per pianificare spesso basta un dato "
+                    "ogni {coarser}, ed è molto più veloce: cambialo in Impostazioni temporali nella barra laterale."),
+    "a_window_note": ("Anomalies are looked for from {start} on (the recent history chosen under Time settings).",
+                      "Le anomalie sono cercate dal {start} in poi (lo storico recente scelto in Impostazioni "
+                      "temporali)."),
     "cyc_7": ("weekly", "settimanale"),
     "cyc_24": ("daily", "giornaliero"),
     "cyc_168": ("weekly", "settimanale"),
@@ -882,6 +904,11 @@ runs of zeros, length of history), splits the series into **trend**, **seasonali
 measures how predictable it is: how far off a simple moving average would have been. That number is the
 bar every model must clear.
 
+**Long histories.** For very detailed data over many years (e.g. hourly for more than 2 years, daily for more
+than 5), the analysis, anomalies and forecasts use only the most recent years. Recent patterns describe
+tomorrow better than old ones, and the app stays fast. The overview charts still show the whole file, and
+the window can be changed in the sidebar.
+
 ### 2 · Out-of-stock periods are demand, not sales
 When a product is out of stock, low sales don't mean low demand. Periods marked out of stock are treated as
 missing and estimated from the days around them, so the models learn what customers wanted, not what the
@@ -955,6 +982,11 @@ Prima di prevedere, l'app controlla i dati (buchi, date illeggibili, date ripetu
 sequenze di zeri, lunghezza dello storico), scompone la serie in **tendenza**, **stagionalità** e **rumore**
 e misura quanto è prevedibile: di quanto avrebbe sbagliato una semplice media mobile. Quel numero è la soglia
 che ogni modello deve superare.
+
+**Storici lunghi.** Con dati molto dettagliati su molti anni (es. orari per più di 2 anni, giornalieri per più
+di 5), analisi, anomalie e previsioni usano solo gli anni più recenti. Gli andamenti recenti descrivono il
+domani meglio di quelli vecchi, e l'app resta veloce. I grafici di panoramica mostrano comunque tutto il file,
+e la finestra si può cambiare nella barra laterale.
 
 ### 2 · I periodi esauriti sono domanda, non vendite
 Quando un prodotto è esaurito, vendite basse non significano domanda bassa. I periodi segnati come esauriti

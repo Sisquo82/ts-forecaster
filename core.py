@@ -5,7 +5,7 @@ and anomaly detection. There's no Streamlit (screen) code in here, which keeps i
 
 import io
 import warnings
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import holidays as hol
 import numpy as np
@@ -242,6 +242,30 @@ def prepare_series(df, date_col, value_col, series_col, series_name, factor_cols
     if price_col:
         price = r["_pr"].mean().loc[first:].ffill()
     return Prepared(y, X, X_future, n_missing, freq, stockout, n_stockout or 0, planner, price)
+
+
+# Very long, detailed histories (e.g. 14 years of hourly data = 120,000+ points) make the app slow,
+# and old patterns matter less than recent ones. Models, anomalies and the trend/season breakdown
+# then use only a recent window [MMTSF ch.6: a rolling training window keeps models current].
+# Years kept by default, per frequency; coarser data (weekly, monthly...) is small enough to keep whole.
+WINDOW_YEARS = {"h": 2, "D": 5}
+
+
+def window_steps(freq, years):
+    """How many time steps `years` years make (0 = no window: use everything)."""
+    return int(round(years * YEAR_STEPS.get(freq, 0))) if years else 0
+
+
+def recent(P: Prepared, freq: str, years) -> Prepared:
+    """The same prepared series, cut to its last `years` years (unchanged if it's shorter than that).
+    Future values of the optional columns (factors, planner, price) are kept."""
+    steps = window_steps(freq, years)
+    if not steps or len(P.y) <= steps:
+        return P
+    start = P.y.index[-steps]
+    cut = lambda s: None if s is None else s.loc[start:]  # noqa: E731
+    return replace(P, y=P.y.loc[start:], X=P.X.loc[start:], stockout=cut(P.stockout),
+                   planner=cut(P.planner), price=cut(P.price))
 
 
 def future_index(y: pd.Series, h: int, freq: str) -> pd.DatetimeIndex:
@@ -868,10 +892,17 @@ def decompose(y, m, smooth=False, robust=True):
     seasonality, so that one-off surprises end up in the residual (for anomalies)."""
     if m < 2 or len(y) < 2 * m + 1:
         return None
+    kw = {}
     if smooth and len(y) >= 10 * m:  # steadier settings need plenty of seasons to learn from
         trend = 3 * int(m) + (1 - (3 * int(m)) % 2)  # odd number ≈ 3 seasons
-        return STL(y, period=int(m), robust=robust, seasonal=31, trend=trend).fit()
-    return STL(y, period=int(m), robust=robust).fit()
+        kw = {"seasonal": 31, "trend": trend}
+    if len(y) > 5000:
+        # Long series (e.g. hourly): smooth every few points and fill in between, instead of at every
+        # point. Several times faster, with near-identical results (R's stl() does this by default).
+        s_win = kw.get("seasonal", 7)
+        t_win = kw.get("trend") or int(np.ceil(1.5 * m / (1 - 1.5 / s_win))) | 1
+        kw.update(seasonal_jump=max(1, s_win // 10), trend_jump=max(1, t_win // 10), low_pass_jump=max(1, m // 10))
+    return STL(y, period=int(m), robust=robust, **kw).fit()
 
 
 # ---------------------------------------------------------------------------

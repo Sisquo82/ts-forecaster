@@ -42,6 +42,12 @@ public GitHub repo.
   Import the specific modules instead (e.g. `statsmodels.regression.linear_model.OLS`).
 - scikit-learn is also blocked by Smart App Control on this PC (its compiled files won't load). Don't depend
   on it; LightGBM works if you use its own `lgb.train` interface (its `LGBMRegressor` needs scikit-learn).
+- Since Dec 2026 Smart App Control also blocks statsforecast's compiled file on this PC, so ETS, Theta, CES,
+  ARIMA and MSTL show "model failed" when run locally. They work on Streamlit Cloud (Linux): check those
+  models on the live app. Never change Windows security settings to get around it.
+- Long histories: analysis, anomalies and models use a recent window (`core.WINDOW_YEARS`: hourly 2 years,
+  daily 5), applied in `app.py` with `windowed(...)`. Overview charts, data checks and lasting changes use the
+  full history (`y_all`, `P_all`). Keep that split when adding features.
 - Pass plain values (not `DatetimeIndex`) into `@st.cache_data` functions: indexes can't be cached.
 - Never update a Streamlit element (progress bar, status) from inside an `@st.cache_data` function:
   Streamlit tries to replay it and crashes. Models are cached one at a time (`c_run_one`) and the
@@ -50,6 +56,8 @@ public GitHub repo.
 - When days are added up into weeks/months, incomplete first/last periods are dropped
   (`prepare_series`): a "week" holding 1 day looks like a slump and skews everything downstream.
 - On/off switches with translated labels use `stable_toggle(...)` (same reason as `stable(...)`).
+- Any other widget with a translated label (e.g. the file uploader) needs a fixed `key=`, or changing language
+  resets it (the uploaded file was lost this way).
 - Dates: `core.to_dates` handles day-first vs month-first. Test any change with Italian dates
   (`31/12/2024`, `01/02/2021`) and ISO dates (`2024-12-31`).
 - Anomaly detection was tuned to give no false alarms on clean data. Re-check with the sample

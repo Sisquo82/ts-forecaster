@@ -109,6 +109,11 @@ def stable_toggle(label, key, default=False, place=st, **kw):
     return place.toggle(label, st.session_state.get(store, default), key=wkey, on_change=sync, **kw)
 
 
+def years_label(v):
+    """Choices of the 'History used' setting: 0 = all, 1 = last year, n = last n years."""
+    return t("win_all") if v == 0 else t("win_last1") if v == 1 else t("win_years", n=v)
+
+
 def model_name(k):
     return t(f"m_{k}")
 
@@ -239,6 +244,12 @@ def c_analyze(y, freq, m, X):
 
 
 @st.cache_data(show_spinner=False)
+def c_decompose(y, m):
+    """Trend + season + noise for the Patterns charts, remembered (slow on long series)."""
+    return core.decompose(y, m)
+
+
+@st.cache_data(show_spinner=False)
 def c_quality(df, date_col, value_col, series_col, series_name, factors, freq, agg, fill, m, opt=(None, None, None)):
     prepared = c_prepare(df, date_col, value_col, series_col, series_name, factors, freq, agg, fill, opt)
     return core.quality_checks(df, date_col, value_col, series_col, series_name, freq, prepared, m)
@@ -252,7 +263,8 @@ with st.sidebar:
     source = stable("radio", st, t("data_source"), ["sample", "upload"], "source", format_func=lambda s: t(f"src_{s}"))
     raw, data_id = None, None
     if source == "upload":
-        up = st.file_uploader(t("upload_label"), type=["csv", "txt", "xlsx"], help=t("upload_help"))
+        # A fixed key keeps the uploaded file when the language (and so the label) changes
+        up = st.file_uploader(t("upload_label"), type=["csv", "txt", "xlsx"], help=t("upload_help"), key="upload_file")
         if up is not None:
             try:
                 raw, data_id = c_load(up.name, up.getvalue()), f"{up.name}:{up.size}"
@@ -339,8 +351,9 @@ if series_col:
     target = st.selectbox(t("series_pick", col=series_col), targets, key=f"series_{k}_{series_col}")
 else:
     target = value_col
-P = prep_target(target)
-y = P.y
+P_all = prep_target(target)  # the full history: overview charts, data checks, lasting changes
+y_all = P_all.y
+y = y_all
 if len(y) < 8:
     st.error(t("too_few", n=len(y), freq=t(f"freq_{freq_label}").lower()))
     footer()
@@ -358,34 +371,76 @@ with st.sidebar:
         st.caption(t("season_detected", cycles=", ".join(f"{cycle_name(p)} ({p})" for p, _ in seasons)))
     else:
         st.caption(t("season_none"))
+    # Long, detailed histories: analysis and models use a recent window, which keeps the app fast
+    # and the models focused on today's patterns [MMTSF ch.6]. Shown only when it makes a difference.
+    win_years = 0
+    default_years = core.WINDOW_YEARS.get(freq, 0)
+    if default_years and len(y_all) > core.window_steps(freq, default_years):
+        full_years = len(y_all) / core.YEAR_STEPS[freq]
+        choices = [v for v in (1, 2, 3, 5, 10) if v < full_years] + [0]  # 0 = all the history
+        win_years = stable("selectbox", st, t("win_label"), choices, f"win_{k}_{freq_label}", default=default_years,
+                           format_func=years_label, help=t("win_help"))
 
+
+def windowed(Pi):
+    """A prepared series cut to the recent window chosen in the sidebar (unchanged if shorter)."""
+    return core.recent(Pi, freq, win_years)
+
+
+P = windowed(P_all)  # what the analysis, anomalies and models work on
+y = P.y
 factor_ok = bool(factors) and len(P.X_future) > 0      # can user factors be used for the future?
 X_known = c_exog(y.index, freq, P.X if factors else None, country)      # for anomalies & drivers
 X_fc = X_known if (factor_ok or not factors) else c_exog(y.index, freq, None, country)
-shifts = c_shifts(y, m, freq, X_known)  # lasting changes in level [MMTSF ch.6.4]
+# Lasting changes look at the full history (it's fast, and an old change of level is still useful context)
+X_all = X_known if len(y_all) == len(y) else c_exog(y_all.index, freq, P_all.X if factors else None, country)
+shifts = c_shifts(y_all, m, freq, X_all)  # lasting changes in level [MMTSF ch.6.4]
 
 label = f"{value_col} · {target}" if series_col else value_col
-st.caption(t("series_caption", name=label, freq=t(f"freq_{freq_label}").lower(), n=count(len(y)),
-             start=fdate(y.index[0]), end=fdate(y.index[-1])))
+st.caption(t("series_caption", name=label, freq=t(f"freq_{freq_label}").lower(), n=count(len(y_all)),
+             start=fdate(y_all.index[0]), end=fdate(y_all.index[-1])))
+if len(y) < len(y_all):  # say plainly that only the recent part is analysed and modelled
+    st.caption(t("win_caption", n=count(len(y)), total=count(len(y_all)), start=fdate(y.index[0]),
+                 years=years_label(win_years).lower()))
+# Tip: very detailed data over many years is often more useful (and much faster) one level up [DFBP ch.5]
+coarser = {"h": "daily", "D": "weekly"}.get(freq)
+if coarser and len(y_all) > core.window_steps(freq, core.WINDOW_YEARS[freq]):
+    st.info(t("tip_coarser", freq=t(f"freq_{freq_label}").lower(), years=round(len(y_all) / core.YEAR_STEPS[freq]),
+              coarser=t(f"freq_{coarser}").lower()), icon="💡")
 
 tabs = st.tabs([t("tab_analysis"), t("tab_anom"), t("tab_forecast"), t("tab_all"), t("tab_help"),
                 t("tab_method")])
 
 
-def add_stockout_marks(fig):
-    """Grey markers on periods that were out of stock: their values are estimates, not real sales."""
-    if P.stockout is not None and (P.stockout > 0).any():
-        hit = P.stockout[P.stockout > 0].index
-        fig.add_scatter(x=hit, y=y.reindex(hit), mode="markers", name=t("so_marker"),
+def add_stockout_marks(fig, Pi=None):
+    """Grey markers on periods that were out of stock: their values are estimates, not real sales.
+    Pi = which prepared series the chart shows (default: the recent window)."""
+    Pi = Pi or P
+    if Pi.stockout is not None and (Pi.stockout > 0).any():
+        hit = Pi.stockout[Pi.stockout > 0].index
+        fig.add_scatter(x=hit, y=Pi.y.reindex(hit), mode="markers", name=t("so_marker"),
                         marker=dict(color=GREY, size=9, symbol="x"))
     return fig
 
 
-def line_layout(fig, height=420):
+LONG_LINE = 5000  # lines with more points than this are drawn with the browser's fast (WebGL) graphics
+
+
+def line_layout(fig, height=420, slider=False):
+    """Common look for line charts. slider=True adds the zoom strip under the chart."""
     # Plotly adds dots to short lines by default; keep plain lines (anomaly markers stay)
     fig.update_traces(mode="lines", selector=lambda tr: tr.type == "scatter" and tr.mode is None)
     fig.update_layout(height=height, margin=dict(t=30, b=10), hovermode="x unified",
                       legend=dict(orientation="h", y=1.1))
+    long = [tr.type == "scatter" and tr.x is not None and len(tr.x) > LONG_LINE for tr in fig.data]
+    if any(long):
+        # Big files (e.g. 120,000 hourly points): ordinary drawing makes the page lag, the fast mode
+        # doesn't. Same look; the zoom strip is left out because it can't show fast-mode lines.
+        traces = [go.Scattergl({k: v for k, v in tr.to_plotly_json().items() if k != "type"}) if is_long else tr
+                  for tr, is_long in zip(fig.data, long)]
+        fig = go.Figure(data=traces, layout=fig.layout)
+    elif slider:
+        fig.update_xaxes(rangeslider_visible=True)
     return fig
 
 
@@ -511,9 +566,9 @@ def heatmap_fig(z, x, y_labels, height=320):
 
 def calendar_heatmap():
     """A grid coloured by value: spots weekly rhythms, holidays and seasons at a glance."""
-    s = y
+    s = y_all
     if freq == "D":
-        s = y.iloc[-728:]  # last 2 years at most
+        s = y_all.iloc[-728:]  # last 2 years at most
         weeks = s.index.to_period("W").start_time
         z = pd.DataFrame({"w": weeks, "d": s.index.dayofweek, "v": s.values}).pivot_table("v", "d", "w")
         return heatmap_fig(z.values, list(z.columns), [DAYS[LANG][i] for i in z.index])  # real dates: tidy axis
@@ -531,9 +586,9 @@ def calendar_heatmap():
 
 def year_overlay():
     """Each year as its own line on a Jan-Dec axis: growth and seasonal shape in one picture."""
-    s = y
+    s = y_all
     if freq == "h":
-        s = y.resample("D").mean()
+        s = y_all.resample("D").mean()
     if freq in ("h", "D"):
         s = s.rolling(7, min_periods=1).mean()  # weekly average, so the lines are readable
     years = sorted(set(s.index.year))
@@ -553,7 +608,7 @@ with tabs[0]:
     A = c_analyze(y, freq, m, X_known)
     quality = c_quality(raw, date_col, target if not series_col else value_col, series_col,
                         target if series_col else None, (), freq, agg, fill, m, opt)
-    stl = core.decompose(y, m)
+    stl = c_decompose(y, m)
 
     # --- Findings ---
     st.subheader(t("an_findings"))
@@ -567,18 +622,19 @@ with tabs[0]:
         for c in quality:
             st.markdown(f"{LIGHT[c['level']]} **{t('qc_' + c['check'])}**: {quality_text(c)}")
         st.caption(t("an_quality_caption"))
-        table = y.rename_axis(t("col_date")).reset_index()
+        table = y_all.rename_axis(t("col_date")).reset_index()
         if st.toggle(t("see_data"), False, key="see_data"):
             st.dataframe(table, width="stretch", height=300)
         st.download_button(t("dl_csv"), table.to_csv(index=False), "cleaned_series.csv", "text/csv")
 
     # --- 2. Overview ---
     with st.expander(f"📊 {t('an_overview')}", expanded=True):
+        # The overview always shows the FULL history, even when a recent window is used for analysis
         c = st.columns(5)
-        c[0].metric(t("k_points"), count(len(y)))
-        c[1].metric(t("k_avg"), fmt(y.mean()))
-        c[2].metric(t("k_min"), fmt(y.min()))
-        c[3].metric(t("k_max"), fmt(y.max()))
+        c[0].metric(t("k_points"), count(len(y_all)))
+        c[1].metric(t("k_avg"), fmt(y_all.mean()))
+        c[2].metric(t("k_min"), fmt(y_all.min()))
+        c[3].metric(t("k_max"), fmt(y_all.max()))
         g = A["growth"]
         if g and np.isfinite(g["pct"]):
             c[4].metric(t("k_growth_yoy") if g["kind"] == "yoy" else t("k_growth_trend"), pct(g["pct"]),
@@ -589,19 +645,19 @@ with tabs[0]:
         with v_line:
             col1, col2 = st.columns([1, 3])
             show_roll = col1.toggle(t("show_ma"), True)
-            top = max(3, len(y) // 3)
+            top = max(3, min(len(y_all) // 3, 400))
             window = col2.slider(t("ma_window"), 2, top, min(max(m, 3), top), disabled=not show_roll)
             fig = go.Figure()
-            fig.add_scatter(x=y.index, y=y, name=label, line=dict(color=BLUE, width=1.5))
+            fig.add_scatter(x=y_all.index, y=y_all, name=label, line=dict(color=BLUE, width=1.5))
             if show_roll:
-                roll = y.rolling(window, center=True)
+                roll = y_all.rolling(window, center=True)
                 mid, sd = roll.mean(), roll.std()
-                fig.add_scatter(x=y.index, y=mid + sd, line=dict(width=0), showlegend=False, hoverinfo="skip")
-                fig.add_scatter(x=y.index, y=mid - sd, fill="tonexty", fillcolor="rgba(224,123,57,0.15)",
+                fig.add_scatter(x=y_all.index, y=mid + sd, line=dict(width=0), showlegend=False, hoverinfo="skip")
+                fig.add_scatter(x=y_all.index, y=mid - sd, fill="tonexty", fillcolor="rgba(224,123,57,0.15)",
                                 line=dict(width=0), name=t("std_band"), hoverinfo="skip")
-                fig.add_scatter(x=y.index, y=mid, name=t("ma_name", w=window), line=dict(color=ORANGE, width=2.5))
-            add_stockout_marks(fig)
-            st.plotly_chart(line_layout(fig, 430).update_xaxes(rangeslider_visible=True), width="stretch")
+                fig.add_scatter(x=y_all.index, y=mid, name=t("ma_name", w=window), line=dict(color=ORANGE, width=2.5))
+            add_stockout_marks(fig, P_all)
+            st.plotly_chart(line_layout(fig, 430, slider=True), width="stretch")
         with v_year:
             fig = year_overlay()
             if fig is None:
@@ -617,17 +673,17 @@ with tabs[0]:
                 st.plotly_chart(fig, width="stretch")
                 st.caption(t("ov_calendar_caption"))
         with v_dist:
-            labels, order = season_labels(y.index)
+            labels, order = season_labels(y_all.index)
             fig = make_subplots(rows=1, cols=2, column_widths=[0.4, 0.6],
                                 subplot_titles=[t("ov_hist"), t("ov_box", cycle=cycle_name(m))])
-            fig.add_histogram(x=y, marker_color=BLUE, row=1, col=1, nbinsx=30)
-            fig.add_box(x=labels, y=y.values, marker_color=TEAL, row=1, col=2, boxpoints="outliers")
+            fig.add_histogram(x=y_all, marker_color=BLUE, row=1, col=1, nbinsx=30)
+            fig.add_box(x=labels, y=y_all.values, marker_color=TEAL, row=1, col=2, boxpoints="outliers")
             fig.update_xaxes(categoryorder="array", categoryarray=order, row=1, col=2)
             fig.update_layout(height=360, showlegend=False, margin=dict(t=30, b=10))
             st.plotly_chart(fig, width="stretch")
             st.caption(t("ov_dist_caption"))
         with v_growth:
-            yoy = core.rolling_yoy(y, freq)
+            yoy = core.rolling_yoy(y_all, freq)
             if yoy is None or yoy.empty:
                 st.info(t("ov_growth_need"))
             else:
@@ -662,12 +718,14 @@ with tabs[0]:
                      (t("p_noise"), stl.resid)]
             fig = make_subplots(rows=4, cols=1, shared_xaxes=True, vertical_spacing=0.05,
                                 subplot_titles=[p[0] for p in parts])
+            long = len(y) > LONG_LINE  # big files: fast drawing, and the noise as a line instead of bars
             for i, (name, s) in enumerate(parts, start=1):
-                if i == 4:
+                if i == 4 and not long:
                     fig.add_bar(x=s.index, y=s, marker_color=GREY, row=i, col=1, name=name)
                 else:
-                    fig.add_scatter(x=s.index, y=s, row=i, col=1, name=name,
-                                    line=dict(color=BLUE if i == 1 else ORANGE))
+                    Line = go.Scattergl if long else go.Scatter
+                    fig.add_trace(Line(x=s.index, y=s, name=name, mode="lines",
+                                       line=dict(color=GREY if i == 4 else BLUE if i == 1 else ORANGE)), row=i, col=1)
             fig.update_layout(height=600, showlegend=False, margin=dict(t=30, b=10))
             st.plotly_chart(fig, width="stretch")
 
@@ -740,7 +798,7 @@ with tabs[0]:
             if run_all:
                 rows, series = [], {}
                 for name in targets:
-                    Pi = prep_target(name, with_factors=False)
+                    Pi = windowed(prep_target(name, with_factors=False))
                     if len(Pi.y) < 8:
                         continue
                     series[name] = Pi.y
@@ -839,8 +897,11 @@ with tabs[1]:
                                     line=dict(color="white", width=1)))
     add_stockout_marks(fig)
     for s in shifts:  # lasting changes: a dashed vertical line where the level moved
-        fig.add_vline(x=s["date"], line=dict(color=ORANGE, dash="dash", width=1.5))
-    st.plotly_chart(line_layout(fig, 430).update_xaxes(rangeslider_visible=True), width="stretch")
+        if s["date"] >= y.index[0]:  # (changes before the recent window aren't on this chart)
+            fig.add_vline(x=s["date"], line=dict(color=ORANGE, dash="dash", width=1.5))
+    st.plotly_chart(line_layout(fig, 430, slider=True), width="stretch")
+    if len(y) < len(y_all):
+        st.caption(t("a_window_note", start=fdate(y.index[0])))
 
     if flagged.empty:
         st.success(t("a_none"))
@@ -1085,7 +1146,7 @@ with tabs[2]:
 # ---------------------------------------------------------------------------
 # Tab: All series
 # ---------------------------------------------------------------------------
-base_sig = (data_id, date_col, value_col, series_col, tuple(factors), freq, agg, fill, m, country)
+base_sig = (data_id, date_col, value_col, series_col, tuple(factors), freq, agg, fill, m, country, win_years)
 
 def abc_grid(df):
     """3x3 ABC-XYZ grid with the series names in each cell [DFBP ch.13]: Z (hard) on top, A on the left,
@@ -1135,7 +1196,7 @@ with tabs[3]:
                     if Pi is None:
                         continue
                 else:
-                    Pi = prepared[name] = prep_target(name)
+                    Pi = prepared[name] = windowed(prep_target(name))
                 if len(Pi.y) < 8:
                     errors.append((shown, t("all_too_short")))
                     continue

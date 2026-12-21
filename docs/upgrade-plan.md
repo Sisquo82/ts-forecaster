@@ -128,6 +128,20 @@ Basis in the books:
 43. A **"Data analysis" sheet** in the Excel report, placed right after Summary.
 44. **EDA is built first, in Phase 1,** because it comes first in the user journey and feeds the models.
 
+## Big files: speed (21 Dec 2026, after a 12 MB hourly test file)
+Timing on the PJM hourly file (121,000 points for one region): anomalies 130 s, data analysis 22 s,
+trend/season chart 22 s. The cause was the number of points per series, not the host.
+
+45. **Recent window** for long histories: hourly keeps the last 2 years, daily the last 5; coarser data is kept whole.
+    Analysis, anomalies and models use the window; the overview charts, data checks and lasting changes use the
+    whole file. The sidebar shows the choice (incl. "all the history") only when it makes a difference. [MMTSF ch.6]
+46. **Anomalies and the trend/season chart** use the same recent window.
+47. **Tip** to use a coarser level (hourly to daily, daily to weekly) for long detailed files; the user decides. [DFBP ch.5]
+48. **Fast chart drawing** (WebGL) for lines over 5,000 points.
+
+Also: on series over 5,000 points the trend/season split smooths every few points (as R's `stl()` does by
+default). Result on the hourly window: anomalies 19.5 s → 4.6 s, nearly the same points flagged.
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

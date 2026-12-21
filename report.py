@@ -9,6 +9,7 @@ import io
 import pandas as pd
 from openpyxl.chart import LineChart, Reference
 from openpyxl.chart.axis import DateAxis
+from openpyxl.chart.series import SeriesLabel
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
@@ -113,8 +114,11 @@ def build_report(t, meta, y, forecast_df, scores_df, anomalies, all_part, level,
         ws["A1"].font = Font(bold=True, size=16, color=BLUE)
         for row in ws.iter_rows(min_row=3, max_col=1):
             row[0].font = Font(bold=True)
-        ws.column_dimensions["A"].width = 30
-        ws.column_dimensions["B"].width = 50
+        # Column A as wide as its longest label (Italian labels are longer); long values wrap in B
+        ws.column_dimensions["A"].width = max(30, max(len(str(r[0])) for r in meta) + 2)
+        ws.column_dimensions["B"].width = 60
+        for row in ws.iter_rows(min_row=3, min_col=2, max_col=2):
+            row[0].alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
         if analysis:
             _analysis_sheet(xw, t, analysis)
 
@@ -139,6 +143,8 @@ def build_report(t, meta, y, forecast_df, scores_df, anomalies, all_part, level,
         chart.add_data(Reference(ws, min_col=2, min_row=1, max_col=5, max_row=n + 1), titles_from_data=True)
         chart.set_categories(Reference(ws, min_col=1, min_row=2, max_row=n + 1))
         colors = [BLUE, "2A9D8F", "8D99AE", "8D99AE"]
+        for s, name in zip(chart.series, fc_sheet.columns[1:]):
+            s.tx = SeriesLabel(v=str(name))  # the name itself, not a link to a cell: every program shows it
         for s, color in zip(chart.series, colors):
             s.graphicalProperties.line.solidFill = color
             s.graphicalProperties.line.width = 22000 if color != "8D99AE" else 12000
@@ -146,9 +152,18 @@ def build_report(t, meta, y, forecast_df, scores_df, anomalies, all_part, level,
         for s in chart.series[2:]:
             s.graphicalProperties.line.dashStyle = "dash"
         chart.y_axis.crossAx = 500
-        chart.x_axis = DateAxis(crossAx=100)
-        chart.x_axis.number_format = "mmm yy"
-        chart.x_axis.majorTimeUnit = "months"
+        if hourly:
+            # Hourly: a plain time line. A date axis puts all 24 hours of a day on the same spot,
+            # which draws vertical bars instead of a line. One label per day.
+            chart.x_axis.number_format = "dd mmm"
+            chart.x_axis.tickLblSkip = chart.x_axis.tickMarkSkip = 24
+        else:
+            chart.x_axis = DateAxis(crossAx=100)
+            chart.x_axis.number_format = "mmm yy"
+            chart.x_axis.majorTimeUnit = "months"
+        chart.x_axis.axPos = "b"  # along the bottom
+        chart.y_axis.number_format = "#,##0"
+        chart.y_axis.tickLblPos = chart.x_axis.tickLblPos = "nextTo"  # always show the axis numbers
         chart.x_axis.delete = False
         chart.y_axis.delete = False
         chart.legend.position = "b"

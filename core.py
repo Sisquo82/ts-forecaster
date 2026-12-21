@@ -1244,20 +1244,6 @@ def group_events(an: pd.DataFrame, max_gap: int = EVENT_GAP) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=cols)
 
 
-def _rest_vs_last_year(v, best, L, year, plain):
-    """Hourly data: did the level stay changed? "The months after vs. the 2 weeks before" is fooled
-    by summer/winter swings (August is high, the winter after it low). So subtract the same
-    comparison one year earlier (or later, near the start): the seasons cancel, a real change stays.
-    Uses up to one year after the change. Falls back to the plain comparison when there's too little data."""
-    o = best - year if best - year >= L else best + year
-    span = min(year, len(v) - best, len(v) - o)
-    if span < L or o - L < 0:
-        return plain
-    here = np.median(v[best:best + span]) - np.median(v[best - L:best])
-    there = np.median(v[o:o + span]) - np.median(v[o - L:o])
-    return here - there
-
-
 SHIFT_WINDOW = {"h": 336, "D": 63, "W": 9, "MS": 4, "QS": 2, "YS": 2}  # steps compared on each side
 SHIFT_MIN = 0.10  # a lasting change smaller than 10% isn't worth flagging to a business user
 
@@ -1270,8 +1256,7 @@ def detect_shifts(y: pd.Series, m: int, freq: str, X: pd.DataFrame | None = None
     one year earlier (or later): a seasonal jump happens every year and cancels out; a real shift
     doesn't. Returns a list of {"date", "change" (in %), "before", "after"} (levels in the data's units)."""
     L = SHIFT_WINDOW.get(freq, 4)
-    # 364 days keeps weekdays aligned; hourly uses the same 364 days in hours (same weekday, same hour)
-    year = {"h": 364 * 24, "D": 364, "W": 52, "MS": 12, "QS": 4}.get(freq)
+    year = {"D": 364, "W": 52, "MS": 12, "QS": 4}.get(freq)  # 364 days keeps weekdays aligned
     n = len(y)
     if n < 2 * L + 2:
         return []
@@ -1311,8 +1296,6 @@ def detect_shifts(y: pd.Series, m: int, freq: str, X: pd.DataFrame | None = None
         best = c + int(np.nanargmax(np.abs(excess[c:end + 1])))
         # Lasting: the whole rest of the series stays on the new side
         rest = np.median(v[best:]) - np.median(v[best - L:best])
-        if compare_year and freq == "h":
-            rest = _rest_vs_last_year(v, best, L, year, rest)
         if np.sign(rest) == np.sign(local[best]) and abs(rest) >= 0.5 * abs(local[best]):
             found.append(best)
         c = end + L  # the next shift must be at least one window later

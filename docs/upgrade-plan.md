@@ -155,7 +155,7 @@ At medium sensitivity the PJM file flagged 243 single hours in 2 years, mostly r
 52. **Hourly anomalies are grouped into events**: flagged hours at most 3 hours apart, all spikes or all drops,
     form one event (start, end, hours, peak). Detection itself is unchanged; the chart still marks each hour.
     The Excel report lists the same events. Daily, weekly and monthly data keep one row per date.
-53. **Lasting changes on hourly data compare with 364 days earlier** (same weekday, same hour), as daily data
+53. *(Replaced by 56.)* **Lasting changes on hourly data compare with 364 days earlier** (same weekday, same hour), as daily data
     already did. The "did it stay?" check also subtracts the same months one year earlier, on hourly data only,
     so a summer-to-winter swing isn't mistaken for "the change didn't last". [MMTSF ch.6.4]
 54. **Excel dates keep their time on hourly data** (`yyyy-mm-dd hh:mm`): before, every hour of a day showed the same date.
@@ -168,6 +168,18 @@ At medium sensitivity the PJM file flagged 243 single hours in 2 years, mostly r
     summer heat episodes. A stricter threshold was considered first and dropped: it hid the symptom, not the cause.
     Applies when the season is the default 24 hours and there are 4+ weeks of history; a hand-set season is kept.
     The 3-hour grouping rule stays (each hot afternoon keeps its own peak).
+
+56. **No lasting changes on hourly data** (a note explains why and points to Time settings). On the real PJM
+    file, both the old and the decision-53 version listed ~3 "changes" in every region: long weather spells, not
+    a new normal. Longer windows and daily totals did no better. The hourly-only code from 53 was removed.
+57. **Excel report fixes** (found by opening the reports in LibreOffice, then confirmed by the user in Excel):
+    hourly forecast chart uses a plain time axis (the date axis stacked 24 hours on one spot and drew vertical
+    bars); series names stored as text; Summary column A fits the longest label (Italian ones were cut).
+
+**Planned, not done: "mirror" lasting changes on daily data.** Near the start of a series, the check compares
+each date with the same date one year *later*. A real change then also shows up a year early, the other way
+round (test: a planted +25% on 1 Sep 2017 was reported as -23.7% on 31 Aug 2016, on daily totals). Strong yearly
+cycles (energy, tourism) are most affected; the sample passes. To fix on the PC, checked against MMTSF ch.6.
 
 Known limit: the % shown for a lasting change is the raw jump, seasonal movement included (on a made-up test
 with a planted +25% change at the start of September, it showed +15.9%). Daily data behaves the same way.

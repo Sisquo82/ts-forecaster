@@ -394,7 +394,10 @@ X_known = c_exog(y.index, freq, P.X if factors else None, country)      # for an
 X_fc = X_known if (factor_ok or not factors) else c_exog(y.index, freq, None, country)
 # Lasting changes look at the full history (it's fast, and an old change of level is still useful context)
 X_all = X_known if len(y_all) == len(y) else c_exog(y_all.index, freq, P_all.X if factors else None, country)
-shifts = c_shifts(y_all, m, freq, X_all)  # lasting changes in level [MMTSF ch.6.4]
+# Lasting changes in level [MMTSF ch.6.4]. Not on hourly data: tested on the public PJM energy file, every
+# region showed ~3 "changes" that were long weather spells (cold snaps, heatwaves), not a new normal.
+shifts_off = freq == "h"
+shifts = [] if shifts_off else c_shifts(y_all, m, freq, X_all)
 
 label = f"{value_col} · {target}" if series_col else value_col
 st.caption(t("series_caption", name=label, freq=t(f"freq_{freq_label}").lower(), n=count(len(y_all)),
@@ -968,6 +971,8 @@ with tabs[1]:
         for s in shifts:
             st.markdown(f"🔶 {shift_text(s)}")
         st.caption(t("sh_caption"))
+    elif shifts_off:
+        st.info(t("sh_hourly_off"))  # hourly data: not checked (weather spells look like changes)
     else:
         st.success(t("sh_none", w=t(f"sh_window_{freq}")))
 
@@ -1483,7 +1488,8 @@ if forecast_ctx:
     # Lasting changes sheet
     shifts_df = pd.DataFrame([{t("col_date"): s["date"], t("sh_col_change"): s["change"],
                                t("sh_col_before"): s["before"], t("sh_col_after"): s["after"]} for s in shifts]) \
-        if shifts else pd.DataFrame({t("sh_title"): [t("sh_none", w=t(f"sh_window_{freq}"))]})
+        if shifts else pd.DataFrame({t("sh_title"): [t("sh_hourly_off") if shifts_off
+                                                     else t("sh_none", w=t(f"sh_window_{freq}"))]})
     # The planner's own forecast vs the app [DFBP ch.12]
     pl = ctx.get("planner")
     planner_rows = [(t("pl_yours"), pct(pl["plan"]["MAE%"], False)),

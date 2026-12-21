@@ -796,7 +796,12 @@ _T = {
                    "segna il cambiamento."),
     "sh_none": ("✅ No lasting change of 10% or more (checked with {w} on each side of every date).",
                 "✅ Nessun cambiamento duraturo del 10% o più (verificato con {w} prima e dopo ogni data)."),
-    "sh_window_h": ("2 weeks", "2 settimane"),
+    "sh_hourly_off": ("ℹ️ Not checked on hourly data: hour-by-hour series (like energy use) swing with the weather "
+                      "for days or weeks, and those spells look like lasting changes. To check, switch to daily, "
+                      "weekly or monthly data under Time settings.",
+                      "ℹ️ Non verificato sui dati orari: le serie ora per ora (come i consumi di energia) oscillano col "
+                      "meteo per giorni o settimane, e questi periodi sembrano cambiamenti duraturi. Per verificarli, "
+                      "passa a dati giornalieri, settimanali o mensili nelle Impostazioni temporali."),
     "sh_window_D": ("9 weeks", "9 settimane"),
     "sh_window_W": ("9 weeks", "9 settimane"),
     "sh_window_MS": ("4 months", "4 mesi"),

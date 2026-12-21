@@ -71,7 +71,9 @@ public GitHub repo.
   out-of-stock column in use) after any change. Lasting changes: only Torino around 2024-05-08.
 - Hourly anomalies use the weekly rhythm (`core.anomaly_period`: 24 → 168 hours), or every quiet weekend morning
   is flagged as a drop. Flagged hours are grouped into events (`core.group_events`). Benchmark: the public PJM
-  hourly file, AEP at Medium = 10 events (63 hours).
+  hourly file, AEP at Medium = 10 events (63 hours). Lasting changes are not checked on hourly data (weather
+  spells look like changes; decision 56). Known open bug: "mirror" lasting changes on daily data with a strong
+  yearly cycle (see `docs/upgrade-plan.md`, after decision 57); fix it with MMTSF ch.6 at hand.
 
 ## Running and testing
 - Python environment: `%USERPROFILE%\.venvs\ts-forecaster` (kept outside the project because

@@ -949,7 +949,11 @@ with tabs[2]:
                              help=t("f_level_help"), key="level")
     with st.expander(t("f_advanced")):
         options = [key for key in core.MODEL_KEYS if key != core.BENCHMARK]  # the benchmark always runs
-        chosen = stable("multiselect", st, t("f_models"), options, "models", default=options,
+        # Hourly data: ARIMA's seasonal search takes minutes on the free hosting (3 min on a test file)
+        # and rarely wins, so it starts unticked there. Hourly files remember their own choice.
+        hourly = freq == "h"
+        chosen = stable("multiselect", st, t("f_models"), options, "models_h" if hourly else "models",
+                        default=[o for o in options if not (hourly and o in core.SLOW_MODELS)],
                         format_func=model_name, help=t("f_models_help"))
         # Off by default: the user decides whether a surprise was a one-off [decision 22]
         clean = stable_toggle(t("f_clean"), "clean_anomalies", help=t("f_clean_help"))
@@ -958,6 +962,8 @@ with tabs[2]:
     cap = core.SHORT_HISTORY.get(freq, 0)
     if cap and len(y) > cap and core.SHORT_HISTORY_MODELS & set(chosen):  # long hourly data
         st.caption(t("f_short_history", weeks=cap // 168))
+    if hourly and not core.SLOW_MODELS & set(chosen):
+        st.caption(t("f_arima_off"))
 
     # The history the models learn from: optionally with flagged anomalies replaced by "expected"
     y_model = y

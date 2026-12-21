@@ -126,6 +126,10 @@ _T = {
                     "often enough, and much faster: change it under Time settings in the sidebar.",
                     "Suggerimento: {years} anni di dati, un dato ogni {freq}. Per pianificare spesso basta un dato "
                     "ogni {coarser}, ed è molto più veloce: cambialo in Impostazioni temporali nella barra laterale."),
+    "f_arima_off": ("ARIMA is left out for hourly data: its search takes minutes here and it rarely wins. "
+                    "Add it under \"Advanced: choose the models\" if you want it anyway.",
+                    "ARIMA è escluso per i dati orari: la sua ricerca qui richiede minuti e raramente vince. "
+                    "Aggiungilo in \"Avanzate: scegli i modelli\" se lo vuoi comunque."),
     "f_short_history": ("Long hourly data: ETS, Theta, CES, ARIMA and MSTL learn from the last {weeks} weeks "
                         "(much faster, and they rely mostly on recent data anyway). The other models use the "
                         "whole history chosen in the sidebar.",
@@ -915,7 +919,8 @@ than 5), the analysis, anomalies and forecasts use only the most recent years. R
 tomorrow better than old ones, and the app stays fast. The overview charts still show the whole file, and
 the window can be changed in the sidebar. On hourly data, the classic models (ETS, Theta, CES, ARIMA, MSTL)
 learn from the last 8 weeks only: they weigh recent data most anyway, and on thousands of hours they would
-take minutes each.
+take minutes each. ARIMA is left out by default on hourly data (it can be added back under Advanced): its
+search for the daily cycle still takes minutes.
 
 ### 2 · Out-of-stock periods are demand, not sales
 When a product is out of stock, low sales don't mean low demand. Periods marked out of stock are treated as
@@ -996,7 +1001,8 @@ di 5), analisi, anomalie e previsioni usano solo gli anni più recenti. Gli anda
 domani meglio di quelli vecchi, e l'app resta veloce. I grafici di panoramica mostrano comunque tutto il file,
 e la finestra si può cambiare nella barra laterale. Sui dati orari, i modelli classici (ETS, Theta, CES, ARIMA,
 MSTL) imparano solo dalle ultime 8 settimane: danno comunque più peso ai dati recenti, e su migliaia di ore
-impiegherebbero minuti ciascuno.
+impiegherebbero minuti ciascuno. Sui dati orari ARIMA è escluso di default (si può riaggiungere in Avanzate):
+la sua ricerca del ciclo giornaliero richiede comunque minuti.
 
 ### 2 · I periodi esauriti sono domanda, non vendite
 Quando un prodotto è esaurito, vendite basse non significano domanda bassa. I periodi segnati come esauriti

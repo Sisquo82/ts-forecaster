@@ -141,6 +141,8 @@ trend/season chart 22 s. The cause was the number of points per series, not the 
 49. **Classic models on hourly data learn from the last 8 weeks** (ETS, Theta, CES, ARIMA, MSTL). On the live app,
     with 17,500 hourly points, ETS took over a minute and Theta over 2½ minutes. LightGBM and Regression keep the
     whole window. [MMTSF ch.5: exponential smoothing weighs recent data most]
+50. **ARIMA unticked by default for hourly data** (users can add it under Advanced). Even on 8 weeks it took
+    3 minutes on the live app and scored 7.1% vs 4.3–5.1% for the top models.
 
 Also: on series over 5,000 points the trend/season split smooths every few points (as R's `stl()` does by
 default). Result on the hourly window: anomalies 19.5 s → 4.6 s, nearly the same points flagged.

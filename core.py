@@ -1205,6 +1205,14 @@ def detect_anomalies(y: pd.Series, m: int, threshold: float, X: pd.DataFrame | N
     return out
 
 
+def anomaly_period(freq: str, m: int, n: int) -> int:
+    """The season the anomaly check uses. Hourly data with the default 24-hour season switches to the
+    weekly one (168 hours, which holds the daily rhythm too): with only the daily rhythm, every quiet
+    weekend morning looked like a "drop" (on the PJM energy file, 165 of 191 flagged drop hours fell on
+    weekends). Needs 4 weeks of history; a season length set by hand by the user is kept."""
+    return 168 if freq == "h" and m == 24 and n >= 4 * 168 else m
+
+
 EVENT_GAP = 3  # hourly: flagged hours at most 3 hours apart belong to the same event
 
 

@@ -480,6 +480,10 @@ _T = {
 
     # --- Forecast ----------------------------------------------------------------
     # Hourly data: unusual hours grouped into events
+    "a_weekly_note": ("Hourly data: the expected values follow both the daily and the weekly rhythm, so quiet "
+                      "weekend mornings aren't flagged as drops.",
+                      "Dati orari: i valori attesi seguono sia il ritmo giornaliero sia quello settimanale, così le "
+                      "mattine tranquille del fine settimana non vengono segnalate come cali."),
     "a_events": ("Events found", "Eventi trovati"),
     "a_events_help": ("Unusual hours at most {gap} hours apart, all going the same way (all spikes or all drops), "
                       "count as one event.",

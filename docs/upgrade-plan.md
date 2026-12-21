@@ -160,6 +160,15 @@ At medium sensitivity the PJM file flagged 243 single hours in 2 years, mostly r
     so a summer-to-winter swing isn't mistaken for "the change didn't last". [MMTSF ch.6.4]
 54. **Excel dates keep their time on hourly data** (`yyyy-mm-dd hh:mm`): before, every hour of a day showed the same date.
 
+55. **Hourly anomaly checks use the weekly rhythm** (168 hours, which holds the daily one), not just the daily one.
+    On the live app, AEP at Medium still gave 75 events, mostly short "drops". Tested on the public PJM file
+    (all 12 regions): 165 of AEP's 191 flagged drop hours fell on weekends, mostly 07:00 to 09:00. The check expected
+    the weekday morning rush every day. With the weekly rhythm, at the same thresholds: AEP 75 → 10 events
+    (243 → 63 hours), typical region 80 → 12. The remaining events in the busiest regions (COMED, NI, FE) are
+    summer heat episodes. A stricter threshold was considered first and dropped: it hid the symptom, not the cause.
+    Applies when the season is the default 24 hours and there are 4+ weeks of history; a hand-set season is kept.
+    The 3-hour grouping rule stays (each hot afternoon keeps its own peak).
+
 Known limit: the % shown for a lasting change is the raw jump, seasonal movement included (on a made-up test
 with a planted +25% change at the start of September, it showed +15.9%). Daily data behaves the same way.
 

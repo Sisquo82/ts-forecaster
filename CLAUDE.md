@@ -68,6 +68,9 @@ public GitHub repo.
 - Anomaly detection was tuned to give no false alarms on clean data. Re-check with the sample
   data (should flag exactly Milano 2024-03-15 and Roma 2023-10-10, with the sample's default
   out-of-stock column in use) after any change. Lasting changes: only Torino around 2024-05-08.
+- Hourly anomalies use the weekly rhythm (`core.anomaly_period`: 24 → 168 hours), or every quiet weekend morning
+  is flagged as a drop. Flagged hours are grouped into events (`core.group_events`). Benchmark: the public PJM
+  hourly file, AEP at Medium = 10 events (63 hours).
 
 ## Running and testing
 - Python environment: `%USERPROFILE%\.venvs\ts-forecaster` (kept outside the project because

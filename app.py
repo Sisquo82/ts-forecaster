@@ -913,7 +913,10 @@ with tabs[1]:
                   default="medium", format_func=lambda s: t(f"sens_{s}"))
     if X_known is None:
         st.info(t("a_tip"))
-    an = c_anomalies(y, m, SENSITIVITY[sens], X_known)
+    m_an = core.anomaly_period(freq, m, len(y))  # hourly: the weekly rhythm, so weekends aren't "drops"
+    if m_an != m:
+        st.caption(t("a_weekly_note"))
+    an = c_anomalies(y, m_an, SENSITIVITY[sens], X_known)
     flagged = an[an.anomaly]
     # Hourly data: back-to-back unusual hours are one event (a heatwave afternoon, an outage),
     # so a planner sees "12 events" instead of "47 anomalies". Other frequencies: one row per date.
@@ -1456,7 +1459,8 @@ if forecast_ctx:
                   (t("p_trend_strength"), num(A["strengths"][0]) if A["strengths"] else "–"),
                   (t("p_season_strength"), num(A["strengths"][1]) if A["strengths"] else "–")],
     }
-    an_report = c_anomalies(y, m, SENSITIVITY[st.session_state.get("_keep_sensitivity", "medium")], X_known)
+    an_report = c_anomalies(y, core.anomaly_period(freq, m, len(y)),
+                            SENSITIVITY[st.session_state.get("_keep_sensitivity", "medium")], X_known)
     ev_report = core.group_events(an_report) if freq == "h" else None  # hourly: events, as on screen
     res_all = st.session_state.get("all_results")
     all_part = portfolio_part = None

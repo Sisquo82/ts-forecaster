@@ -1,0 +1,166 @@
+# Upgrade plan: book-based methodology (from the 19 Dec 2026 interview)
+
+Findings behind this plan: [book-review.md](book-review.md).
+[DFBP] = Vandeput, *Demand Forecasting Best Practices* · [MMTSF] = Manokhin, *Mastering Modern Time Series Forecasting*.
+
+## Decisions (28 interview answers)
+
+**Accuracy scores**
+1. Main accuracy figure: **MAE%** (total error ÷ total sales). MAPE stays as a secondary "expert" column. [DFBP ch.8–9]
+2. **Bias** is shown in plain words, e.g. "Forecasts ran 3% too high", with an amber warning beyond ±5%. [DFBP ch.9]
+3. The best model is picked on **MAE + |Bias|**. [DFBP ch.9]
+4. RMSE moves into an expandable "more scores" section.
+
+**Benchmark**
+
+5. The benchmark is a **seasonal moving average**. The books disagree here, and DFBP's choice wins. [DFBP ch.10]
+6. The verdict is a **badge + sentence**, e.g. "32% fewer errors than a simple average" (Forecast Value Added). [DFBP ch.12, MMTSF ch.3.2]
+7. If no model beats the benchmark, the app **uses the benchmark** and says so. [DFBP ch.10]
+8. **Moving average is added as a 5th model.** Seasonal Naive stays.
+
+**Testing**
+
+9. **Rolling-origin testing with 3 windows.** [MMTSF ch.6.5]
+10. Up to 30+ seconds of waiting is OK, with a progress bar.
+11. A chart of **error by steps ahead**. [DFBP ch.6, MMTSF ch.3.7]
+12. A **band check**: "x% of real values fell inside the band". [MMTSF ch.3.8]
+
+**All series (portfolio)**
+
+13. Portfolio total is **weighted by volume**, or by **value** if the user picks an optional price/margin column. [DFBP ch.11]
+14. **ABC-XYZ grid**: ABC by forecast value, XYZ by benchmark error (not CoV). [DFBP ch.13]
+15. Built for **10–50 series**: fast models are the default in All series, ARIMA is optional.
+16. An extra **"Total"** series. [DFBP ch.5]
+
+**Data and business context**
+
+17. Data is mostly regular with **some zeros**, and zero-sale periods are handled safely. No specialist models.
+18. Optional **"out of stock" column**: those periods are treated as missing and filled, and greyed out on charts. [DFBP ch.3]
+19. **Smart default horizon** per frequency, plus a tooltip on lead time and review period. [DFBP ch.6]
+20. Tested on daily, weekly, monthly and quarterly/yearly data.
+
+**Anomalies, explanations, report**
+
+21. **Lasting shifts** (changepoints) are detected with a light method and no new heavy library. [MMTSF ch.6.4]
+22. Optional **"ignore flagged anomalies when forecasting"** toggle, off by default.
+23. Optional **"my forecast" column**, with Forecast Value Added versus the planner. [DFBP ch.12, 16]
+24. Tooltips, a rewritten Guide **and a new "Method" page**, in EN and IT.
+25. The Excel report gets **all the new KPIs**.
+26. A **short credit** to both books in the Guide/Method page, with no quoted text.
+27. **Richer sample**: same 3 shops plus price, a few stock-out days, a planner forecast and one lasting shift.
+28. Delivered in **2 phases**, with a check after each.
+
+## Model line-up: "every applicable model" (added after the first interview)
+Free Streamlit Cloud: 690 MB memory guaranteed (up to 2.7 GB), up to 2 CPU cores, sleeps after 12 hours without visitors.
+Tested on this PC with the sample (Milano, daily, 4-week forecast): peak memory ~216 MB.
+
+29. **Engine:** switch to the **statsforecast** library (~10 MB install).
+    It provides AutoETS, AutoARIMA, AutoTheta, AutoCES, MSTL and Croston.
+    The hand-built ETS and ARIMA are retired; **Regression** stays, because it explains factor effects.
+30. **Model picking:** all applicable models run automatically. Experts can untick some under "Advanced".
+31. **Ensemble:** "Combination of top 3" is added as a candidate. It only wins if it scores best in rolling tests. [MMTSF ch.1]
+32. **LightGBM:** arrives in Phase 2 as a global model across all series, and also per series. [MMTSF ch.8, DFBP ch.15]
+
+| Model | Runs when | Time on test | MAE% on test |
+|---|---|---|---|
+| Moving average, seasonal moving average (benchmark), seasonal naive | always | instant | 15.9 (seasonal MA) |
+| AutoETS, AutoTheta, AutoCES | always; seasonal form only with ≥ 2 seasons | ≤ 0.3 s | 12.9 / 12.1 / 13.2 |
+| AutoARIMA (with factors) | always | 2.1 s | 17.5 |
+| Regression (trend + season + factors) | always | fast | (current model) |
+| MSTL (weekly + yearly seasons) | daily/hourly data with ≥ 2 years | 0.25 s | 14.3 |
+| Croston family | intermittent series (many zeros) | instant | n/a |
+| LightGBM (Phase 2) | enough history; best across many series | 0.1 s | 16.7 (single series) |
+| Combination of top 3 | always, ≥ 3 models succeeded | free | – |
+
+- **Uncertainty bands:** built from each model's own rolling-test errors (conformal), so every model,
+  including ML and the ensemble, gets an honest band of the same kind. [MMTSF ch.4–5]
+- **Not included:**
+  - Prophet: heavy install, slow.
+  - TBATS: slow.
+  - scikit-learn: **blocked by Smart App Control on this PC**.
+  - Deep learning / foundation models: too heavy for free hosting (CLAUDE.md rule).
+- **Using Streamlit's free tier fully:**
+  - cache every result;
+  - `st.fragment` so a slider doesn't rerun all models;
+  - `st.status` progress panel;
+  - parallel runs on the 2 cores;
+  - pinned versions in `requirements.txt` (the docs recommend this).
+- **All series speed:** AutoARIMA is optional there, since it's the slow one.
+  The fast set takes about 1–2 s per series, so 50 series take 1–2 minutes with a progress bar.
+
+## EDA module: "Data analysis" (third interview)
+Basis in the books:
+- a data-quality step before modelling [MMTSF ch.6.2];
+- forecastability measured with a benchmark's error [DFBP ch.10] plus the ADI-CV demand class [MMTSF ch.2.4.1];
+- seasonality detection [MMTSF ch.8.5];
+- demand drivers [MMTSF ch.7, DFBP ch.15];
+- "look at the data first" as a step of model building [DFBP ch.14–15].
+
+33. **One "Data analysis" tab** replaces Explore and Patterns. Its sections fold open and shut:
+    Findings → Quality → Overview → Patterns → Forecastability → Drivers → All series.
+34. **Quality card** (green/amber/red lights):
+    - gaps and missing or irregular dates;
+    - duplicates and bad values (text, negatives);
+    - zeros and long zero runs (possible stock-outs [DFBP ch.3]);
+    - whether the history is long enough for each seasonal pattern.
+35. **Forecastability:** the error of the simple benchmark (seasonal moving average),
+    plus the demand class: smooth / erratic / intermittent / lumpy.
+    The coefficient of variation is not used on its own [DFBP ch.10].
+36. **Automatic findings:** 3–5 plain-language sentences at the top. They also go into the report.
+37. **New charts:** year-over-year overlay, calendar heatmap, distribution (histogram + box plot by month or weekday),
+    rolling year-on-year growth. These add to the existing moving-average, decomposition, seasonal-profile and ACF/PACF charts.
+38. **Drivers:**
+    - promo and holiday uplift compared with similar ordinary days, e.g. "promo days +24%";
+    - correlations with each factor;
+    - a price-vs-sales scatter.
+39. **Across series:**
+    - overview table: size, growth, seasonality, demand class, quality light;
+    - Pareto share of total (it feeds ABC in Phase 2);
+    - a similarity heatmap showing which series move together.
+40. **Plain words first.** Technical tests (ADF, ACF/PACF, p-values) move into an "expert details" expander.
+41. **EDA feeds the forecast,** with visible notes the user can override:
+    - the detected season sets the models' season;
+    - the demand class switches Croston on;
+    - a short history disables yearly patterns;
+    - quality issues show a warning on the Forecast tab.
+42. **Season length is detected** from the data (autocorrelation/periodogram) and suggested,
+    pre-filling the "Time settings" field. [MMTSF ch.8.5]
+43. A **"Data analysis" sheet** in the Excel report, placed right after Summary.
+44. **EDA is built first, in Phase 1,** because it comes first in the user journey and feeds the models.
+
+## Phase 1: data analysis + forecast quality (check with you after)
+- **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
+- Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.
+- `core.py`:
+  - MAE%, Bias%, combined score, MAPE kept; error-by-horizon values; band coverage.
+  - Moving-average model and seasonal-moving-average benchmark.
+  - Benchmark fallback; rolling-origin testing (3 windows); zero-safe metrics.
+- `app.py`:
+  - Forecast tab: new score table, verdict badge, bias sentence, horizon chart, band check, progress bar.
+  - Smart default horizon.
+  - "More scores" expander.
+- `report.py`: Summary, Models and Forecast sheets with the new KPIs.
+- `i18n.py`: all new text in EN and IT, plus tooltips.
+- **Checks:**
+  - Sample data and the Italian CSV, in both languages.
+  - Anomaly check still flags exactly Milano 2024-03-15 and Roma 2023-10-10.
+  - Timing on the sample.
+
+## Phase 2: portfolio and business context
+- **LightGBM:** a global model learning across all series (promos, prices, lags, calendar), also usable per series.
+- **All series:**
+  - Weighted portfolio KPIs, with an optional price column.
+  - ABC-XYZ grid and a "Total" series.
+  - Fast models by default, ARIMA optional.
+- **New optional columns:** out-of-stock and "my forecast" (Forecast Value Added versus the planner).
+- **Anomalies:** lasting-shift detection, plus the "ignore anomalies when forecasting" toggle.
+- **Sample:** richer sample data.
+- **Explanations:** Method page, Guide rewrite and book credit.
+- **Excel report:** remaining sheets (portfolio, ABC-XYZ, shifts).
+- **Docs:** CLAUDE.md "Product decisions" updated, README features updated.
+
+## Open risks
+- **Phase 1 is now large** (EDA + forecast quality). If you'd like an earlier look, I can stop after EDA for a quick check
+  before moving on to the forecast upgrades.
+- **Speed:** rolling tests with ARIMA on daily data could exceed 30 s on free hosting. I'll measure, and limit ARIMA's search if needed.
+- **Anomaly tuning:** stock-out and shift handling touch the anomaly code. The re-check rule in CLAUDE.md applies.

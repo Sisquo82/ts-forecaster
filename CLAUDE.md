@@ -1,0 +1,119 @@
+# Time Series Analyzer & Forecaster
+
+Claude reads this file at the start of every session. Edit it freely: it's your project brief.
+
+## What this is
+A bilingual (English / Italian) Streamlit app for analyzing and forecasting business time series
+(sales, orders, visits). It's a **portfolio piece for clients**, so polish, clarity and reliability
+matter more than exotic features. It will be published on Streamlit Community Cloud from a
+public GitHub repo.
+
+## About me and how I like to work
+- I'm new to coding: explain decisions in plain language, avoid jargon, keep the code readable
+  and commented for a beginner.
+- **Interview me before building anything substantial.** Ask about requirements, show the plan,
+  and wait for my go-ahead.
+- Recommend one option when there's a choice; don't list every alternative.
+
+## Product decisions already made
+- Audience: clients / portfolio. Data: business metrics (daily to monthly).
+- Features: several series at once, outside factors (user columns + public holidays by country),
+  anomaly detection, Excel report.
+- Full list of decisions (1-44) and the phase plan: `docs/upgrade-plan.md`. Phase 2 added: optional
+  columns (out of stock = lost demand, "my forecast" with FVA vs the planner, price for value weighting),
+  LightGBM per series and global, lasting-change detection, "ignore anomalies" switch, portfolio KPIs,
+  ABC-XYZ grid (ABC by forecast value, XYZ by benchmark error), Total row, Method tab with book credit.
+- Languages: English and Italian with a switch. Default theme: light.
+- Footer: "Built by Francesco Calore" + LinkedIn + GitHub (set at the top of `app.py`).
+
+## How the code is organised
+- `app.py`: the screens (Streamlit UI). No modelling logic here.
+- `core.py`: the engine (file reading, date/number parsing, series preparation, models, anomalies).
+  No Streamlit code here, so it can be tested with plain Python.
+- `i18n.py`: **every** user-facing text, as `"key": ("English", "Italiano")`. Never hard-code text
+  in `app.py` or `report.py`. Always add both languages.
+- `report.py`: the Excel report (openpyxl).
+- `.streamlit/config.toml`: the theme.
+
+## Rules learned the hard way
+- Widgets whose labels are translated must use the `stable(...)` helper in `app.py`. Otherwise
+  Streamlit forgets the user's choice when the language changes.
+- Don't import `statsmodels.api` (Windows Smart App Control blocks one of its files on this PC).
+  Import the specific modules instead (e.g. `statsmodels.regression.linear_model.OLS`).
+- scikit-learn is also blocked by Smart App Control on this PC (its compiled files won't load). Don't depend
+  on it; LightGBM works if you use its own `lgb.train` interface (its `LGBMRegressor` needs scikit-learn).
+- Pass plain values (not `DatetimeIndex`) into `@st.cache_data` functions: indexes can't be cached.
+- Never update a Streamlit element (progress bar, status) from inside an `@st.cache_data` function:
+  Streamlit tries to replay it and crashes. Models are cached one at a time (`c_run_one`) and the
+  progress bar is updated between them.
+- After changing `core.py`, restart the Streamlit server: the running app can keep the old version.
+- When days are added up into weeks/months, incomplete first/last periods are dropped
+  (`prepare_series`): a "week" holding 1 day looks like a slump and skews everything downstream.
+- On/off switches with translated labels use `stable_toggle(...)` (same reason as `stable(...)`).
+- Dates: `core.to_dates` handles day-first vs month-first. Test any change with Italian dates
+  (`31/12/2024`, `01/02/2021`) and ISO dates (`2024-12-31`).
+- Anomaly detection was tuned to give no false alarms on clean data. Re-check with the sample
+  data (should flag exactly Milano 2024-03-15 and Roma 2023-10-10, with the sample's default
+  out-of-stock column in use) after any change. Lasting changes: only Torino around 2024-05-08.
+
+## Running and testing
+- Python environment: `%USERPROFILE%\.venvs\ts-forecaster` (kept outside the project because
+  the project path is too long for Windows).
+- Run: `& "$env:USERPROFILE\.venvs\ts-forecaster\Scripts\streamlit.exe" run app.py`
+- Add new packages to `requirements.txt` too, or the published app will break.
+- After changes, check the app in the browser in **both languages**, with the sample data and
+  an uploaded Italian-style CSV.
+
+## Reference books: the app's methodology
+Two books in `references/` are the **primary authority** for how this app forecasts, measures
+and explains things. Rely on them heavily, ahead of general knowledge.
+
+| Tag | File | Role |
+|---|---|---|
+| **[DFBP]** | `references/Demand_Forecasting_Best_Practices.md` | **The "what and why"**: business practice. What planners need, which metrics and benchmarks, how to judge a good forecast, how to present it. |
+| **[MMTSF]** | `references/Mastering_Modern_Time_Series_Forecasting.md` | **The "how"**: methods. Forecastability, metrics in depth, ARIMA, exponential smoothing, evaluation, feature engineering, ML. |
+
+### How to use them
+1. **Before designing or changing a feature, check what the books say about it.** Use the chapter
+   maps below to open only the relevant chapter (read by line range). Never load a whole book:
+   they are huge (DFBP ≈ 5,000 lines, MMTSF ≈ 24,000 lines).
+2. **Cite the source** whenever a decision comes from a book, both in your explanation to me and
+   in a short code comment, e.g. `# Benchmark against seasonal naive [DFBP ch.10]`.
+3. **If the books disagree,** DFBP decides *what* the app shows business users (metrics, KPIs,
+   wording), and MMTSF decides *how* it is computed. Tell me about the disagreement.
+4. **If the books disagree with the current code,** don't silently change it: tell me, recommend
+   an option, and wait for my go-ahead (big changes still need the interview).
+5. **Stay within the app's limits:** the app must stay light and beginner-readable, and run on
+   the free Streamlit Cloud (about 1 GB of memory). Ideas from the deep learning, Transformer and
+   foundation-model chapters (MMTSF ch.9–11) are background only. Propose them to me first; never
+   add heavy libraries (PyTorch, TensorFlow…) on your own.
+6. **Explanations in the app** (Guide tab, captions, tooltips) should follow the books' concepts
+   and vocabulary, rewritten in your own words, in both English and Italian.
+7. **Never quote long passages or copy code verbatim** from the books into the app or the repo.
+   These are licensed copies (DFBP carries a personal licence watermark), and the repo is public.
+
+### Chapter map: [DFBP] Demand Forecasting Best Practices (start lines)
+- Part 1, Forecasting demand: ch.1 Excellence (525) · ch.2 Introduction (623) · ch.3 Unconstrained demand vs sales (763) · ch.4 Collaboration & bullwhip (877) · ch.5 Hierarchies & aggregation level (1097) · ch.6 Forecast horizon (1227) · ch.7 Reconciliation / one-number forecast (1481)
+- Part 2, Measuring quality: ch.8 Metrics: bias, MAE, MAPE, RMSE (1743) · ch.9 Choosing the best KPI (2129) · ch.10 What is a good error? Benchmarks (2347) · ch.11 Accuracy on a portfolio, value-weighted KPIs (2529)
+- Part 3, Process: ch.12 Forecast Value Added (2749) · ch.13 ABC-XYZ segmentation (3011)
+- Part 4, Methods: ch.14 Statistical forecasting (3227) · ch.15 Machine learning (3573) · ch.16 Judgmental forecasting (4397) · ch.17 Now it's your turn (4739)
+
+### Chapter map: [MMTSF] Mastering Modern Time Series Forecasting (start lines)
+- ch.1 Evolution & principles (851) · ch.2 Forecastability (1399) · ch.3 Forecasting metrics, + metric crosswalk appendix (4131) · ch.4 ARIMA, incl. practical model selection at 7257 (5235) · ch.5 Exponential smoothing (≈7400) · ch.6 Performance evaluation: cross-validation, drift & changepoint detection (10815) · ch.7 Feature engineering (12875) · ch.8 Advanced ML (16871) · ch.9 Deep learning (19961) · ch.10 Transformers (21927) · ch.11 Foundation models (22909)
+
+### Where each app feature should look first
+| App feature | Read first |
+|---|---|
+| Error scores, best-model choice, Excel report KPIs | DFBP ch.8–11 · MMTSF ch.3 |
+| Baselines / "is this forecast good?" | DFBP ch.10 · MMTSF ch.2 |
+| Backtesting (Step 1 of Forecast tab) | MMTSF ch.6 |
+| ARIMA settings | MMTSF ch.4 (esp. 4.9) |
+| Exponential smoothing | MMTSF ch.5 · DFBP ch.14 |
+| Outside factors, promotions, holidays | MMTSF ch.7 · DFBP ch.3, 15 |
+| Anomalies, changes in behaviour | MMTSF ch.6 (drift & changepoints) · DFBP ch.3 |
+| "All series" tab, portfolio view, segmentation | DFBP ch.5, 11, 13 |
+| Forecast horizon defaults | DFBP ch.6 |
+| Wording for business users | DFBP throughout |
+
+To add more references later: put the file in `references/`, give it a short name, and add a row
+to the first table above.

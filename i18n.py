@@ -6,7 +6,8 @@ To fix a translation, just edit the text here.
 
 _T = {
     # --- General -------------------------------------------------------------
-    "title": ("📈 Time Series Analyzer & Forecaster", "📈 Analisi e Previsione di Serie Temporali"),
+    # App title: the same English text in both languages, by choice
+    "title": ("📈 Time Series Analysis & Forecasting", "📈 Time Series Analysis & Forecasting"),
     "subtitle": ("Upload your business data, discover its patterns, spot anomalies and forecast what comes next.",
                  "Carica i tuoi dati aziendali, scopri i loro andamenti, individua le anomalie e prevedi il futuro."),
     "built_by": ("Built by", "Realizzato da"),  # Excel report only

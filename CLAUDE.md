@@ -1,4 +1,4 @@
-# Time Series Analyzer & Forecaster
+# Time Series Analysis & Forecasting
 
 Claude reads this file at the start of every session. Edit it freely: it's your project brief.
 
@@ -24,6 +24,7 @@ public GitHub repo.
   LightGBM per series and global, lasting-change detection, "ignore anomalies" switch, portfolio KPIs,
   ABC-XYZ grid (ABC by forecast value, XYZ by benchmark error), Total row, Method tab with book credit.
 - Languages: English and Italian with a switch. Default theme: light.
+- App title: "📈 Time Series Analysis & Forecasting" (same English text in both languages).
 - Footer: "✨ Vibe coded by Francesco Calore using Claude Code" (same English text in both languages, key
   `footer_credit`) + LinkedIn + GitHub (set at the top of `app.py`). The Excel report keeps its "Built by" row.
 

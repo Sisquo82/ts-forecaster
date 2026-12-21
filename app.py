@@ -1,5 +1,5 @@
 """
-Time Series Analyzer & Forecaster: the screens.
+Time Series Analysis & Forecasting: the screens.
 
   core.py    the engine (data cleaning, models, anomalies)
   i18n.py    every piece of text, in English and Italian
@@ -27,7 +27,7 @@ AUTHOR_LINKS = {
     "GitHub": "https://github.com/Sisquo82/",
 }
 
-st.set_page_config(page_title="Time Series Analyzer & Forecaster", page_icon="📈", layout="wide")
+st.set_page_config(page_title="Time Series Analysis & Forecasting", page_icon="📈", layout="wide")
 
 BLUE, ORANGE, TEAL, GREY, RED = "#1f4e79", "#e07b39", "#2a9d8f", "#8d99ae", "#d62828"
 MODEL_COLORS = {"ma": GREY, "naive": "#adb5bd", "ets": ORANGE, "theta": "#f4a261", "ces": "#e9c46a",

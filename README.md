@@ -1,4 +1,4 @@
-# 📈 Time Series Analyzer & Forecaster
+# 📈 Time Series Analysis & Forecasting
 
 A bilingual (English / Italian) Streamlit app for business time series. Upload sales, orders or
 visits, and in a few clicks you can:

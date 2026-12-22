@@ -175,6 +175,9 @@ At medium sensitivity the PJM file flagged 243 single hours in 2 years, mostly r
 57. **Excel report fixes** (found by opening the reports in LibreOffice, then confirmed by the user in Excel):
     hourly forecast chart uses a plain time axis (the date axis stacked 24 hours on one spot and drew vertical
     bars); series names stored as text; Summary column A fits the longest label (Italian ones were cut).
+    Follow-up after the user opened the hourly report in Excel: the chart was missing (an axis link Excel
+    rejects), then drawn as bars (Excel picks a date axis by itself for date labels), then the legend covered
+    the dates. All three fixed and confirmed in Excel. Lesson: test report charts in real Excel, not LibreOffice.
 
 **Planned, not done: "mirror" lasting changes on daily data.** Near the start of a series, the check compares
 each date with the same date one year *later*. A real change then also shows up a year early, the other way

@@ -155,6 +155,7 @@ def build_report(t, meta, y, forecast_df, scores_df, anomalies, all_part, level,
         if hourly:
             # Hourly: a plain time line. A date axis puts all 24 hours of a day on the same spot,
             # which draws vertical bars instead of a line. One label per day.
+            chart.x_axis.auto = False  # Excel would otherwise turn date labels into a date axis by itself
             chart.x_axis.number_format = "dd mmm"
             chart.x_axis.tickLblSkip = chart.x_axis.tickMarkSkip = 24
         else:

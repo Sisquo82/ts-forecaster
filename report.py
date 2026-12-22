@@ -161,6 +161,9 @@ def build_report(t, meta, y, forecast_df, scores_df, anomalies, all_part, level,
             chart.x_axis = DateAxis(crossAx=100)
             chart.x_axis.number_format = "mmm yy"
             chart.x_axis.majorTimeUnit = "months"
+        # The vertical axis must point to the horizontal axis actually in use (Excel drops the whole
+        # chart if it points to one that doesn't exist; LibreOffice doesn't mind, so test in Excel)
+        chart.y_axis.crossAx = chart.x_axis.axId
         chart.x_axis.axPos = "b"  # along the bottom
         chart.y_axis.number_format = "#,##0"
         chart.y_axis.tickLblPos = chart.x_axis.tickLblPos = "nextTo"  # always show the axis numbers

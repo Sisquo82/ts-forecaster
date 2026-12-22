@@ -12,6 +12,9 @@ _T = {
                  "Carica i tuoi dati aziendali, scopri i loro andamenti, individua le anomalie e prevedi il futuro."),
     "built_by": ("Built by", "Realizzato da"),  # Excel report only
     # App footer: the same English text in both languages, by choice
+    "theme_to_dark": ("🌙 Dark mode", "🌙 Tema scuro"),
+    "theme_to_light": ("☀️ Light mode", "☀️ Tema chiaro"),
+    "theme_tip": ("Switch between light and dark", "Passa dal tema chiaro a quello scuro e viceversa"),
     "footer_credit": ("✨ Vibe coded by {name} using Claude Code", "✨ Vibe coded by {name} using Claude Code"),
     "welcome": ("👈 Upload a CSV or Excel file in the sidebar, or try the sample dataset to start.",
                 "👈 Carica un file CSV o Excel nella barra laterale, oppure prova i dati di esempio."),

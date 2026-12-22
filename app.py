@@ -9,6 +9,8 @@ Time Series Analysis & Forecasting: the screens.
 Run it on your computer with:   streamlit run app.py
 """
 
+import json
+
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
@@ -31,7 +33,9 @@ st.set_page_config(page_title="Time Series Analysis & Forecasting", page_icon="�
 
 # Few colors, each with one meaning [handoff section 6.4]: dark blue = history, teal = the chosen forecast and
 # good news, greys = everything secondary, red = alerts and drops. Same values as .streamlit/config.toml.
-BLUE, TEAL, GREY, DARK_GREY, LIGHT_GREY, RED = "#1f4e79", "#2a9d8f", "#8d99ae", "#5c677d", "#c0c7d0", "#d62828"
+# BLUE is a mid blue so history lines stay readable on the dark (navy) theme too.
+BLUE, TEAL, GREY, LIGHT_GREY, RED = "#3b6ea5", "#2a9d8f", "#8d99ae", "#c0c7d0", "#d62828"
+AMBER = "#d97706"  # warning text (e.g. bias above 5%), readable on both themes
 OTHER_GREYS = ["#8d99ae", "#adb5bd", "#6c757d", "#b8c1cc", "#495057"]  # other models: told apart by shade
 
 
@@ -176,6 +180,60 @@ def footer():
         f"{t('footer_credit', name=f'<b>{AUTHOR_NAME}</b>')}{' · ' + links if links else ''}</div>",
         unsafe_allow_html=True,
     )
+    theme_toggle()
+
+
+def theme_toggle():
+    """A light/dark button in the top bar, visible on every tab and while scrolling.
+    Streamlit has no command to change the theme from Python, so this small script presses Streamlit's own
+    theme buttons (menu ⋮ → Light / Dark) for the visitor: nothing reloads, nothing is lost.
+    It only reads and clicks Streamlit's menu; it sends nothing anywhere. Texts come from i18n.py."""
+    labels = json.dumps({"to_dark": t("theme_to_dark"), "to_light": t("theme_to_light"),
+                         "tip": t("theme_tip")})
+    st.html(f"""<script>
+(() => {{
+  window.__tsThemeLabels = {labels};            // refreshed on every run, so the language follows the switch
+  if (window.__tsThemeTimer) return;           // the rest is set up once per page
+  const dark = () => {{                         // is the page dark right now? (from its background color)
+    const app = document.querySelector('.stApp'); if (!app) return false;
+    const [r, g, b] = getComputedStyle(app).backgroundColor.match(/\\d+/g).map(Number);
+    return (0.299 * r + 0.587 * g + 0.114 * b) < 128;
+  }};
+  const wait = (sel, tries = 40) => new Promise(ok => {{
+    const look = () => {{ const el = document.querySelector(sel);
+      if (el || !tries--) ok(el); else setTimeout(look, 50); }};
+    look();
+  }});
+  async function flip() {{
+    const target = dark() ? 'Light' : 'Dark';
+    const menu = document.querySelector('[data-testid="stMainMenu"] button'); if (!menu) return;
+    menu.click();
+    const item = await wait('[data-testid="stMainMenuItem-theme-' + target + '"]');
+    if (item) item.click();
+    if (document.querySelector('[data-testid="stMainMenuPopover"]'))
+      document.dispatchEvent(new KeyboardEvent('keydown', {{key: 'Escape', bubbles: true}}));
+  }}
+  function draw() {{                            // (re)place the button and keep its text up to date
+    const L = window.__tsThemeLabels;
+    let btn = document.getElementById('ts-theme-toggle');
+    if (!btn) {{
+      btn = document.createElement('button'); btn.id = 'ts-theme-toggle'; btn.type = 'button';
+      btn.style.cssText = 'margin-right:8px;padding:4px 12px;border-radius:999px;cursor:pointer;' +
+        'font:inherit;font-size:0.85rem;background:transparent;color:inherit;' +
+        'border:1px solid rgba(141,153,174,0.6);white-space:nowrap';
+      btn.addEventListener('click', flip);
+      const menu = document.querySelector('[data-testid="stMainMenu"]');
+      if (menu && menu.parentElement) menu.parentElement.insertBefore(btn, menu);
+      else {{ btn.style.cssText += ';position:fixed;top:12px;right:64px;z-index:999990'; document.body.appendChild(btn); }}
+    }}
+    const text = dark() ? L.to_light : L.to_dark;
+    if (btn.textContent !== text) btn.textContent = text;
+    btn.title = L.tip; btn.setAttribute('aria-label', text);
+  }}
+  window.__tsThemeTimer = setInterval(draw, 400);
+  draw();
+}})();
+</script>""", unsafe_allow_javascript=True)
 
 
 # ---------------------------------------------------------------------------
@@ -705,7 +763,7 @@ with tabs[0]:
                 st.info(t("ov_growth_need"))
             else:
                 fig = go.Figure(go.Scatter(x=yoy.index, y=yoy.values, line=dict(color=BLUE, width=2),
-                                           fill="tozeroy", fillcolor="rgba(31,78,121,0.08)", name=t("ov_growth")))
+                                           fill="tozeroy", fillcolor="rgba(59,110,165,0.12)", name=t("ov_growth")))
                 fig.add_hline(y=0, line_color=GREY)
                 st.plotly_chart(line_layout(fig, 360).update_yaxes(ticksuffix="%"), width="stretch")
                 st.caption(t("ov_growth_caption"))
@@ -1090,7 +1148,7 @@ with tabs[2]:
                          "MAE": s["MAE"], "RMSE": s["RMSE"], "MAPE %": s["MAPE%"], t("f_col_score"): s["score"]})
         table = pd.DataFrame(rows)
         main_cols = list(table.columns[:5])
-        amber = lambda v: "color: #b45309; font-weight: 600" if pd.notna(v) and abs(v) > 5 else ""
+        amber = lambda v: f"color: {AMBER}; font-weight: 600" if pd.notna(v) and abs(v) > 5 else ""
         st.dataframe(table[main_cols].style.format({t("f_col_error"): lambda v: pct(v, False), t("f_col_bias"): pct,
                                                     main_cols[4]: lambda v: pct(v, False)})
                      .map(amber, subset=[t("f_col_bias")]),
@@ -1194,7 +1252,7 @@ with tabs[2]:
             plan_future = P.planner.reindex(fidx)
             if plan_future.notna().any():
                 fig.add_scatter(x=fidx, y=plan_future, name=t("pl_yours_line"),
-                                line=dict(color=DARK_GREY, width=2, dash="dot"))
+                                line=dict(color=GREY, width=2, dash="dot"))
         st.plotly_chart(line_layout(fig, 450), width="stretch")
 
         c1, c2, c3 = st.columns(3)
@@ -1395,9 +1453,9 @@ with tabs[3]:
                                             **{c: fmt for c in money}})
                          .map(lambda v: f"color: {TEAL if v >= 0 else RED}; font-weight: 600" if pd.notna(v) else "",
                               subset=[t("all_change")])
-                         .map(lambda v: "color: #b45309; font-weight: 600" if pd.notna(v) and abs(v) > 5 else "",
+                         .map(lambda v: f"color: {AMBER}; font-weight: 600" if pd.notna(v) and abs(v) > 5 else "",
                               subset=[t("f_col_bias")])
-                         .apply(lambda row: ["font-weight: 700; background-color: #f1f5f9"
+                         .apply(lambda row: ["font-weight: 700; background-color: rgba(141,153,174,0.18)"
                                              if total_rows[row.name] else "" for _ in row], axis=1),
                          width="stretch", hide_index=True,
                          column_config={t("all_fva"): st.column_config.Column(help=t("all_fva_help")),
@@ -1411,8 +1469,12 @@ with tabs[3]:
             if "class" in summ:
                 st.markdown(f"**{t('abc_title')}**")
                 grid = abc_grid(singles_df)
-                priority = [["#fecaca", "#fed7aa", "#fef3c7"], ["#fed7aa", "#fef3c7", "#ecfccb"],
-                            ["#fef3c7", "#ecfccb", "#dcfce7"]]  # top-left (important + hard) = review first
+                # see-through tints (red -> green), readable on the light and the dark theme
+                red, orange, yellow, lime, green = ("rgba(239,68,68,0.30)", "rgba(249,115,22,0.28)",
+                                                    "rgba(234,179,8,0.25)", "rgba(132,204,22,0.22)",
+                                                    "rgba(34,197,94,0.20)")
+                priority = [[red, orange, yellow], [orange, yellow, lime],
+                            [yellow, lime, green]]  # top-left (important + hard) = review first
                 st.dataframe(grid.style.apply(lambda col: [f"background-color: {priority[i][grid.columns.get_loc(col.name)]}"
                                                            for i in range(3)], axis=0),
                              width="stretch")

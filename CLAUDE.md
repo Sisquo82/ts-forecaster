@@ -23,7 +23,7 @@ public GitHub repo.
   columns (out of stock = lost demand, "my forecast" with FVA vs the planner, price for value weighting),
   LightGBM per series and global, lasting-change detection, "ignore anomalies" switch, portfolio KPIs,
   ABC-XYZ grid (ABC by forecast value, XYZ by benchmark error), Total row, Method tab with book credit.
-- Languages: English and Italian with a switch. Default theme: light.
+- Languages: English and Italian with a switch. Themes: light and dark, following the device, with a button.
 - App title: "📈 Time Series Analysis & Forecasting" (same English text in both languages).
 - Footer: "✨ Vibe coded by Francesco Calore using Claude Code" (same English text in both languages, key
   `footer_credit`) + LinkedIn + GitHub (set at the top of `app.py`). The Excel report keeps its "Built by" row.
@@ -35,9 +35,14 @@ public GitHub repo.
 - `i18n.py`: **every** user-facing text, as `"key": ("English", "Italiano")`. Never hard-code text
   in `app.py` or `report.py`. Always add both languages.
 - `report.py`: the Excel report (openpyxl).
-- `.streamlit/config.toml`: the theme (teal accent `#2a9d8f`, Inter font served from `static/fonts`, no custom CSS).
-  Chart colors: dark blue = history, teal = chosen forecast and good news, greys = everything else, red = alerts
-  and drops (constants and `model_color` at the top of `app.py`). Keep it to these four when adding charts.
+- `.streamlit/config.toml`: two themes, light and dark (navy), sharing the teal accent `#2a9d8f` and the Inter font
+  served from `static/fonts`. Default follows the visitor's device. No custom CSS.
+  Chart colors: mid blue `#3b6ea5` = history, teal = chosen forecast and good news, greys = everything else, red =
+  alerts and drops (constants and `model_color` at the top of `app.py`). Keep it to these four, and check new charts
+  and colored table cells in **both** themes (use see-through tints, not fixed pale backgrounds).
+- Light/dark button in the top bar: `theme_toggle()` in `app.py`. Streamlit can't change the theme from Python, so a
+  small script presses Streamlit's own menu buttons (`stMainMenu`, `stMainMenuItem-theme-Light/Dark`). After a
+  Streamlit upgrade, check that the button still switches the theme: those names could change.
 
 ## Rules learned the hard way
 - Widgets whose labels are translated must use the `stable(...)` helper in `app.py`. Otherwise

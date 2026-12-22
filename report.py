@@ -171,6 +171,8 @@ def build_report(t, meta, y, forecast_df, scores_df, anomalies, all_part, level,
         chart.x_axis.delete = False
         chart.y_axis.delete = False
         chart.legend.position = "b"
+        chart.legend.overlay = False  # legend and title get their own space, never on top of the plot
+        chart.title.overlay = False
         ws.add_chart(chart, "G2")
 
         # --- Models -------------------------------------------------------------

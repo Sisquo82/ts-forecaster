@@ -29,10 +29,18 @@ AUTHOR_LINKS = {
 
 st.set_page_config(page_title="Time Series Analysis & Forecasting", page_icon="📈", layout="wide")
 
-BLUE, ORANGE, TEAL, GREY, RED = "#1f4e79", "#e07b39", "#2a9d8f", "#8d99ae", "#d62828"
-MODEL_COLORS = {"ma": GREY, "naive": "#adb5bd", "ets": ORANGE, "theta": "#f4a261", "ces": "#e9c46a",
-                "arima": TEAL, "mstl": "#264653", "croston": "#6d597a", "regression": "#7b2cbf", "lgbm": "#2b9348",
-                "lgbm_global": "#55a630", "combo": RED}
+# Few colors, each with one meaning [handoff section 6.4]: dark blue = history, teal = the chosen forecast and
+# good news, greys = everything secondary, red = alerts and drops. Same values as .streamlit/config.toml.
+BLUE, TEAL, GREY, DARK_GREY, LIGHT_GREY, RED = "#1f4e79", "#2a9d8f", "#8d99ae", "#5c677d", "#c0c7d0", "#d62828"
+OTHER_GREYS = ["#8d99ae", "#adb5bd", "#6c757d", "#b8c1cc", "#495057"]  # other models: told apart by shade
+
+
+def model_color(key, highlight):
+    """Teal for the model in focus (best or chosen), a shade of grey for the others."""
+    if highlight:
+        return TEAL
+    keys = core.MODEL_KEYS + ["lgbm_global"]
+    return OTHER_GREYS[keys.index(key) % len(OTHER_GREYS)] if key in keys else GREY
 SENSITIVITY = {"low": 6.0, "medium": 4.5, "high": 3.5}
 STEPS_PER_YEAR = {"h": 8736, "D": 364, "W": 52, "MS": 12, "QS": 4, "YS": 1}  # 364 days keeps weekdays aligned
 MONTHS = {"en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -662,9 +670,9 @@ with tabs[0]:
                 roll = y_all.rolling(window, center=True)
                 mid, sd = roll.mean(), roll.std()
                 fig.add_scatter(x=y_all.index, y=mid + sd, line=dict(width=0), showlegend=False, hoverinfo="skip")
-                fig.add_scatter(x=y_all.index, y=mid - sd, fill="tonexty", fillcolor="rgba(224,123,57,0.15)",
+                fig.add_scatter(x=y_all.index, y=mid - sd, fill="tonexty", fillcolor="rgba(42,157,143,0.12)",
                                 line=dict(width=0), name=t("std_band"), hoverinfo="skip")
-                fig.add_scatter(x=y_all.index, y=mid, name=t("ma_name", w=window), line=dict(color=ORANGE, width=2.5))
+                fig.add_scatter(x=y_all.index, y=mid, name=t("ma_name", w=window), line=dict(color=TEAL, width=2.5))
             add_stockout_marks(fig, P_all)
             st.plotly_chart(line_layout(fig, 430, slider=True), width="stretch")
         with v_year:
@@ -716,7 +724,7 @@ with tabs[0]:
 
             st.markdown(f"**{t('p_profile')}**")
             prof = seasonal_profile(stl)
-            fig = go.Figure(go.Bar(x=prof.index, y=prof.values, marker_color=np.where(prof.values >= 0, TEAL, ORANGE)))
+            fig = go.Figure(go.Bar(x=prof.index, y=prof.values, marker_color=np.where(prof.values >= 0, TEAL, GREY)))
             fig.update_layout(height=300, margin=dict(t=10, b=10), yaxis_title=t("p_vs_trend"), yaxis_ticksuffix="%")
             st.plotly_chart(fig, width="stretch")
             st.markdown(t("p_profile_text_h" if hourly_day() else "p_profile_text", top=prof.idxmax(),
@@ -734,7 +742,7 @@ with tabs[0]:
                 else:
                     Line = go.Scattergl if long else go.Scatter
                     fig.add_trace(Line(x=s.index, y=s, name=name, mode="lines",
-                                       line=dict(color=GREY if i == 4 else BLUE if i == 1 else ORANGE)), row=i, col=1)
+                                       line=dict(color=GREY if i == 4 else BLUE if i == 1 else TEAL)), row=i, col=1)
             fig.update_layout(height=600, showlegend=False, margin=dict(t=30, b=10))
             st.plotly_chart(fig, width="stretch")
 
@@ -754,9 +762,9 @@ with tabs[0]:
                 fig = make_subplots(rows=1, cols=2, subplot_titles=[t("p_acf"), t("p_pacf")])
                 for i, vals in enumerate([acf(y, nlags=nlags)[1:], pacf(y, nlags=nlags)[1:]], start=1):
                     fig.add_bar(x=np.arange(1, nlags + 1), y=vals, row=1, col=i,
-                                marker_color=np.where(np.abs(vals) > bound, BLUE, "#c0c7d0"))
+                                marker_color=np.where(np.abs(vals) > bound, BLUE, LIGHT_GREY))
                     for b in (bound, -bound):
-                        fig.add_hline(y=b, line_dash="dot", line_color=ORANGE, row=1, col=i)
+                        fig.add_hline(y=b, line_dash="dot", line_color=GREY, row=1, col=i)
                 fig.update_layout(height=330, showlegend=False, margin=dict(t=30, b=10))
                 fig.update_xaxes(title_text=t("p_lag"))
                 st.plotly_chart(fig, width="stretch")
@@ -840,7 +848,7 @@ with tabs[0]:
                     fig = make_subplots(specs=[[{"secondary_y": True}]])
                     fig.add_bar(x=p.iloc[:, 0], y=p["_share"], marker_color=BLUE, name=t("ser_share"))
                     fig.add_scatter(x=p.iloc[:, 0], y=p["_share"].cumsum(), mode="lines+markers", name=t("ser_cum"),
-                                    line=dict(color=ORANGE), secondary_y=True)
+                                    line=dict(color=TEAL), secondary_y=True)
                     fig.update_yaxes(ticksuffix="%", secondary_y=False)
                     fig.update_yaxes(ticksuffix="%", range=[0, 105], secondary_y=True)
                     fig.update_layout(height=340, margin=dict(t=10, b=10), legend=dict(orientation="h", y=1.1))
@@ -944,7 +952,7 @@ with tabs[1]:
     add_stockout_marks(fig)
     for s in shifts:  # lasting changes: a dashed vertical line where the level moved
         if s["date"] >= y.index[0]:  # (changes before the recent window aren't on this chart)
-            fig.add_vline(x=s["date"], line=dict(color=ORANGE, dash="dash", width=1.5))
+            fig.add_vline(x=s["date"], line=dict(color=RED, dash="dash", width=1.5))
     st.plotly_chart(line_layout(fig, 430, slider=True), width="stretch")
     if len(y) < len(y_all):
         st.caption(t("a_window_note", start=fdate(y.index[0])))
@@ -1106,7 +1114,7 @@ with tabs[2]:
         fig.add_scatter(x=y.index[show_from:], y=y.iloc[show_from:], name=t("col_actual"), line=dict(color=BLUE, width=2))
         for key in order:
             fig.add_scatter(x=y.index[test_idx], y=ok[key]["tests"].ravel(), name=model_name(key), mode="lines",
-                            line=dict(color=MODEL_COLORS.get(key, GREY), dash="dash", width=2 if key == best else 1.5),
+                            line=dict(color=model_color(key, key == best), dash="dash", width=2 if key == best else 1.5),
                             visible=True if key in (best, bench) else "legendonly")
         for s in starts:
             fig.add_vline(x=y.index[s], line_dash="dot", line_color="gray")
@@ -1119,7 +1127,7 @@ with tabs[2]:
             st.markdown(f"**{t('f_by_step')}**")
             steps = np.arange(1, size + 1)
             fig = go.Figure()
-            fig.add_bar(x=steps, y=ok[best]["by_step"], name=model_name(best), marker_color=MODEL_COLORS.get(best, TEAL))
+            fig.add_bar(x=steps, y=ok[best]["by_step"], name=model_name(best), marker_color=TEAL)
             if best != bench:
                 fig.add_scatter(x=steps, y=ok[bench]["by_step"], name=model_name(bench), mode="lines+markers",
                                 line=dict(color=GREY))
@@ -1181,12 +1189,12 @@ with tabs[2]:
         fig.add_scatter(x=fidx, y=r["lower"], fill="tonexty", line=dict(width=0),
                         fillcolor="rgba(42,157,143,0.2)", name=t("f_range", level=level))
         fig.add_scatter(x=np.r_[history.index[-1:], fidx], y=np.r_[history.iloc[-1:], r["mean"]],
-                        name=t("f_forecast"), line=dict(color=MODEL_COLORS.get(pick, TEAL), width=3))
+                        name=t("f_forecast"), line=dict(color=TEAL, width=3))
         if P.planner is not None:  # the planner's own numbers, for comparison
             plan_future = P.planner.reindex(fidx)
             if plan_future.notna().any():
                 fig.add_scatter(x=fidx, y=plan_future, name=t("pl_yours_line"),
-                                line=dict(color=ORANGE, width=2, dash="dot"))
+                                line=dict(color=DARK_GREY, width=2, dash="dot"))
         st.plotly_chart(line_layout(fig, 450), width="stretch")
 
         c1, c2, c3 = st.columns(3)
@@ -1411,7 +1419,7 @@ with tabs[3]:
                 st.caption(abc_caption(has_value))
 
             fig = go.Figure(go.Bar(x=singles_df["change"], y=singles_df["series"].astype(str), orientation="h",
-                                   marker_color=np.where(singles_df["change"] >= 0, TEAL, ORANGE)))
+                                   marker_color=np.where(singles_df["change"] >= 0, TEAL, RED)))
             fig.update_layout(height=max(250, 32 * len(singles_df)), margin=dict(t=10, b=10), xaxis_ticksuffix="%")
             st.markdown(f"**{t('all_change')}** · " + (t("all_vs_last_year") if yoy else t("all_vs_recent")))
             st.plotly_chart(fig, width="stretch")

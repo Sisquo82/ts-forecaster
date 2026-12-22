@@ -1013,6 +1013,9 @@ band made from the other blocks only.
 - **Lasting changes**: for every date, the typical level in the weeks after is compared with the weeks before.
   Seasonal jumps (the Christmas rush) happen every year, so the same comparison one year earlier is
   subtracted; what's left, if it's at least 10% and lasts, is a real change in level.
+- **Hourly data**: each hour is compared with the same hour on the same weekday, so quiet weekend mornings are
+  not flagged as drops. Unusual hours close together are grouped into one **event** (a heatwave, an outage).
+  Lasting changes are not checked on hourly data: weather spells of a few days look like changes in level.
 
 ### 8 · Portfolio view (All series)
 - **Portfolio accuracy** adds up the errors of all series, so big series count more; with a price column,
@@ -1097,6 +1100,10 @@ ogni blocco di test è verificato con una fascia costruita solo dagli altri bloc
 - **Cambiamenti duraturi**: per ogni data, il livello tipico nelle settimane dopo viene confrontato con quello
   delle settimane prima. I salti stagionali (la corsa di Natale) si ripetono ogni anno, quindi si sottrae lo
   stesso confronto di un anno prima; ciò che resta, se è almeno del 10% e dura, è un vero cambio di livello.
+- **Dati orari**: ogni ora è confrontata con la stessa ora dello stesso giorno della settimana, così le mattine
+  tranquille del fine settimana non vengono segnalate come cali. Le ore insolite vicine tra loro sono raggruppate
+  in un unico **evento** (un'ondata di caldo, un guasto). I cambiamenti duraturi non vengono cercati sui dati
+  orari: periodi di meteo particolare di qualche giorno sembrano cambi di livello.
 
 ### 8 · Vista portafoglio (Tutte le serie)
 - La **precisione del portafoglio** somma gli errori di tutte le serie, così le serie grandi contano di più;

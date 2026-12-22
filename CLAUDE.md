@@ -35,7 +35,9 @@ public GitHub repo.
 - `i18n.py`: **every** user-facing text, as `"key": ("English", "Italiano")`. Never hard-code text
   in `app.py` or `report.py`. Always add both languages.
 - `report.py`: the Excel report (openpyxl).
-- `.streamlit/config.toml`: the theme.
+- `.streamlit/config.toml`: the theme (teal accent `#2a9d8f`, Inter font served from `static/fonts`, no custom CSS).
+  Chart colors: dark blue = history, teal = chosen forecast and good news, greys = everything else, red = alerts
+  and drops (constants and `model_color` at the top of `app.py`). Keep it to these four when adding charts.
 
 ## Rules learned the hard way
 - Widgets whose labels are translated must use the `stable(...)` helper in `app.py`. Otherwise

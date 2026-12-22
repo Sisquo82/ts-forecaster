@@ -1,9 +1,50 @@
+# The app's look. Only Streamlit's own theme options, no custom CSS [handoff section 6].
+# Dark blue base, one accent (teal), neutral greys. Layout and spacing are Streamlit's defaults.
+
 [theme]
 base = "light"
-primaryColor = "#1f4e79"
+primaryColor = "#2a9d8f"            # teal accent: buttons, sliders, switches, selected tab
 backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f3f6fa"
+secondaryBackgroundColor = "#f3f6fa" # light grey behind input boxes
 textColor = "#1a1a2e"
+linkColor = "#1f4e79"               # dark blue base
+borderColor = "#dde3ea"
+dataframeBorderColor = "#dde3ea"
+dataframeHeaderBackgroundColor = "#f3f6fa"
+showSidebarBorder = true
+# Default chart colors (used only where a chart doesn't set its own): base, accent, then greys
+chartCategoricalColors = ["#1f4e79", "#2a9d8f", "#8d99ae", "#adb5bd", "#5c7c99", "#c9d1db"]
+
+# Inter, served with the app (static/fonts), so visitors' browsers contact no outside font service.
+# Licence: SIL Open Font License 1.1 (static/fonts/Inter-OFL-LICENSE.txt).
+font = "Inter, sans-serif"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-500-normal.woff2"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-600-normal.woff2"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-700-normal.woff2"
+weight = 700
+
+[theme.sidebar]
+backgroundColor = "#f3f6fa"
+secondaryBackgroundColor = "#ffffff"  # input boxes stand out white on the grey sidebar
+
+[server]
+enableStaticServing = true  # needed to serve the font files in static/
 
 [browser]
 gatherUsageStats = false

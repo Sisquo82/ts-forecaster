@@ -622,10 +622,12 @@ _T = {
     "f_col_score": ("Score (MAE + |Bias|)", "Punteggio (MAE + |Distorsione|)"),
     "f_more_scores": ("More scores (for experts)", "Altri punteggi (per esperti)"),
     "f_more_scores_caption": ("MAE and RMSE are in your data's units; RMSE punishes big misses more. MAPE skips "
-                              "zero values. The best model has the lowest score = MAE + |average bias|, so it's "
+                              "zero values. MASE below 1 = better than repeating the last season; Winkler rates the band (lower = narrow "
+                              "and still right). The best model has the lowest score = MAE + |average bias|, so it's "
                               "both accurate and balanced.",
                               "MAE e RMSE sono nelle unità dei tuoi dati; l'RMSE penalizza di più i grandi errori. "
-                              "Il MAPE ignora i valori a zero. Il modello migliore ha il punteggio più basso = MAE + "
+                              "Il MAPE ignora i valori a zero. MASE sotto 1 = meglio che ripetere l'ultima stagione; il Winkler valuta la "
+                              "fascia (più basso = stretta e comunque giusta). Il modello migliore ha il punteggio più basso = MAE + "
                               "|distorsione media|, quindi è preciso ed equilibrato."),
     "f_skipped": ("Not used for this series: {models}.", "Non usati per questa serie: {models}."),
     "skip_mstl": ("needs two seasons, such as weekly + yearly, with enough history",

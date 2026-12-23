@@ -1193,7 +1193,9 @@ with tabs[2]:
                          t("f_settings"): describe(v["note"]),
                          t("f_col_error"): s["MAE%"], t("f_col_bias"): s["Bias%"],
                          t("f_col_cover", level=level): v["coverage"],
-                         "MAE": s["MAE"], "RMSE": s["RMSE"], "MAPE %": s["MAPE%"], t("f_col_score"): s["score"]})
+                         "MAE": s["MAE"], "RMSE": s["RMSE"], "MAPE %": s["MAPE%"],
+                         "MASE": s["MAE"] / out["mase_scale"], "Winkler": v.get("winkler", np.nan),  # [FPP 5.8, 5.9]
+                         t("f_col_score"): s["score"]})
         table = pd.DataFrame(rows)
         main_cols = list(table.columns[:5])
         amber = lambda v: f"color: {AMBER}; font-weight: 600" if pd.notna(v) and abs(v) > 5 else ""
@@ -1205,8 +1207,10 @@ with tabs[2]:
                                     t("f_col_bias"): st.column_config.Column(help=t("f_col_bias_help")),
                                     main_cols[4]: st.column_config.Column(help=t("f_col_cover_help"))})
         with st.expander(t("f_more_scores")):
-            more = table[[t("r_model"), "MAE", "RMSE", "MAPE %", t("f_col_score")]]
+            guide_button("g_fc_more_scores")
+            more = table[[t("r_model"), "MAE", "RMSE", "MAPE %", "MASE", "Winkler", t("f_col_score")]]
             st.dataframe(more.style.format({"MAE": fmt, "RMSE": fmt, "MAPE %": lambda v: pct(v, False),
+                                            "MASE": lambda v: num(v) if pd.notna(v) else "–", "Winkler": fmt,
                                             t("f_col_score"): fmt}), width="stretch", hide_index=True)
             st.caption(t("f_more_scores_caption"))
         if out["skipped"]:

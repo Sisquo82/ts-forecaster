@@ -254,4 +254,99 @@ GUIDE = {
              "checked": "2026-12-23"},
         ],
     },
+
+    # ------------------------------------------------------------------------------------------------
+    # Forecast → Step 1 → More scores (for experts) (MASE and Winkler added with FPP chapter 5, decision 77)
+    # ------------------------------------------------------------------------------------------------
+    "g_fc_more_scores": {
+        "kind": "in_tool",
+        "title": ("More scores (for experts)", "Altri punteggi (per esperti)"),
+        "tldr": (
+            "Six ways to grade the same test forecasts. Lower is always better. MASE under 1 means the model beats "
+            "simply repeating the last season; Winkler grades the uncertainty band, not just the line.",
+            "Sei modi di dare il voto alle stesse previsioni di prova. Più basso è sempre meglio. MASE sotto 1 vuol "
+            "dire che il modello batte la semplice ripetizione dell'ultima stagione; il Winkler giudica la fascia di "
+            "incertezza, non solo la linea.",
+        ),
+        "what": (
+            "One row per model, one column per score, all measured on the same three test blocks as the main "
+            "table:\n"
+            "- **MAE**: the average miss, in your data's units (e.g. 42 pieces).\n"
+            "- **RMSE**: like MAE, but big misses count extra.\n"
+            "- **MAPE %**: the average miss as a % of the real value (zero values skipped).\n"
+            "- **MASE**: the average miss compared with a lazy forecast that repeats the last season.\n"
+            "- **Winkler**: how good the uncertainty band was: narrow, yet catching reality.\n"
+            "- **Score**: MAE + |bias|, the number the app uses to pick the best model.\n\n"
+            "*Example: on daily sales with a weekly rhythm, a MASE of 0.6 means the model's typical miss is 40% smaller than the typical change from one week to the next in the past.*",
+            "Una riga per modello, una colonna per punteggio, tutti misurati sugli stessi tre blocchi di prova della "
+            "tabella principale:\n"
+            "- **MAE**: l'errore medio, nelle unità dei tuoi dati (es. 42 pezzi).\n"
+            "- **RMSE**: come il MAE, ma i grandi errori pesano di più.\n"
+            "- **MAPE %**: l'errore medio in % del valore reale (i valori a zero sono saltati).\n"
+            "- **MASE**: l'errore medio confrontato con una previsione pigra che ripete l'ultima stagione.\n"
+            "- **Winkler**: quanto è stata buona la fascia di incertezza: stretta, ma capace di contenere la realtà.\n"
+            "- **Punteggio**: MAE + |distorsione|, il numero che l'app usa per scegliere il modello migliore.\n\n"
+            "*Esempio: su vendite giornaliere con ritmo settimanale, un MASE di 0,6 vuol dire che l'errore tipico del modello è del 40% più piccolo della variazione tipica da una settimana all'altra nel passato.*",
+        ),
+        "how": (
+            "Every model forecast the three hidden test blocks; each score sums up those misses in its own way. "
+            "**MASE** divides the MAE by how much the data typically changed from one season to the next *before* "
+            "the tests (from one step to the next if there's no season). **Winkler** takes, for each test point, "
+            "the width of the band, and adds a penalty when reality fell outside it: the size of the miss times "
+            "2 ÷ (1 − the band level), so 40 times the miss for a 95% band. The bands used are the same honest ones "
+            "as the \"inside the band\" check, each built without the block it judges.",
+            "Ogni modello ha previsto i tre blocchi di prova nascosti; ogni punteggio riassume quegli errori a modo "
+            "suo. Il **MASE** divide il MAE per quanto i dati cambiavano tipicamente da una stagione alla successiva "
+            "*prima* delle prove (da un periodo al successivo se non c'è stagione). Il **Winkler** prende, per ogni "
+            "punto di prova, la larghezza della fascia e aggiunge una penalità quando la realtà ne è uscita: "
+            "l'errore moltiplicato per 2 ÷ (1 − il livello della fascia), cioè 40 volte l'errore per una fascia al "
+            "95%. Le fasce usate sono le stesse oneste del controllo \"dentro la fascia\", ciascuna costruita senza "
+            "il blocco che giudica.",
+        ),
+        "why": (
+            "The main table shows the two numbers a planner needs (error % and bias %). These extra scores let an "
+            "expert check the choice from other angles: RMSE if big misses are costly, MASE to compare series in "
+            "different units or against a known yardstick, Winkler if the band drives safety stock.",
+            "La tabella principale mostra i due numeri che servono a un pianificatore (errore % e distorsione %). "
+            "Questi punteggi extra permettono a un esperto di verificare la scelta da altri punti di vista: l'RMSE "
+            "se i grandi errori costano cari, il MASE per confrontare serie in unità diverse o con un metro noto, "
+            "il Winkler se la fascia decide la scorta di sicurezza.",
+        ),
+        "deep": (
+            "**Why several scores.** Each one rewards a different thing: MAE the typical miss, RMSE avoiding big "
+            "misses, MAPE relative misses (but it explodes near zero and can't be used with zeros). No single score "
+            "is \"right\"; they can rank models differently.\n\n"
+            "**MASE.** A *scaled* error: dividing by a simple method's typical miss removes the units, so a MASE "
+            "can be compared across products sold in pieces, kilos or euros. Below 1: better than the yardstick; "
+            "above 1: worse. Here the yardstick is the seasonal naive change measured on the history before the "
+            "tests, so it never peeks at the test blocks.\n\n"
+            "**Winkler.** It judges an interval, not a point. A wide band never misses but is useless; a narrow "
+            "one is useful but misses often. The score balances the two: width always counts, misses count heavily. "
+            "It is in your data's units, so compare it only between models of the same series.\n\n"
+            "**Score (MAE + |bias|).** How the app picks the best model: accurate *and* not leaning to one side.",
+            "**Perché più punteggi.** Ognuno premia una cosa diversa: il MAE l'errore tipico, l'RMSE l'evitare "
+            "grandi errori, il MAPE gli errori relativi (ma esplode vicino allo zero e non si usa con gli zeri). "
+            "Nessun punteggio è \"quello giusto\"; possono ordinare i modelli in modo diverso.\n\n"
+            "**MASE.** Un errore *scalato*: dividere per l'errore tipico di un metodo semplice toglie le unità, "
+            "quindi un MASE si può confrontare tra prodotti venduti a pezzi, chili o euro. Sotto 1: meglio del "
+            "metro; sopra 1: peggio. Qui il metro è la variazione da stagione a stagione misurata sulla storia "
+            "prima delle prove, quindi non sbircia mai i blocchi di prova.\n\n"
+            "**Winkler.** Giudica un intervallo, non un punto. Una fascia larga non sbaglia mai ma è inutile; una "
+            "stretta è utile ma sbaglia spesso. Il punteggio bilancia le due cose: la larghezza conta sempre, gli "
+            "errori contano molto. È nelle unità dei tuoi dati, quindi va confrontato solo tra modelli della "
+            "stessa serie.\n\n"
+            "**Punteggio (MAE + |distorsione|).** Come l'app sceglie il modello migliore: preciso *e* non "
+            "sbilanciato da una parte.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 5.8 Evaluating point forecast accuracy (MAE, RMSE, MAPE, MASE)",
+                                      "Sezione 5.8 Evaluating point forecast accuracy (MAE, RMSE, MAPE, MASE)"),
+             "url": FPP + "05-toolbox.html#sec-accuracy", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 5.9, part \"Winkler Score\"", "Sezione 5.9, parte \"Winkler Score\""),
+             "url": FPP + "05-toolbox.html#winkler-score", "status": "green", "checked": "2026-12-23"},
+            {"book": "DFBP", "where": ("Chapter 9, choosing the KPI (the MAE + |bias| score)",
+                                       "Capitolo 9, scelta del KPI (il punteggio MAE + |distorsione|)"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
 }

@@ -726,6 +726,32 @@ def band_coverage(actuals, tests, level):
     return float(np.mean(inside) * 100)
 
 
+def winkler_score(actuals, tests, level):
+    """Winkler score of the uncertainty band [FPP 5.9]: the band's width, plus a penalty of 2/(1-level) times the
+    miss whenever reality falls outside it. Lower = better: narrow bands that still catch reality. Uses the same
+    honest bands as band_coverage (each test window judged with a band built from the other windows)."""
+    A, F = np.asarray(actuals, float), np.asarray(tests, float)
+    if len(A) < 2:
+        return np.nan
+    penalty = 2 / (1 - level)
+    scores = []
+    for i in range(len(A)):
+        half = band_width(np.abs(np.delete(F, i, 0) - np.delete(A, i, 0)), level, A.shape[1])
+        lower, upper = F[i] - half, F[i] + half
+        scores.append((upper - lower) + penalty * np.maximum(lower - A[i], 0) + penalty * np.maximum(A[i] - upper, 0))
+    return float(np.mean(scores))
+
+
+def mase_scale(y, m, first_test_start):
+    """The yardstick for MASE [FPP 5.8]: how much the series typically changes from one season to the next
+    (or from one step to the next if there's no season), measured only on the history BEFORE the tests.
+    MASE = the model's MAE / this number: below 1 means better than simply repeating the last season."""
+    history = np.asarray(y, float)[:first_test_start]
+    k = m if m > 1 and len(history) > m else 1
+    changes = np.abs(history[k:] - history[:-k])
+    return float(changes.mean()) if len(changes) and changes.mean() > 0 else np.nan
+
+
 # ---------------------------------------------------------------------------
 # Running the models: rolling tests, then the real forecast
 # ---------------------------------------------------------------------------
@@ -793,6 +819,7 @@ def finish(results, y, actual, models, level, horizon):
         if clip:
             v["lower"], v["mean"] = np.maximum(v["lower"], 0), np.maximum(v["mean"], 0)
         v["coverage"] = band_coverage(actual, v["tests"], level)
+        v["winkler"] = winkler_score(actual, v["tests"], level)
     return min(ok, key=lambda k: ok[k]["scores"]["score"]) if ok else None
 
 
@@ -824,7 +851,7 @@ def run_models(y, X, X_future, horizon, m, models, level, freq, cycles=(), progr
         progress(1.0, None)
     best = finish(results, y, actual, models, level, horizon)
     return {"results": results, "best": best, "skipped": skipped, "size": size, "starts": starts,
-            "actual": actual, "demand": demand}
+            "actual": actual, "demand": demand, "mase_scale": mase_scale(y, m, starts[0])}
 
 
 def value_added(results, best):
@@ -848,6 +875,7 @@ def score_extra(res, actual, y, level, horizon):
     if bool((y >= 0).all()):
         res["lower"], res["mean"] = np.maximum(res["lower"], 0), np.maximum(res["mean"], 0)
     res["coverage"] = band_coverage(actual, res["tests"], level)
+    res["winkler"] = winkler_score(actual, res["tests"], level)
     return res
 
 

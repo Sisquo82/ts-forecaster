@@ -257,6 +257,22 @@ highest/lowest weekday or month in Key findings), a per-series feature table (4.
 75. **Theory only**: ACF of the differenced series (4.2, into the ACF entry's "limit" paragraph), Hurst coefficient
     (4.4), principal components of many features (4.5). White-noise tests (Ljung-Box) wait for chapter 5.
 
+### FPP chapter 5, The forecaster's toolbox (read online 23 Dec 2026)
+Already in the tool: a benchmark every model must beat (5.2; a tuned moving average, plus Seasonal Naive as a model),
+rolling tests on several hidden blocks, i.e. time series cross-validation (5.10), MAE, RMSE, MAPE (5.8), bias,
+error by step ahead, bands built from the real test errors, i.e. conformal-style intervals (5.5), with an honest
+coverage check (each block judged by a band built without it), no negative forecasts for sales.
+76. **Residual checks / Ljung-Box (5.4): guide only.** Explained, with why the app judges models by test errors
+    (it also works for LightGBM, which gives no residual series).
+77. **MASE and Winkler added** to "More scores (for experts)" (5.8, 5.9): MASE = MAE ÷ the typical season-to-season
+    change in the history before the tests; Winkler = band width + 2/(1-level) × misses, on the same honest bands
+    as the coverage check. Hand-computed unit tests in `tests/test_scores.py`. Golden file refreshed on purpose:
+    only these two columns are new, every other number identical. Guide entry `g_fc_more_scores`. The Excel report
+    is unchanged (it doesn't list these scores).
+78. **Mean, naive and drift benchmarks (5.2): guide only.** The book's benchmark is naive/seasonal naive; the app
+    uses a tuned moving average (a slightly tougher bar). To check against DFBP ch.10 on the PC. **Theory only**:
+    bootstrapped intervals (5.5), bias adjustment after transformations (5.6), quantile score and CRPS (5.9).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

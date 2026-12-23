@@ -18,6 +18,7 @@ _T = {
     "f_other_models": ("Other models ({n}): click to show or hide", "Altri modelli ({n}): clicca per mostrarli o nasconderli"),
     # Teaching guide (texts of the entries are in guide.py)
     "g_button": ("📖 Guide", "📖 Guida"),
+    "g_tldr": ("In short:", "In breve:"),
     "g_what": ("What am I looking at?", "Cosa sto guardando?"),
     "g_how": ("How is it calculated?", "Come viene calcolato?"),
     "g_why": ("Why does the app show it?", "Perché l'app lo mostra?"),

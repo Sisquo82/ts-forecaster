@@ -190,6 +190,7 @@ def guide_button(key, place=st):
     entry, i = GUIDE[key], 0 if LANG == "en" else 1
     with place.popover(t("g_button"), key=f"guide_{key}"):
         st.markdown(f"#### {entry['title'][i]}")
+        st.info(f"**{t('g_tldr')}** {entry['tldr'][i]}", icon="💡")  # the point first, for skimmers
         if entry["kind"] == "theory_only":
             st.info(t("g_theory_only", why=entry["why_not"][i]))
         for part in ("what", "how", "why"):

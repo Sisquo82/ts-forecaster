@@ -9,6 +9,8 @@ Each entry opens from a "📖 Guide" button next to its chart, number or block, 
 Fields of an entry (all texts are ("English", "Italiano") pairs, like in i18n.py):
   kind     "in_tool" (explains something on screen) or "theory_only" (the books cover it, the app doesn't use it)
   title    the entry's name
+  tldr     "In short": one or two sentences, TL;DR + explain-like-I'm-five, shown first. Someone who reads
+           only this line should still get the point.
   what     base layer: what am I looking at? (ends with a concrete example)
   how      base layer: how is it calculated?
   why      base layer: why does the app show it?
@@ -40,6 +42,13 @@ GUIDE = {
     "g_an_acf": {
         "kind": "in_tool",
         "title": ("Autocorrelation (ACF and PACF)", "Autocorrelazione (ACF e PACF)"),
+        "tldr": (
+            "These bars show how much your past helps predict today. A bar sticking out of the dotted band at "
+            "7 means \"the same day last week\" is a good clue for today.",
+            "Queste barre mostrano quanto il passato aiuta a prevedere oggi. Una barra che esce dalla fascia "
+            "tratteggiata al ritardo 7 vuol dire che \"lo stesso giorno della settimana scorsa\" è un buon "
+            "indizio per oggi.",
+        ),
         "what": (
             "Two bar charts that answer one question: **does the past help predict today?**\n\n"
             "Each bar is one step back in time, called a *lag*: on daily data, bar 1 is yesterday and bar 7 "

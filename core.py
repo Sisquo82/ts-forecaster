@@ -864,6 +864,32 @@ def value_added(results, best):
     return (1 - results[best]["scores"]["score"] / b["score"]) * 100
 
 
+def event_days(X, dates):
+    """True on dates with an event: any factor column that stays between 0 and 1 (promo flags, holidays, or the
+    share of holiday days in a week) is above 0. Numeric factors such as temperature don't count."""
+    if X is None or not len(X.columns):
+        return np.zeros(len(dates), bool)
+    flags = [c for c in X.columns if X[c].min() >= 0 and X[c].max() <= 1 and X[c].max() > 0]
+    if not flags:
+        return np.zeros(len(dates), bool)
+    return (X[flags].reindex(dates).fillna(0) > 0).any(axis=1).to_numpy()
+
+
+def judgment_split(actual, plan, model, is_event, min_points=5):
+    """Where does the planner's judgment help? [FPP 6.7: adjustments help for events the model can't know,
+    not for patterns it already sees.] Value added by the model over the planner (same rule as the main FVA:
+    error + |bias|), separately on ordinary and on event periods. None if either group is too small."""
+    a, p, f, ev = (np.asarray(v, float) for v in (actual, plan, model, is_event))
+    ev = ev.astype(bool)
+    if ev.sum() < min_points or (~ev).sum() < min_points:
+        return None
+    out = {}
+    for name, mask in (("ordinary", ~ev), ("events", ev)):
+        sp, sm = error_scores(a[mask], p[mask]), error_scores(a[mask], f[mask])
+        out[name] = {"n": int(mask.sum()), "fva": (1 - sm["score"] / sp["score"]) * 100 if sp["score"] else np.nan}
+    return out
+
+
 def score_extra(res, actual, y, level, horizon):
     """Score a result made outside run_models (the global LightGBM) exactly like the others:
     test scores, uncertainty band from its test errors, and the band check."""

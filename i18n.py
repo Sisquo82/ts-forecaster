@@ -908,6 +908,14 @@ _T = {
     "sh_col_before": ("Typical level before", "Livello tipico prima"),
     "sh_col_after": ("Typical level after", "Livello tipico dopo"),
     "abc_by_volume": ("volume", "volume"),
+    "pl_fva_ordinary": ("Value added, ordinary periods ({n})", "Valore aggiunto, periodi normali ({n})"),
+    "pl_fva_events": ("Value added, event periods ({n})", "Valore aggiunto, periodi con eventi ({n})"),
+    "pl_split_caption": ("Event periods = promotions, holidays or other 0/1 columns. Positive = the app was better, "
+                         "negative = you were. Judgment usually helps most on events the data can't know about: "
+                         "if you win only there, adjust the app's forecast just for those.",
+                         "Periodi con eventi = promozioni, festività o altre colonne 0/1. Positivo = meglio l'app, "
+                         "negativo = meglio tu. Il giudizio di solito aiuta soprattutto sugli eventi che i dati non "
+                         "possono conoscere: se vinci solo lì, correggi la previsione dell'app solo per quelli."),
     "pl_caption": ("Compared on the {n} test periods where both exist.",
                    "Confronto sui {n} periodi di test in cui ci sono entrambe."),
 }

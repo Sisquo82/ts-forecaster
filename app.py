@@ -1269,7 +1269,9 @@ with tabs[2]:
         # --- The planner's own forecast vs the best model, on the same test days [DFBP ch.12, 16] ---
         planner_cmp = None
         if P.planner is not None:
-            st.subheader(t("pl_title"))
+            c1, c2 = st.columns([5, 1], vertical_alignment="center")
+            c1.subheader(t("pl_title"))
+            guide_button("g_fc_planner", place=c2)
             plan_vals = P.planner.reindex(y.index[test_idx]).to_numpy(float)
             has = np.isfinite(plan_vals)
             if has.sum() < 5:
@@ -1289,6 +1291,15 @@ with tabs[2]:
                 (st.success if fva_pl > 0 else st.info)(
                     t("pl_model_better" if fva_pl > 0 else "pl_you_better", p=pct(abs(fva_pl), False)))
                 st.caption(t("pl_caption", n=count(has.sum())))
+                # Where does your judgment help: event days vs ordinary days [FPP 6.7]
+                split = core.judgment_split(act, plan_vals[has], ok[best]["tests"].ravel()[has],
+                                            core.event_days(X_known, y.index[test_idx])[has])
+                if split:
+                    c1, c2 = st.columns(2)
+                    for col, part in ((c1, "ordinary"), (c2, "events")):
+                        col.metric(t(f"pl_fva_{part}", n=count(split[part]["n"])), pct(split[part]["fva"]),
+                                   help=t("pl_fva_help"))
+                    st.caption(t("pl_split_caption"))
 
         # --- What drives the numbers (from the regression model) ---
         effects = ok.get("regression", {}).get("note", (None, {}))[1].get("effects") or {}

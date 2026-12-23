@@ -273,6 +273,16 @@ coverage check (each block judged by a band built without it), no negative forec
     uses a tuned moving average (a slightly tougher bar). To check against DFBP ch.10 on the PC. **Theory only**:
     bootstrapped intervals (5.5), bias adjustment after transformations (5.6), quantile score and CRPS (5.9).
 
+### FPP chapter 6, Judgmental forecasts (read online 23 Dec 2026)
+Already in the tool: the planner's own forecast ("my forecast" column) is graded against the model on the same test
+periods (6.2 "systematically evaluate forecasts"), with its bias shown (6.1: human forecasts lean).
+79. **"Where does your judgment help?"** (6.7): under "Your forecast vs the app", value added split into ordinary
+    and event periods (event = any 0/1-type factor above 0: promotions, holidays; numeric factors don't count).
+    Shown with 5+ test periods of each kind. Engine in `core.event_days` / `core.judgment_split`, hand-computed
+    tests in `tests/test_judgment.py`. Sample: the model wins on ordinary days, the planner on event days (Milano,
+    Roma), as the chapter predicts. Golden file refreshed: only the two new metrics added. Guide entry `g_fc_planner`.
+80. **Theory only**: Delphi panels (6.3), forecasting by analogy (6.4), scenarios (6.5), new-product methods (6.6).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

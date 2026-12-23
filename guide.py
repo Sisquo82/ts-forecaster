@@ -349,4 +349,100 @@ GUIDE = {
              "url": None, "status": "yellow", "checked": None},
         ],
     },
+
+    # ------------------------------------------------------------------------------------------------
+    # Forecast → Your forecast vs the app (event split added with FPP chapter 6, decision 79)
+    # ------------------------------------------------------------------------------------------------
+    "g_fc_planner": {
+        "kind": "in_tool",
+        "title": ("Your forecast vs the app", "La tua previsione contro l'app"),
+        "tldr": (
+            "Your own forecast and the app's model are graded on the same past periods. 'Value added' says who "
+            "did better, overall and separately on ordinary and event days, so you know where your judgment pays.",
+            "La tua previsione e il modello dell'app sono valutati sugli stessi periodi passati. Il 'valore "
+            "aggiunto' dice chi ha fatto meglio, in generale e separatamente nei giorni normali e con eventi, così "
+            "sai dove il tuo giudizio rende.",
+        ),
+        "what": (
+            "If your file has a \"my forecast\" column, the app compares it with its best model on the test "
+            "periods where both exist:\n"
+            "- **Error and bias** of each: how far off, and whether it leaned too high (+) or too low (−).\n"
+            "- **Value added by the app**: positive = the model was better; negative = you were.\n"
+            "- **Ordinary vs event periods**: the same comparison, split into normal days and days with "
+            "promotions, holidays or other 0/1 columns.\n\n"
+            "*Example: the model wins by 50% on ordinary days, you win on promotion days. Lesson: let the model "
+            "run, and adjust it only when you know a promotion is coming.*",
+            "Se il file ha una colonna \"la mia previsione\", l'app la confronta con il suo modello migliore sui "
+            "periodi di prova dove esistono entrambi:\n"
+            "- **Errore e distorsione** di ciascuno: quanto si sbaglia, e se si tende troppo in alto (+) o troppo "
+            "in basso (−).\n"
+            "- **Valore aggiunto dall'app**: positivo = meglio il modello; negativo = meglio tu.\n"
+            "- **Periodi normali e con eventi**: lo stesso confronto, diviso tra giorni normali e giorni con "
+            "promozioni, festività o altre colonne 0/1.\n\n"
+            "*Esempio: il modello vince del 50% nei giorni normali, tu vinci nei giorni di promozione. Lezione: "
+            "lascia lavorare il modello, e correggilo solo quando sai che arriva una promozione.*",
+        ),
+        "how": (
+            "Each side gets a score = average miss + |average lean| on the same periods (the rule used to pick "
+            "the best model). Value added = how much smaller the model's score is than yours, in %. For the split, "
+            "a period counts as an event if any column that stays between 0 and 1 (a promo flag, the holiday flag, "
+            "the share of holiday days in a week) is above zero there; numbers like temperature don't count. The "
+            "split appears only with at least 5 test periods of each kind.",
+            "Ciascuno riceve un punteggio = errore medio + |sbilanciamento medio| sugli stessi periodi (la regola "
+            "usata per scegliere il modello migliore). Valore aggiunto = di quanto il punteggio del modello è più "
+            "piccolo del tuo, in %. Per la divisione, un periodo conta come evento se una colonna che resta tra 0 "
+            "e 1 (un indicatore di promozione, quello delle festività, la quota di giorni festivi in una "
+            "settimana) è sopra zero; numeri come la temperatura non contano. La divisione compare solo con "
+            "almeno 5 periodi di prova per tipo.",
+        ),
+        "why": (
+            "People and models are good at different things. Models read regular patterns from the data better "
+            "than people do; people know about one-off events the data can't contain. Measuring both, on the "
+            "same periods, replaces opinions with evidence, and the split shows *where* each one is worth "
+            "listening to.",
+            "Persone e modelli sono bravi in cose diverse. I modelli leggono gli andamenti regolari dei dati meglio "
+            "delle persone; le persone conoscono eventi unici che i dati non possono contenere. Misurare entrambi, "
+            "sugli stessi periodi, sostituisce le opinioni con le prove, e la divisione mostra *dove* conviene "
+            "ascoltare l'uno o l'altro.",
+        ),
+        "deep": (
+            "**Human forecasts lean.** Memory favours recent events, moods shift, and people who are judged on "
+            "the numbers may shade them up or down. The bias figure makes that lean visible.\n\n"
+            "**Adjust sparingly.** Changing a statistical forecast to \"fix\" a pattern the model already sees "
+            "tends to make it worse: people spot patterns in noise. Adjustments pay off for information the model "
+            "lacks, such as a promotion, a big event or a recent change not yet in the data.\n\n"
+            "**Keep score.** The book's advice is to record forecasts and check them against what happened. This "
+            "block does exactly that on the test periods; doing it over time, period after period, is how a team "
+            "learns which adjustments are worth making.\n\n"
+            "**Limits.** Only the test periods count (where both forecasts exist), so a handful of event days can "
+            "swing the event figure: read it as a hint, not a verdict, when the count in brackets is small.",
+            "**Le previsioni umane sono sbilanciate.** La memoria privilegia gli eventi recenti, l'umore cambia, e "
+            "chi è valutato sui numeri può spingerli in su o in giù. La distorsione rende visibile questo "
+            "sbilanciamento.\n\n"
+            "**Correggere con parsimonia.** Modificare una previsione statistica per \"aggiustare\" un andamento "
+            "che il modello vede già tende a peggiorarla: le persone vedono schemi nel rumore. Le correzioni "
+            "rendono per le informazioni che il modello non ha, come una promozione, un grande evento o un "
+            "cambiamento recente non ancora nei dati.\n\n"
+            "**Tenere il conto.** Il libro consiglia di registrare le previsioni e confrontarle con ciò che è "
+            "successo. Questo blocco fa proprio questo sui periodi di prova; farlo nel tempo, periodo dopo "
+            "periodo, è il modo in cui un gruppo impara quali correzioni valgono la pena.\n\n"
+            "**Limiti.** Contano solo i periodi di prova (dove esistono entrambe le previsioni), quindi pochi "
+            "giorni con eventi possono spostare molto il dato sugli eventi: se il numero tra parentesi è piccolo, "
+            "leggilo come un indizio, non come un verdetto.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 6.1 Beware of limitations (human biases)",
+                                      "Sezione 6.1 Beware of limitations (i limiti del giudizio)"),
+             "url": FPP + "06-judgmental.html#sec-judgmental-limitations", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 6.2, part \"Systematically evaluate forecasts\"",
+                                      "Sezione 6.2, parte \"Systematically evaluate forecasts\""),
+             "url": FPP + "06-judgmental.html#systematically-evaluate-forecasts", "status": "green",
+             "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 6.7 Judgmental adjustments (use them sparingly)",
+                                      "Sezione 6.7 Judgmental adjustments (usarle con parsimonia)"),
+             "url": FPP + "06-judgmental.html#sec-judgmental-adjustments", "status": "green", "checked": "2026-12-23"},
+            {"book": "DFBP", "where": ("Chapter 12, Forecast Value Added", "Capitolo 12, Forecast Value Added"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
 }

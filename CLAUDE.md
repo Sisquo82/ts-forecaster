@@ -103,6 +103,11 @@ For trivial edits (a typo, a label), use judgment: the full routine is for real 
   the project path is too long for Windows).
 - Run: `& "$env:USERPROFILE\.venvs\ts-forecaster\Scripts\streamlit.exe" run app.py`
 - Add new packages to `requirements.txt` too, or the published app will break.
+- **Automated tests** (`tests/`, run on every push by GitHub Actions, about 2 minutes): `pip install -r
+  requirements-test.txt`, then `pytest`. Test tools live only in `requirements-test.txt`, never in
+  `requirements.txt`. **Never merge into main unless the branch's run is green.** If a number changes on
+  purpose, refresh `tests/golden_sample.json` with `python tests/make_golden.py` and say why in the commit.
+  Known issues found by the brute-force tests are marked xfail in `tests/test_dates_numbers.py`.
 - After changes, check the app in the browser in **both languages**, with the sample data and
   an uploaded Italian-style CSV.
 

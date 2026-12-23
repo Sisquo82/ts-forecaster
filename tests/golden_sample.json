@@ -1,0 +1,2088 @@
+{
+ "Milano": {
+  "metrics": [
+   [
+    "Data points",
+    "731"
+   ],
+   [
+    "Average",
+    "641.17"
+   ],
+   [
+    "Lowest",
+    "139.26"
+   ],
+   [
+    "Highest",
+    "1,276"
+   ],
+   [
+    "Growth, last 12 months",
+    "+21.0%"
+   ],
+   [
+    "Trend strength",
+    "0.54"
+   ],
+   [
+    "Seasonality strength",
+    "0.50"
+   ],
+   [
+    "Repeating seasons found",
+    "weekly, yearly"
+   ],
+   [
+    "Demand type",
+    "Smooth"
+   ],
+   [
+    "Error of a simple average",
+    "15.3%"
+   ],
+   [
+    "…too high (+) or too low (−)",
+    "+1.2%"
+   ],
+   [
+    "promo: effect",
+    "+24.7%"
+   ],
+   [
+    "Public holiday: effect",
+    "-61.3%"
+   ],
+   [
+    "Anomalies found",
+    "1"
+   ],
+   [
+    "Share of all points",
+    "0.1%"
+   ],
+   [
+    "Real values inside the 95% band",
+    "96.4%"
+   ],
+   [
+    "Your forecast: error",
+    "9.9%"
+   ],
+   [
+    "LightGBM (machine learning): error",
+    "6.0%"
+   ],
+   [
+    "Value added by the app",
+    "+47.1%"
+   ],
+   [
+    "promo",
+    "+163.66"
+   ],
+   [
+    "Public holiday",
+    "-402.96"
+   ],
+   [
+    "Next step (01 Jan 2025)",
+    "301.64"
+   ],
+   [
+    "Last step (28 Jan 2025)",
+    "778.00"
+   ],
+   [
+    "Total over 28 steps",
+    "22,700"
+   ]
+  ],
+  "tables": [
+   {
+    "columns": [
+     "Series",
+     "Data points",
+     "Total",
+     "Growth / yr",
+     "Seasonality strength",
+     "Demand type",
+     "Error of a simple average",
+     "Data quality"
+    ],
+    "data": [
+     [
+      "Milano",
+      "731",
+      "468695.0",
+      "21.0",
+      "0.5",
+      "Smooth",
+      "15.3",
+      "🟢"
+     ],
+     [
+      "Roma",
+      "731",
+      "366264.8",
+      "11.4",
+      "0.5",
+      "Smooth",
+      "14.1",
+      "🟢"
+     ],
+     [
+      "Torino",
+      "731",
+      "204964.0",
+      "-17.2",
+      "0.5",
+      "Smooth",
+      "22.0",
+      "🟢"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Date",
+     "Actual",
+     "Expected",
+     "Difference %",
+     "Type",
+     "Holiday"
+    ],
+    "data": [
+     [
+      "2024-03-15",
+      "1276.0",
+      "688.4",
+      "85.4",
+      "⬆️ Spike",
+      ""
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Model",
+     "Settings",
+     "Error %",
+     "Bias %",
+     "In 95% band"
+    ],
+    "data": [
+     [
+      "LightGBM (machine learning) 🏆",
+      "leans most on: same day last year, day of the week, time of year",
+      "6.0",
+      "2.2",
+      "96.4"
+     ],
+     [
+      "Combination of top 3",
+      "average of LightGBM (machine learning), MSTL (several seasons), Exponential Smoothing",
+      "10.1",
+      "1.0",
+      "96.4"
+     ],
+     [
+      "MSTL (several seasons)",
+      "weekly + yearly seasons + trend",
+      "14.0",
+      "0.8",
+      "96.4"
+     ],
+     [
+      "Exponential Smoothing",
+      "ETS(M,N,M) · with weekly season",
+      "15.9",
+      "-0.1",
+      "94.0"
+     ],
+     [
+      "ARIMA",
+      "ARIMA(2,0,1)(1,1,1)[7] + 2 factor(s)",
+      "9.2",
+      "-7.5",
+      "92.9"
+     ],
+     [
+      "Complex Exp. Smoothing",
+      "with weekly season",
+      "16.3",
+      "0.5",
+      "94.0"
+     ],
+     [
+      "Theta",
+      "with weekly season",
+      "15.7",
+      "3.3",
+      "94.0"
+     ],
+     [
+      "Moving average · benchmark",
+      "average of the same position in the last 3 seasons (weekly)",
+      "15.6",
+      "-3.7",
+      "98.8"
+     ],
+     [
+      "Seasonal Naive",
+      "repeats the last season (7 steps)",
+      "21.4",
+      "-1.9",
+      "97.6"
+     ],
+     [
+      "Regression",
+      "trend + seasonality + yearly shape + 2 factor(s)",
+      "12.2",
+      "-11.2",
+      "81.0"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Model",
+     "MAE",
+     "RMSE",
+     "MAPE %",
+     "Score (MAE + |Bias|)"
+    ],
+    "data": [
+     [
+      "LightGBM (machine learning) 🏆",
+      "48.0",
+      "64.8",
+      "7.2",
+      "65.8"
+     ],
+     [
+      "Combination of top 3",
+      "81.1",
+      "119.2",
+      "13.9",
+      "88.9"
+     ],
+     [
+      "MSTL (several seasons)",
+      "112.5",
+      "172.5",
+      "18.6",
+      "119.1"
+     ],
+     [
+      "Exponential Smoothing",
+      "127.5",
+      "174.4",
+      "21.4",
+      "128.3"
+     ],
+     [
+      "ARIMA",
+      "73.8",
+      "94.3",
+      "9.5",
+      "133.8"
+     ],
+     [
+      "Complex Exp. Smoothing",
+      "130.9",
+      "178.1",
+      "22.0",
+      "134.6"
+     ],
+     [
+      "Theta",
+      "126.5",
+      "179.2",
+      "21.8",
+      "153.3"
+     ],
+     [
+      "Moving average · benchmark",
+      "125.5",
+      "173.5",
+      "20.3",
+      "155.4"
+     ],
+     [
+      "Seasonal Naive",
+      "171.8",
+      "251.4",
+      "27.0",
+      "187.0"
+     ],
+     [
+      "Regression",
+      "98.3",
+      "127.0",
+      "11.5",
+      "188.4"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Date",
+     "Forecast",
+     "Lower 95%",
+     "Upper 95%"
+    ],
+    "data": [
+     [
+      "2025-01-01",
+      "301.6",
+      "184.2",
+      "419.1"
+     ],
+     [
+      "2025-01-02",
+      "762.4",
+      "645.0",
+      "879.8"
+     ],
+     [
+      "2025-01-03",
+      "772.6",
+      "655.2",
+      "890.0"
+     ],
+     [
+      "2025-01-04",
+      "703.8",
+      "586.4",
+      "821.2"
+     ],
+     [
+      "2025-01-05",
+      "773.8",
+      "656.3",
+      "891.2"
+     ],
+     [
+      "2025-01-06",
+      "255.3",
+      "137.8",
+      "372.7"
+     ],
+     [
+      "2025-01-07",
+      "713.3",
+      "595.9",
+      "830.8"
+     ],
+     [
+      "2025-01-08",
+      "709.2",
+      "591.8",
+      "826.6"
+     ],
+     [
+      "2025-01-09",
+      "803.6",
+      "686.2",
+      "921.1"
+     ],
+     [
+      "2025-01-10",
+      "894.7",
+      "777.3",
+      "1012.1"
+     ],
+     [
+      "2025-01-11",
+      "1073.3",
+      "955.9",
+      "1190.7"
+     ],
+     [
+      "2025-01-12",
+      "834.1",
+      "716.7",
+      "951.5"
+     ],
+     [
+      "2025-01-13",
+      "724.8",
+      "607.4",
+      "842.2"
+     ],
+     [
+      "2025-01-14",
+      "726.7",
+      "609.2",
+      "844.1"
+     ],
+     [
+      "2025-01-15",
+      "756.0",
+      "638.5",
+      "873.4"
+     ],
+     [
+      "2025-01-16",
+      "800.6",
+      "683.2",
+      "918.0"
+     ],
+     [
+      "2025-01-17",
+      "823.3",
+      "705.9",
+      "940.8"
+     ],
+     [
+      "2025-01-18",
+      "969.6",
+      "852.2",
+      "1087.0"
+     ],
+     [
+      "2025-01-19",
+      "847.9",
+      "730.5",
+      "965.3"
+     ],
+     [
+      "2025-01-20",
+      "698.1",
+      "580.7",
+      "815.6"
+     ],
+     [
+      "2025-01-21",
+      "904.3",
+      "786.9",
+      "1021.7"
+     ],
+     [
+      "2025-01-22",
+      "932.7",
+      "815.3",
+      "1050.2"
+     ],
+     [
+      "2025-01-23",
+      "930.4",
+      "813.0",
+      "1047.8"
+     ],
+     [
+      "2025-01-24",
+      "1009.7",
+      "892.2",
+      "1127.1"
+     ],
+     [
+      "2025-01-25",
+      "1284.8",
+      "1162.4",
+      "1407.2"
+     ],
+     [
+      "2025-01-26",
+      "1042.1",
+      "919.7",
+      "1164.5"
+     ],
+     [
+      "2025-01-27",
+      "873.0",
+      "745.3",
+      "1000.8"
+     ],
+     [
+      "2025-01-28",
+      "778.0",
+      "650.2",
+      "905.7"
+     ]
+    ]
+   }
+  ],
+  "lasting_changes": []
+ },
+ "Roma": {
+  "metrics": [
+   [
+    "Data points",
+    "731"
+   ],
+   [
+    "Average",
+    "501.05"
+   ],
+   [
+    "Lowest",
+    "105.77"
+   ],
+   [
+    "Highest",
+    "995.54"
+   ],
+   [
+    "Growth, last 12 months",
+    "+11.4%"
+   ],
+   [
+    "Trend strength",
+    "0.39"
+   ],
+   [
+    "Seasonality strength",
+    "0.55"
+   ],
+   [
+    "Repeating seasons found",
+    "weekly"
+   ],
+   [
+    "Demand type",
+    "Smooth"
+   ],
+   [
+    "Error of a simple average",
+    "14.1%"
+   ],
+   [
+    "…too high (+) or too low (−)",
+    "+3.9%"
+   ],
+   [
+    "promo: effect",
+    "+26.4%"
+   ],
+   [
+    "Public holiday: effect",
+    "-59.7%"
+   ],
+   [
+    "Anomalies found",
+    "1"
+   ],
+   [
+    "Share of all points",
+    "0.1%"
+   ],
+   [
+    "Real values inside the 95% band",
+    "89.3%"
+   ],
+   [
+    "Your forecast: error",
+    "7.5%"
+   ],
+   [
+    "LightGBM (machine learning): error",
+    "9.3%"
+   ],
+   [
+    "Value added by the app",
+    "+8.5%"
+   ],
+   [
+    "promo",
+    "+138.62"
+   ],
+   [
+    "Public holiday",
+    "-306.74"
+   ],
+   [
+    "Next step (01 Jan 2025)",
+    "218.43"
+   ],
+   [
+    "Last step (28 Jan 2025)",
+    "525.68"
+   ],
+   [
+    "Total over 28 steps",
+    "16,105"
+   ]
+  ],
+  "tables": [
+   {
+    "columns": [
+     "Series",
+     "Data points",
+     "Total",
+     "Growth / yr",
+     "Seasonality strength",
+     "Demand type",
+     "Error of a simple average",
+     "Data quality"
+    ],
+    "data": [
+     [
+      "Milano",
+      "731",
+      "468695.0",
+      "21.0",
+      "0.5",
+      "Smooth",
+      "15.3",
+      "🟢"
+     ],
+     [
+      "Roma",
+      "731",
+      "366264.8",
+      "11.4",
+      "0.5",
+      "Smooth",
+      "14.1",
+      "🟢"
+     ],
+     [
+      "Torino",
+      "731",
+      "204964.0",
+      "-17.2",
+      "0.5",
+      "Smooth",
+      "22.0",
+      "🟢"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Date",
+     "Actual",
+     "Expected",
+     "Difference %",
+     "Type",
+     "Holiday"
+    ],
+    "data": [
+     [
+      "2023-10-10",
+      "105.8",
+      "423.2",
+      "-75.0",
+      "⬇️ Drop",
+      ""
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Model",
+     "Settings",
+     "Error %",
+     "Bias %",
+     "In 95% band"
+    ],
+    "data": [
+     [
+      "LightGBM (machine learning) 🏆",
+      "leans most on: day of the week, time of year, same day last year",
+      "9.3",
+      "-1.3",
+      "89.3"
+     ],
+     [
+      "Combination of top 3",
+      "average of LightGBM (machine learning), ARIMA, Theta",
+      "8.9",
+      "-3.0",
+      "96.4"
+     ],
+     [
+      "ARIMA",
+      "ARIMA(2,0,2)(2,1,1)[7] + 2 factor(s)",
+      "8.4",
+      "-6.9",
+      "92.9"
+     ],
+     [
+      "Theta",
+      "with weekly season",
+      "15.2",
+      "-0.7",
+      "97.6"
+     ],
+     [
+      "Exponential Smoothing",
+      "ETS(M,N,M) · with weekly season",
+      "13.9",
+      "-3.2",
+      "98.8"
+     ],
+     [
+      "Moving average · benchmark",
+      "average of the same position in the last 4 seasons (weekly)",
+      "16.6",
+      "0.5",
+      "97.6"
+     ],
+     [
+      "Complex Exp. Smoothing",
+      "with weekly season",
+      "14.0",
+      "-6.9",
+      "98.8"
+     ],
+     [
+      "Regression",
+      "trend + seasonality + yearly shape + 2 factor(s)",
+      "11.1",
+      "-9.8",
+      "78.6"
+     ],
+     [
+      "Seasonal Naive",
+      "repeats the last season (7 steps)",
+      "19.9",
+      "-4.6",
+      "96.4"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Model",
+     "MAE",
+     "RMSE",
+     "MAPE %",
+     "Score (MAE + |Bias|)"
+    ],
+    "data": [
+     [
+      "LightGBM (machine learning) 🏆",
+      "54.7",
+      "73.6",
+      "9.6",
+      "62.6"
+     ],
+     [
+      "Combination of top 3",
+      "52.5",
+      "76.4",
+      "10.4",
+      "70.0"
+     ],
+     [
+      "ARIMA",
+      "49.0",
+      "64.5",
+      "7.8",
+      "89.7"
+     ],
+     [
+      "Theta",
+      "89.0",
+      "137.1",
+      "19.7",
+      "92.9"
+     ],
+     [
+      "Exponential Smoothing",
+      "81.5",
+      "128.8",
+      "18.1",
+      "100.0"
+     ],
+     [
+      "Moving average · benchmark",
+      "97.6",
+      "147.3",
+      "21.5",
+      "100.5"
+     ],
+     [
+      "Complex Exp. Smoothing",
+      "81.9",
+      "118.2",
+      "17.0",
+      "122.2"
+     ],
+     [
+      "Regression",
+      "65.2",
+      "89.0",
+      "9.9",
+      "122.4"
+     ],
+     [
+      "Seasonal Naive",
+      "116.7",
+      "177.5",
+      "23.3",
+      "143.5"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Date",
+     "Forecast",
+     "Lower 95%",
+     "Upper 95%"
+    ],
+    "data": [
+     [
+      "2025-01-01",
+      "218.4",
+      "88.0",
+      "348.8"
+     ],
+     [
+      "2025-01-02",
+      "537.0",
+      "400.5",
+      "673.5"
+     ],
+     [
+      "2025-01-03",
+      "620.9",
+      "484.4",
+      "757.4"
+     ],
+     [
+      "2025-01-04",
+      "590.2",
+      "453.7",
+      "726.7"
+     ],
+     [
+      "2025-01-05",
+      "571.3",
+      "434.8",
+      "707.8"
+     ],
+     [
+      "2025-01-06",
+      "197.6",
+      "61.1",
+      "334.1"
+     ],
+     [
+      "2025-01-07",
+      "452.1",
+      "315.6",
+      "588.6"
+     ],
+     [
+      "2025-01-08",
+      "523.1",
+      "386.6",
+      "659.6"
+     ],
+     [
+      "2025-01-09",
+      "530.6",
+      "394.0",
+      "667.1"
+     ],
+     [
+      "2025-01-10",
+      "635.3",
+      "498.8",
+      "771.8"
+     ],
+     [
+      "2025-01-11",
+      "792.5",
+      "656.0",
+      "929.0"
+     ],
+     [
+      "2025-01-12",
+      "584.3",
+      "445.1",
+      "723.4"
+     ],
+     [
+      "2025-01-13",
+      "452.4",
+      "310.1",
+      "594.6"
+     ],
+     [
+      "2025-01-14",
+      "469.1",
+      "307.4",
+      "630.8"
+     ],
+     [
+      "2025-01-15",
+      "504.0",
+      "323.6",
+      "684.5"
+     ],
+     [
+      "2025-01-16",
+      "513.7",
+      "333.3",
+      "694.2"
+     ],
+     [
+      "2025-01-17",
+      "641.9",
+      "461.4",
+      "822.3"
+     ],
+     [
+      "2025-01-18",
+      "741.4",
+      "561.0",
+      "921.9"
+     ],
+     [
+      "2025-01-19",
+      "547.0",
+      "366.5",
+      "727.4"
+     ],
+     [
+      "2025-01-20",
+      "491.8",
+      "311.4",
+      "672.3"
+     ],
+     [
+      "2025-01-21",
+      "635.9",
+      "455.5",
+      "816.4"
+     ],
+     [
+      "2025-01-22",
+      "654.3",
+      "473.9",
+      "834.7"
+     ],
+     [
+      "2025-01-23",
+      "665.1",
+      "484.1",
+      "846.1"
+     ],
+     [
+      "2025-01-24",
+      "743.6",
+      "554.9",
+      "932.4"
+     ],
+     [
+      "2025-01-25",
+      "883.9",
+      "686.5",
+      "1081.4"
+     ],
+     [
+      "2025-01-26",
+      "747.6",
+      "530.6",
+      "964.6"
+     ],
+     [
+      "2025-01-27",
+      "634.6",
+      "396.5",
+      "872.8"
+     ],
+     [
+      "2025-01-28",
+      "525.7",
+      "278.4",
+      "773.0"
+     ]
+    ]
+   }
+  ],
+  "lasting_changes": []
+ },
+ "Torino": {
+  "metrics": [
+   [
+    "Data points",
+    "731"
+   ],
+   [
+    "Average",
+    "280.39"
+   ],
+   [
+    "Lowest",
+    "58.67"
+   ],
+   [
+    "Highest",
+    "539.55"
+   ],
+   [
+    "Growth, last 12 months",
+    "-17.2%"
+   ],
+   [
+    "Trend strength",
+    "0.60"
+   ],
+   [
+    "Seasonality strength",
+    "0.54"
+   ],
+   [
+    "Repeating seasons found",
+    "weekly"
+   ],
+   [
+    "Demand type",
+    "Smooth"
+   ],
+   [
+    "Error of a simple average",
+    "22.0%"
+   ],
+   [
+    "…too high (+) or too low (−)",
+    "-2.8%"
+   ],
+   [
+    "promo: effect",
+    "+24.8%"
+   ],
+   [
+    "Public holiday: effect",
+    "-59.9%"
+   ],
+   [
+    "Anomalies found",
+    "0"
+   ],
+   [
+    "Share of all points",
+    "0.0%"
+   ],
+   [
+    "Real values inside the 95% band",
+    "96.4%"
+   ],
+   [
+    "Your forecast: error",
+    "34.0%"
+   ],
+   [
+    "LightGBM (machine learning): error",
+    "7.7%"
+   ],
+   [
+    "Value added by the app",
+    "+85.7%"
+   ],
+   [
+    "promo",
+    "+70.02"
+   ],
+   [
+    "Public holiday",
+    "-175.58"
+   ],
+   [
+    "Next step (01 Jan 2025)",
+    "86.51"
+   ],
+   [
+    "Last step (28 Jan 2025)",
+    "208.02"
+   ],
+   [
+    "Total over 28 steps",
+    "6,688"
+   ]
+  ],
+  "tables": [
+   {
+    "columns": [
+     "Series",
+     "Data points",
+     "Total",
+     "Growth / yr",
+     "Seasonality strength",
+     "Demand type",
+     "Error of a simple average",
+     "Data quality"
+    ],
+    "data": [
+     [
+      "Milano",
+      "731",
+      "468695.0",
+      "21.0",
+      "0.5",
+      "Smooth",
+      "15.3",
+      "🟢"
+     ],
+     [
+      "Roma",
+      "731",
+      "366264.8",
+      "11.4",
+      "0.5",
+      "Smooth",
+      "14.1",
+      "🟢"
+     ],
+     [
+      "Torino",
+      "731",
+      "204964.0",
+      "-17.2",
+      "0.5",
+      "Smooth",
+      "22.0",
+      "🟢"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Model",
+     "Settings",
+     "Error %",
+     "Bias %",
+     "In 95% band"
+    ],
+    "data": [
+     [
+      "LightGBM (machine learning) 🏆",
+      "leans most on: time of year, day of the week, same day last year",
+      "7.7",
+      "-2.0",
+      "96.4"
+     ],
+     [
+      "Combination of top 3",
+      "average of LightGBM (machine learning), ARIMA, Moving average",
+      "9.2",
+      "-3.5",
+      "88.1"
+     ],
+     [
+      "ARIMA",
+      "ARIMA(1,0,1)(0,1,2)[7] + 2 factor(s)",
+      "8.5",
+      "-4.9",
+      "92.9"
+     ],
+     [
+      "Moving average · benchmark",
+      "average of the same position in the last 4 seasons (weekly)",
+      "16.6",
+      "-3.6",
+      "84.5"
+     ],
+     [
+      "Regression",
+      "trend + seasonality + yearly shape + 2 factor(s)",
+      "12.3",
+      "-9.0",
+      "76.2"
+     ],
+     [
+      "Exponential Smoothing",
+      "ETS(M,N,M) · with weekly season",
+      "16.2",
+      "-9.0",
+      "84.5"
+     ],
+     [
+      "Theta",
+      "with weekly season",
+      "16.4",
+      "-9.1",
+      "84.5"
+     ],
+     [
+      "Complex Exp. Smoothing",
+      "with weekly season",
+      "17.9",
+      "-10.5",
+      "84.5"
+     ],
+     [
+      "Seasonal Naive",
+      "repeats the last season (7 steps)",
+      "20.4",
+      "-10.5",
+      "95.2"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Model",
+     "MAE",
+     "RMSE",
+     "MAPE %",
+     "Score (MAE + |Bias|)"
+    ],
+    "data": [
+     [
+      "LightGBM (machine learning) 🏆",
+      "19.7",
+      "24.2",
+      "7.9",
+      "24.7"
+     ],
+     [
+      "Combination of top 3",
+      "23.4",
+      "30.5",
+      "9.8",
+      "32.3"
+     ],
+     [
+      "ARIMA",
+      "21.6",
+      "27.2",
+      "8.9",
+      "34.0"
+     ],
+     [
+      "Moving average · benchmark",
+      "42.3",
+      "61.1",
+      "20.4",
+      "51.6"
+     ],
+     [
+      "Regression",
+      "31.4",
+      "40.8",
+      "12.3",
+      "54.4"
+     ],
+     [
+      "Exponential Smoothing",
+      "41.2",
+      "56.9",
+      "19.6",
+      "64.1"
+     ],
+     [
+      "Theta",
+      "41.8",
+      "57.1",
+      "20.0",
+      "65.0"
+     ],
+     [
+      "Complex Exp. Smoothing",
+      "45.5",
+      "59.5",
+      "21.4",
+      "72.2"
+     ],
+     [
+      "Seasonal Naive",
+      "52.0",
+      "73.9",
+      "24.2",
+      "78.8"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Date",
+     "Forecast",
+     "Lower 95%",
+     "Upper 95%"
+    ],
+    "data": [
+     [
+      "2025-01-01",
+      "86.5",
+      "38.1",
+      "134.9"
+     ],
+     [
+      "2025-01-02",
+      "203.1",
+      "154.8",
+      "251.5"
+     ],
+     [
+      "2025-01-03",
+      "256.9",
+      "208.6",
+      "305.3"
+     ],
+     [
+      "2025-01-04",
+      "233.1",
+      "184.8",
+      "281.5"
+     ],
+     [
+      "2025-01-05",
+      "209.3",
+      "160.9",
+      "257.6"
+     ],
+     [
+      "2025-01-06",
+      "113.6",
+      "65.3",
+      "162.0"
+     ],
+     [
+      "2025-01-07",
+      "218.9",
+      "170.5",
+      "267.2"
+     ],
+     [
+      "2025-01-08",
+      "221.7",
+      "173.3",
+      "270.0"
+     ],
+     [
+      "2025-01-09",
+      "242.1",
+      "189.0",
+      "295.3"
+     ],
+     [
+      "2025-01-10",
+      "277.5",
+      "224.4",
+      "330.7"
+     ],
+     [
+      "2025-01-11",
+      "289.6",
+      "233.6",
+      "345.6"
+     ],
+     [
+      "2025-01-12",
+      "222.7",
+      "166.7",
+      "278.8"
+     ],
+     [
+      "2025-01-13",
+      "198.9",
+      "142.8",
+      "254.9"
+     ],
+     [
+      "2025-01-14",
+      "204.3",
+      "148.3",
+      "260.4"
+     ],
+     [
+      "2025-01-15",
+      "216.1",
+      "160.1",
+      "272.2"
+     ],
+     [
+      "2025-01-16",
+      "232.7",
+      "176.6",
+      "288.7"
+     ],
+     [
+      "2025-01-17",
+      "277.3",
+      "221.3",
+      "333.4"
+     ],
+     [
+      "2025-01-18",
+      "296.2",
+      "240.2",
+      "352.3"
+     ],
+     [
+      "2025-01-19",
+      "229.7",
+      "173.7",
+      "285.8"
+     ],
+     [
+      "2025-01-20",
+      "209.0",
+      "152.9",
+      "265.0"
+     ],
+     [
+      "2025-01-21",
+      "259.7",
+      "203.7",
+      "315.8"
+     ],
+     [
+      "2025-01-22",
+      "279.7",
+      "223.7",
+      "335.7"
+     ],
+     [
+      "2025-01-23",
+      "288.5",
+      "232.5",
+      "344.5"
+     ],
+     [
+      "2025-01-24",
+      "322.3",
+      "266.3",
+      "378.4"
+     ],
+     [
+      "2025-01-25",
+      "335.0",
+      "278.9",
+      "391.0"
+     ],
+     [
+      "2025-01-26",
+      "299.9",
+      "243.9",
+      "355.9"
+     ],
+     [
+      "2025-01-27",
+      "255.1",
+      "199.1",
+      "311.2"
+     ],
+     [
+      "2025-01-28",
+      "208.0",
+      "152.0",
+      "264.1"
+     ]
+    ]
+   }
+  ],
+  "lasting_changes": [
+   "🔶 A **lasting change** around **08 May 2024**: the level went down by **23.5%** (from about 286.22 to 224.36 per period) and stayed there."
+  ]
+ },
+ "All series": {
+  "metrics": [
+   [
+    "Data points",
+    "731"
+   ],
+   [
+    "Average",
+    "641.17"
+   ],
+   [
+    "Lowest",
+    "139.26"
+   ],
+   [
+    "Highest",
+    "1,276"
+   ],
+   [
+    "Growth, last 12 months",
+    "+21.0%"
+   ],
+   [
+    "Trend strength",
+    "0.54"
+   ],
+   [
+    "Seasonality strength",
+    "0.50"
+   ],
+   [
+    "Repeating seasons found",
+    "weekly, yearly"
+   ],
+   [
+    "Demand type",
+    "Smooth"
+   ],
+   [
+    "Error of a simple average",
+    "15.3%"
+   ],
+   [
+    "…too high (+) or too low (−)",
+    "+1.2%"
+   ],
+   [
+    "promo: effect",
+    "+24.7%"
+   ],
+   [
+    "Public holiday: effect",
+    "-61.3%"
+   ],
+   [
+    "Anomalies found",
+    "1"
+   ],
+   [
+    "Share of all points",
+    "0.1%"
+   ],
+   [
+    "Real values inside the 95% band",
+    "96.4%"
+   ],
+   [
+    "Your forecast: error",
+    "9.9%"
+   ],
+   [
+    "LightGBM (machine learning): error",
+    "6.0%"
+   ],
+   [
+    "Value added by the app",
+    "+47.1%"
+   ],
+   [
+    "promo",
+    "+163.66"
+   ],
+   [
+    "Public holiday",
+    "-402.96"
+   ],
+   [
+    "Next step (01 Jan 2025)",
+    "301.64"
+   ],
+   [
+    "Last step (28 Jan 2025)",
+    "778.00"
+   ],
+   [
+    "Total over 28 steps",
+    "22,700"
+   ],
+   [
+    "Portfolio error (by value)",
+    "7.1%"
+   ],
+   [
+    "Bias %",
+    "-0.8%"
+   ],
+   [
+    "Better than benchmark",
+    "55.6%"
+   ],
+   [
+    "Forecast value, next 28",
+    "577,493"
+   ]
+  ],
+  "tables": [
+   {
+    "columns": [
+     "Series",
+     "Data points",
+     "Total",
+     "Growth / yr",
+     "Seasonality strength",
+     "Demand type",
+     "Error of a simple average",
+     "Data quality"
+    ],
+    "data": [
+     [
+      "Milano",
+      "731",
+      "468695.0",
+      "21.0",
+      "0.5",
+      "Smooth",
+      "15.3",
+      "🟢"
+     ],
+     [
+      "Roma",
+      "731",
+      "366264.8",
+      "11.4",
+      "0.5",
+      "Smooth",
+      "14.1",
+      "🟢"
+     ],
+     [
+      "Torino",
+      "731",
+      "204964.0",
+      "-17.2",
+      "0.5",
+      "Smooth",
+      "22.0",
+      "🟢"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Date",
+     "Actual",
+     "Expected",
+     "Difference %",
+     "Type",
+     "Holiday"
+    ],
+    "data": [
+     [
+      "2024-03-15",
+      "1276.0",
+      "688.4",
+      "85.4",
+      "⬆️ Spike",
+      ""
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Model",
+     "Settings",
+     "Error %",
+     "Bias %",
+     "In 95% band"
+    ],
+    "data": [
+     [
+      "LightGBM (machine learning) 🏆",
+      "leans most on: same day last year, day of the week, time of year",
+      "6.0",
+      "2.2",
+      "96.4"
+     ],
+     [
+      "Combination of top 3",
+      "average of LightGBM (machine learning), MSTL (several seasons), Exponential Smoothing",
+      "10.1",
+      "1.0",
+      "96.4"
+     ],
+     [
+      "MSTL (several seasons)",
+      "weekly + yearly seasons + trend",
+      "14.0",
+      "0.8",
+      "96.4"
+     ],
+     [
+      "Exponential Smoothing",
+      "ETS(M,N,M) · with weekly season",
+      "15.9",
+      "-0.1",
+      "94.0"
+     ],
+     [
+      "ARIMA",
+      "ARIMA(2,0,1)(1,1,1)[7] + 2 factor(s)",
+      "9.2",
+      "-7.5",
+      "92.9"
+     ],
+     [
+      "Complex Exp. Smoothing",
+      "with weekly season",
+      "16.3",
+      "0.5",
+      "94.0"
+     ],
+     [
+      "Theta",
+      "with weekly season",
+      "15.7",
+      "3.3",
+      "94.0"
+     ],
+     [
+      "Moving average · benchmark",
+      "average of the same position in the last 3 seasons (weekly)",
+      "15.6",
+      "-3.7",
+      "98.8"
+     ],
+     [
+      "Seasonal Naive",
+      "repeats the last season (7 steps)",
+      "21.4",
+      "-1.9",
+      "97.6"
+     ],
+     [
+      "Regression",
+      "trend + seasonality + yearly shape + 2 factor(s)",
+      "12.2",
+      "-11.2",
+      "81.0"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Model",
+     "MAE",
+     "RMSE",
+     "MAPE %",
+     "Score (MAE + |Bias|)"
+    ],
+    "data": [
+     [
+      "LightGBM (machine learning) 🏆",
+      "48.0",
+      "64.8",
+      "7.2",
+      "65.8"
+     ],
+     [
+      "Combination of top 3",
+      "81.1",
+      "119.2",
+      "13.9",
+      "88.9"
+     ],
+     [
+      "MSTL (several seasons)",
+      "112.5",
+      "172.5",
+      "18.6",
+      "119.1"
+     ],
+     [
+      "Exponential Smoothing",
+      "127.5",
+      "174.4",
+      "21.4",
+      "128.3"
+     ],
+     [
+      "ARIMA",
+      "73.8",
+      "94.3",
+      "9.5",
+      "133.8"
+     ],
+     [
+      "Complex Exp. Smoothing",
+      "130.9",
+      "178.1",
+      "22.0",
+      "134.6"
+     ],
+     [
+      "Theta",
+      "126.5",
+      "179.2",
+      "21.8",
+      "153.3"
+     ],
+     [
+      "Moving average · benchmark",
+      "125.5",
+      "173.5",
+      "20.3",
+      "155.4"
+     ],
+     [
+      "Seasonal Naive",
+      "171.8",
+      "251.4",
+      "27.0",
+      "187.0"
+     ],
+     [
+      "Regression",
+      "98.3",
+      "127.0",
+      "11.5",
+      "188.4"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Date",
+     "Forecast",
+     "Lower 95%",
+     "Upper 95%"
+    ],
+    "data": [
+     [
+      "2025-01-01",
+      "301.6",
+      "184.2",
+      "419.1"
+     ],
+     [
+      "2025-01-02",
+      "762.4",
+      "645.0",
+      "879.8"
+     ],
+     [
+      "2025-01-03",
+      "772.6",
+      "655.2",
+      "890.0"
+     ],
+     [
+      "2025-01-04",
+      "703.8",
+      "586.4",
+      "821.2"
+     ],
+     [
+      "2025-01-05",
+      "773.8",
+      "656.3",
+      "891.2"
+     ],
+     [
+      "2025-01-06",
+      "255.3",
+      "137.8",
+      "372.7"
+     ],
+     [
+      "2025-01-07",
+      "713.3",
+      "595.9",
+      "830.8"
+     ],
+     [
+      "2025-01-08",
+      "709.2",
+      "591.8",
+      "826.6"
+     ],
+     [
+      "2025-01-09",
+      "803.6",
+      "686.2",
+      "921.1"
+     ],
+     [
+      "2025-01-10",
+      "894.7",
+      "777.3",
+      "1012.1"
+     ],
+     [
+      "2025-01-11",
+      "1073.3",
+      "955.9",
+      "1190.7"
+     ],
+     [
+      "2025-01-12",
+      "834.1",
+      "716.7",
+      "951.5"
+     ],
+     [
+      "2025-01-13",
+      "724.8",
+      "607.4",
+      "842.2"
+     ],
+     [
+      "2025-01-14",
+      "726.7",
+      "609.2",
+      "844.1"
+     ],
+     [
+      "2025-01-15",
+      "756.0",
+      "638.5",
+      "873.4"
+     ],
+     [
+      "2025-01-16",
+      "800.6",
+      "683.2",
+      "918.0"
+     ],
+     [
+      "2025-01-17",
+      "823.3",
+      "705.9",
+      "940.8"
+     ],
+     [
+      "2025-01-18",
+      "969.6",
+      "852.2",
+      "1087.0"
+     ],
+     [
+      "2025-01-19",
+      "847.9",
+      "730.5",
+      "965.3"
+     ],
+     [
+      "2025-01-20",
+      "698.1",
+      "580.7",
+      "815.6"
+     ],
+     [
+      "2025-01-21",
+      "904.3",
+      "786.9",
+      "1021.7"
+     ],
+     [
+      "2025-01-22",
+      "932.7",
+      "815.3",
+      "1050.2"
+     ],
+     [
+      "2025-01-23",
+      "930.4",
+      "813.0",
+      "1047.8"
+     ],
+     [
+      "2025-01-24",
+      "1009.7",
+      "892.2",
+      "1127.1"
+     ],
+     [
+      "2025-01-25",
+      "1284.8",
+      "1162.4",
+      "1407.2"
+     ],
+     [
+      "2025-01-26",
+      "1042.1",
+      "919.7",
+      "1164.5"
+     ],
+     [
+      "2025-01-27",
+      "873.0",
+      "745.3",
+      "1000.8"
+     ],
+     [
+      "2025-01-28",
+      "778.0",
+      "650.2",
+      "905.7"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "Series",
+     "Class",
+     "Best model",
+     "Error %",
+     "Bias %",
+     "Better than benchmark",
+     "Same period last year (total)",
+     "Next 28 steps (total)",
+     "Expected change",
+     "Value, next 28"
+    ],
+    "data": [
+     [
+      "Milano",
+      "AY",
+      "LightGBM, all series together",
+      "6.3",
+      "-0.3",
+      "66.1",
+      "17341.7",
+      "22443.3",
+      "29.4",
+      "294994.8"
+     ],
+     [
+      "Roma",
+      "AY",
+      "LightGBM, all series together",
+      "8.7",
+      "-1.5",
+      "40.5",
+      "13468.3",
+      "16714.3",
+      "24.1",
+      "203286.0"
+     ],
+     [
+      "Torino",
+      "CY",
+      "LightGBM, all series together",
+      "6.3",
+      "-2.1",
+      "58.3",
+      "8771.4",
+      "6934.7",
+      "-20.9",
+      "79212.1"
+     ],
+     [
+      "Total",
+      "–",
+      "Combination of top 3",
+      "9.0",
+      "-0.2",
+      "45.5",
+      "39581.3",
+      "45629.1",
+      "15.3",
+      "nan"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "A · most important",
+     "B",
+     "C · least important"
+    ],
+    "data": [
+     [
+      "",
+      "",
+      ""
+     ],
+     [
+      "Milano, Roma",
+      "",
+      "Torino"
+     ],
+     [
+      "",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "lasting_changes": []
+ }
+}

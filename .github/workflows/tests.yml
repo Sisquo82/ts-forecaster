@@ -1,0 +1,22 @@
+# Runs the tests in tests/ on every push, on Linux with Python 3.13 (like Streamlit Community Cloud).
+# A red ✗ on GitHub means a client could see a crash or a wrong number: fix it before merging into main.
+name: tests
+
+on: push
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: System library LightGBM needs (same as packages.txt on Streamlit Cloud)
+        run: sudo apt-get install -y libgomp1
+      - name: Install the app's packages and the test-only tools
+        run: pip install -r requirements.txt -r requirements-test.txt
+      - name: Run the tests
+        run: pytest

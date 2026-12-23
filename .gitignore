@@ -6,3 +6,7 @@ __pycache__/
 # Private material: never publish
 references/
 .claude/
+
+# test tools' working files
+.pytest_cache/
+.hypothesis/

@@ -15,6 +15,7 @@ _T = {
     "theme_to_dark": ("🌙 Dark mode", "🌙 Tema scuro"),
     "theme_to_light": ("☀️ Light mode", "☀️ Tema chiaro"),
     "theme_tip": ("Switch between light and dark", "Passa dal tema chiaro a quello scuro e viceversa"),
+    "f_other_models": ("Other models ({n}): click to show or hide", "Altri modelli ({n}): clicca per mostrarli o nasconderli"),
     "footer_credit": ("✨ Vibe coded by {name} using Claude Code", "✨ Vibe coded by {name} using Claude Code"),
     "welcome": ("👈 Upload a CSV or Excel file in the sidebar, or try the sample dataset to start.",
                 "👈 Carica un file CSV o Excel nella barra laterale, oppure prova i dati di esempio."),

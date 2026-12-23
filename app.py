@@ -1170,10 +1170,18 @@ with tabs[2]:
         show_from = max(0, starts[0] - 2 * size)
         fig = go.Figure()
         fig.add_scatter(x=y.index[show_from:], y=y.iloc[show_from:], name=t("col_actual"), line=dict(color=BLUE, width=2))
+        # Legend kept short: actual, best model, benchmark, and ONE entry for all the other models (hidden at
+        # first; clicking "Other models" shows them all). Hovering a line still names each model.
+        others = [k for k in order if k not in (best, bench)]
         for key in order:
+            mine = key in (best, bench)
             fig.add_scatter(x=y.index[test_idx], y=ok[key]["tests"].ravel(), name=model_name(key), mode="lines",
                             line=dict(color=model_color(key, key == best), dash="dash", width=2 if key == best else 1.5),
-                            visible=True if key in (best, bench) else "legendonly")
+                            visible=True if mine else "legendonly", showlegend=mine,
+                            legendgroup=None if mine else "others")
+        if others:  # an empty line that only carries the legend entry for the group (last in the legend)
+            fig.add_scatter(x=[None], y=[None], name=t("f_other_models", n=len(others)), mode="lines",
+                            legendgroup="others", visible="legendonly", line=dict(color=GREY, dash="dash", width=1.5))
         for s in starts:
             fig.add_vline(x=y.index[s], line_dash="dot", line_color="gray")
         st.plotly_chart(line_layout(fig, 380).update_layout(legend=dict(y=-0.15)), width="stretch")
@@ -1469,13 +1477,12 @@ with tabs[3]:
             if "class" in summ:
                 st.markdown(f"**{t('abc_title')}**")
                 grid = abc_grid(singles_df)
-                # see-through tints (red -> green), readable on the light and the dark theme
-                red, orange, yellow, lime, green = ("rgba(239,68,68,0.30)", "rgba(249,115,22,0.28)",
-                                                    "rgba(234,179,8,0.25)", "rgba(132,204,22,0.22)",
-                                                    "rgba(34,197,94,0.20)")
+                # solid mid-tone colors (red -> green) with dark text: they look the same and stay readable on
+                # both themes (see-through tints went muddy on the dark one)
+                red, orange, yellow, lime, green = "#f28b82", "#f6ad6b", "#f5d76e", "#c5e384", "#8fd6a4"
                 priority = [[red, orange, yellow], [orange, yellow, lime],
                             [yellow, lime, green]]  # top-left (important + hard) = review first
-                st.dataframe(grid.style.apply(lambda col: [f"background-color: {priority[i][grid.columns.get_loc(col.name)]}"
+                st.dataframe(grid.style.apply(lambda col: [f"background-color: {priority[i][grid.columns.get_loc(col.name)]}; color: #1a1a2e"
                                                            for i in range(3)], axis=0),
                              width="stretch")
                 st.caption(abc_caption(has_value))

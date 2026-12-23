@@ -166,4 +166,92 @@ GUIDE = {
              "url": None, "status": "yellow", "checked": None},
         ],
     },
+
+    # ------------------------------------------------------------------------------------------------
+    # Data analysis → All series → Series map (added with FPP chapter 4, decision 73)
+    # ------------------------------------------------------------------------------------------------
+    "g_an_series_map": {
+        "kind": "in_tool",
+        "title": ("Series map: trend and seasonality", "Mappa delle serie: tendenza e stagionalità"),
+        "tldr": (
+            "Each dot is one of your series. Higher up means a stronger repeating rhythm, further right a "
+            "clearer long-term trend; dots in the bottom-left corner are mostly noise and the hardest to forecast.",
+            "Ogni punto è una delle tue serie. Più in alto vuol dire un ritmo ricorrente più forte, più a destra "
+            "una tendenza di fondo più chiara; i punti nell'angolo in basso a sinistra sono soprattutto rumore e "
+            "i più difficili da prevedere.",
+        ),
+        "what": (
+            "A map of all your series at once. Each dot is one series (a shop, a product...). It is placed by two "
+            "scores from 0 to 1 that the app computes for every series: **across**, how strong its trend is; "
+            "**up**, how strong its seasonality is. Hover a dot to see its name and scores.\n\n"
+            "*Example: ice cream sales sit high (a strong summer rhythm); a product that keeps growing sits to "
+            "the right; a spare part sold now and then sits in the bottom-left.*",
+            "Una mappa di tutte le serie insieme. Ogni punto è una serie (un negozio, un prodotto...). È "
+            "posizionato da due punteggi da 0 a 1 che l'app calcola per ogni serie: **in orizzontale**, quanto è "
+            "forte la tendenza; **in verticale**, quanto è forte la stagionalità. Passa sopra un punto per "
+            "vederne nome e punteggi.\n\n"
+            "*Esempio: le vendite di gelati stanno in alto (un ritmo estivo forte); un prodotto che continua a "
+            "crescere sta a destra; un ricambio venduto ogni tanto sta in basso a sinistra.*",
+        ),
+        "how": (
+            "The app splits each series into trend, seasonality and noise (the same split as in Patterns). Then "
+            "it compares how much the noise moves with how much each pattern moves. If the trend moves the "
+            "numbers far more than the noise does, the trend score is close to 1; if the noise is just as big, "
+            "it is close to 0. The same goes for seasonality. These are the same scores shown in Patterns and in "
+            "the table above.",
+            "L'app scompone ogni serie in tendenza, stagionalità e rumore (la stessa scomposizione di Andamenti). "
+            "Poi confronta quanto si muove il rumore con quanto si muove ciascun andamento. Se la tendenza muove "
+            "i numeri molto più del rumore, il punteggio della tendenza è vicino a 1; se il rumore è altrettanto "
+            "grande, è vicino a 0. Lo stesso vale per la stagionalità. Sono gli stessi punteggi mostrati in "
+            "Andamenti e nella tabella qui sopra.",
+        ),
+        "why": (
+            "With many series you can't open each one. The map shows the whole portfolio in one picture:\n"
+            "- **Groups.** Series that sit together behave alike and often deserve the same treatment.\n"
+            "- **Odd ones out.** A dot far from its neighbours (one shop with no weekly rhythm when all the "
+            "others have one) can mean a data problem, or a real difference worth knowing.\n"
+            "- **Where to expect good forecasts.** High or to the right = patterns a model can learn; "
+            "bottom-left = mostly noise, where a simple average is hard to beat.",
+            "Con molte serie non si può aprirle una per una. La mappa mostra tutto il portafoglio in un'immagine:\n"
+            "- **Gruppi.** Le serie vicine si comportano in modo simile e spesso meritano lo stesso trattamento.\n"
+            "- **Casi isolati.** Un punto lontano dagli altri (un negozio senza ritmo settimanale quando tutti "
+            "gli altri ce l'hanno) può indicare un problema nei dati, o una differenza reale da conoscere.\n"
+            "- **Dove aspettarsi buone previsioni.** In alto o a destra = andamenti che un modello può imparare; "
+            "in basso a sinistra = soprattutto rumore, dove una semplice media è difficile da battere.",
+        ),
+        "deep": (
+            "**The two scores.** Trend strength = 1 − (variance of the noise ÷ variance of trend plus noise), "
+            "never below 0. Seasonality strength is the same with the seasonal part instead of the trend. In "
+            "words: once the other pattern is set aside, how much of what is left does this pattern explain?\n\n"
+            "**Why a map of features.** Describing each series by a few numbers (its *features*) turns a pile of "
+            "charts into a table you can plot, sort and compare. The book uses the same idea on hundreds of "
+            "tourism series to find groups and unusual ones.\n\n"
+            "**Limits.** The scores depend on the season length in the sidebar: with the wrong one, seasonality "
+            "looks weak. Short series give shaky scores, and series with very little history are left off the "
+            "map. A high score means a *regular* pattern, not a *big* one: a small but very regular series can "
+            "sit at the top.",
+            "**I due punteggi.** Forza della tendenza = 1 − (varianza del rumore ÷ varianza di tendenza più "
+            "rumore), mai sotto 0. La forza della stagionalità è uguale, con la parte stagionale al posto della "
+            "tendenza. A parole: messo da parte l'altro andamento, quanta parte di ciò che resta è spiegata da "
+            "questo?\n\n"
+            "**Perché una mappa di caratteristiche.** Descrivere ogni serie con pochi numeri (le sue "
+            "*caratteristiche*) trasforma una pila di grafici in una tabella da disegnare, ordinare e "
+            "confrontare. Il libro usa la stessa idea su centinaia di serie turistiche per trovare gruppi e casi "
+            "insoliti.\n\n"
+            "**Limiti.** I punteggi dipendono dalla durata della stagione nella barra laterale: con quella "
+            "sbagliata la stagionalità sembra debole. Le serie corte danno punteggi incerti, e quelle con "
+            "pochissima storia restano fuori dalla mappa. Un punteggio alto indica un andamento *regolare*, non "
+            "*grande*: una serie piccola ma molto regolare può stare in alto.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 4.3 STL features (the two scores)",
+                                      "Sezione 4.3 STL features (i due punteggi)"),
+             "url": FPP + "04-features.html#sec-stlfeatures", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 4.5 Exploring Australian tourism data (features to compare series)",
+                                      "Sezione 4.5 Exploring Australian tourism data (caratteristiche per "
+                                      "confrontare le serie)"),
+             "url": FPP + "04-features.html#exploring-australian-tourism-data", "status": "green",
+             "checked": "2026-12-23"},
+        ],
+    },
 }

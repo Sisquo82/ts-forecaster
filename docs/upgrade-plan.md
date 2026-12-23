@@ -245,6 +245,18 @@ entries (71).
     trade-off: a column of 3-decimal rates (1.085, 1.092) would read as 1085, 1092. A leading 0 or 4+ digits
     before the separator still mean decimals. Still open: very short daily files (days 1-12 only) read as monthly.
 
+### FPP chapter 4, Time series features (read online 23 Dec 2026)
+Already in the tool: simple statistics and the five-number spread (4.1: Overview metrics, distribution box), trend
+and seasonality strength with exactly the book's formulas (4.3, `core.strengths`), peak and trough positions (4.3:
+highest/lowest weekday or month in Key findings), a per-series feature table (4.5: All series overview).
+73. **Series map added** (4.3, 4.5): Data analysis → All series, one dot per series by trend strength (across) and
+    seasonality strength (up), names on the dots up to 25 series. No new maths: the same scores as Patterns and the
+    table. Shipped with its guide entry `g_an_series_map` (both sources green).
+74. **Spectral entropy (4.4): guide only.** The Forecastability entry mentions it and why the app shows the
+    benchmark error instead [DFBP ch.10].
+75. **Theory only**: ACF of the differenced series (4.2, into the ACF entry's "limit" paragraph), Hurst coefficient
+    (4.4), principal components of many features (4.5). White-noise tests (Ljung-Box) wait for chapter 5.
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

@@ -455,6 +455,13 @@ _T = {
                            "that's where accuracy matters most.",
                            "Serie ordinate per dimensione. La linea arancione mostra quante poche serie fanno la "
                            "maggior parte del totale: lì la precisione conta di più."),
+    "ser_map": ("Series map: trend and seasonality", "Mappa delle serie: tendenza e stagionalità"),
+    "ser_map_caption": ("One dot per series. Top: a strong yearly or weekly rhythm. Right: a clear long-term rise or "
+                        "fall. Bottom-left: mostly noise, the hardest to forecast. A dot far from the others behaves "
+                        "differently: worth a look.",
+                        "Un punto per serie. In alto: un ritmo annuale o settimanale forte. A destra: una crescita o "
+                        "un calo di fondo chiaro. In basso a sinistra: soprattutto rumore, le più difficili da "
+                        "prevedere. Un punto lontano dagli altri si comporta in modo diverso: merita uno sguardo."),
     "ser_similarity": ("Which series move together", "Quali serie si muovono insieme"),
     "ser_similarity_caption": ("Correlation between series: blue = they rise and fall together, red = opposite. "
                                "Similar series often share the same drivers.",

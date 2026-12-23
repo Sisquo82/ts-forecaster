@@ -919,14 +919,34 @@ with tabs[0]:
                                  t("p_season_strength"): Ai["strengths"][1] if Ai["strengths"] else np.nan,
                                  t("dc_title"): t(f"dc_{Ai['demand']['cls']}"),
                                  t("bm_error"): Ai["benchmark"]["mae_pct"] if Ai["benchmark"] else np.nan,
-                                 t("an_quality"): LIGHT[lvl]})
+                                 t("an_quality"): LIGHT[lvl],
+                                 "_trend": Ai["strengths"][0] if Ai["strengths"] else np.nan})  # for the map
                 ov = pd.DataFrame(rows)
                 size_col = ov.columns[2]
                 ov["_share"] = ov[size_col] / ov[size_col].sum() * 100
                 st.markdown(f"**{t('ser_overview')}**")
-                st.dataframe(ov.drop(columns="_share").style.format(
+                st.dataframe(ov.drop(columns=["_share", "_trend"]).style.format(
                     {size_col: fmt, t("ser_growth"): pct, t("p_season_strength"): lambda v: num(v) if pd.notna(v) else "–",
                      t("bm_error"): lambda v: pct(v, False)}), width="stretch", hide_index=True)
+
+                # Series map: each series placed by its trend and seasonality strength [FPP 4.3, 4.5]
+                mapped = ov.dropna(subset=["_trend", t("p_season_strength")])
+                if len(mapped) > 1:
+                    c1, c2 = st.columns([5, 1], vertical_alignment="center")
+                    c1.markdown(f"**{t('ser_map')}**")
+                    guide_button("g_an_series_map", place=c2)
+                    names = mapped[t("all_series")]
+                    fig = go.Figure(go.Scatter(
+                        x=mapped["_trend"], y=mapped[t("p_season_strength")], customdata=names,
+                        mode="markers+text" if len(mapped) <= 25 else "markers",  # names on the dots, unless crowded
+                        text=names, textposition="top center", marker=dict(color=BLUE, size=11, opacity=0.8),
+                        hovertemplate="<b>%{customdata}</b><br>" + t("p_trend_strength") + ": %{x:.2f}<br>"
+                                      + t("p_season_strength") + ": %{y:.2f}<extra></extra>"))
+                    fig.update_xaxes(title_text=t("p_trend_strength"), range=[-0.05, 1.05])
+                    fig.update_yaxes(title_text=t("p_season_strength"), range=[-0.05, 1.12])
+                    fig.update_layout(height=420, margin=dict(t=10, b=10), showlegend=False)
+                    st.plotly_chart(fig, width="stretch")
+                    st.caption(t("ser_map_caption"))
 
                 if agg == "sum":  # shares only make sense for totals
                     st.markdown(f"**{t('ser_pareto')}**")

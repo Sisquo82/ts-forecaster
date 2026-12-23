@@ -15,6 +15,18 @@ public GitHub repo.
   and wait for my go-ahead.
 - Recommend one option when there's a choice; don't list every alternative.
 
+## How Claude works here (adapted from the Karpathy guidelines, MIT licence)
+1. **Think before building.** Say your assumptions out loud. If a request can be read two ways, say so and ask,
+   recommending one reading. If something is unclear, stop and ask instead of guessing. If a simpler way exists, say it.
+2. **Simplest thing that works.** Only what was asked: no extra options, layers or "for later" code. Simple does not
+   mean uncommented: beginner-friendly comments are still wanted.
+3. **Surgical changes.** Every changed line must trace back to the request. Don't tidy, reformat or rework nearby code
+   that isn't broken; mention unrelated problems instead of fixing them. Remove only what your own change left unused.
+4. **Define "done" before starting.** Turn the task into a check you can run (e.g. "all numbers identical before and
+   after", "a test that shows the bug, then passes"). For multi-step work, list the steps with how each is checked.
+   At the end, say what passed and what was not checked.
+For trivial edits (a typo, a label), use judgment: the full routine is for real changes.
+
 ## Product decisions already made
 - Audience: clients / portfolio. Data: business metrics (daily to monthly).
 - Features: several series at once, outside factors (user columns + public holidays by country),

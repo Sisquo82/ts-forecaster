@@ -1184,7 +1184,11 @@ with tabs[2]:
                             legendgroup="others", visible="legendonly", line=dict(color=GREY, dash="dash", width=1.5))
         for s in starts:
             fig.add_vline(x=y.index[s], line_dash="dot", line_color="gray")
-        st.plotly_chart(line_layout(fig, 380).update_layout(legend=dict(y=-0.15)), width="stretch")
+        # Legend pinned to the bottom edge of the chart, under the dates, with room for up to 3 lines (phones):
+        # placed relative to the plot it collided with the dates, and on top it collided with the zoom toolbar.
+        st.plotly_chart(line_layout(fig, 440).update_layout(
+            legend=dict(orientation="h", yref="container", y=0, yanchor="bottom", x=0),
+            margin=dict(t=30, b=110)), width="stretch")
         st.caption(t("f_tests_caption"))
 
         # Error by steps ahead [DFBP ch.6, MMTSF ch.3.7] and band check [MMTSF ch.3.8]

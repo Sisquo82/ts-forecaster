@@ -283,6 +283,22 @@ periods (6.2 "systematically evaluate forecasts"), with its bias shown (6.1: hum
     Roma), as the chapter predicts. Golden file refreshed: only the two new metrics added. Guide entry `g_fc_planner`.
 80. **Theory only**: Delphi panels (6.3), forecasting by analogy (6.4), scenarios (6.5), new-product methods (6.6).
 
+### FPP chapter 7, Time series regression models (read online 23 Dec 2026)
+Already in the tool (Regression model, `core._design`): linear trend (7.4), one 0/1 column per season position
+minus one, avoiding the "dummy variable trap" (7.4), sine/cosine (Fourier) terms for long seasons and the yearly
+shape (7.4), holidays and user columns as predictors, future factor values taken from the file (ex-ante, 7.6),
+model choice by test errors rather than R² (7.5), factor effects shown in "What drives the numbers".
+81. **Lasting change as a before/after predictor (7.4 intervention variables): tried and dropped.** Experiment on
+    23 Dec 2026 (scratch copy, Torino): Regression error got WORSE (12.3% -> 14.1%, bias -9.0 -> -13.1), ARIMA
+    slightly worse (8.5 -> 8.8), LightGBM better (7.7 -> 7.1, bias -2.0 -> -0.5); Milano/Roma unchanged (no change
+    found). Agreed rule was "keep only if Regression improves", so nothing shipped. Revisit with a real client file
+    that has lasting changes (more than one series to judge).
+82. **Lagged promotion effects (7.4 distributed lags): guide only, candidate** to test on a real file with promotions.
+83. **"What if" scenarios (7.6): candidate for later**, a strong portfolio feature to interview about after Phase 4.
+84. **Guide only**: correlation is not causation and correlated factors (7.8) in the "What drives the numbers" entry;
+    spurious regression on trending data (7.3); why R² is not used to pick models (7.5); residual checks (see 76).
+    Theory only: AIC/AICc/BIC, best-subset and stepwise selection (7.5), matrix formulation (7.9).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

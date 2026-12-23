@@ -237,6 +237,14 @@ the Overview moving-average entry says that a window equal to the season length 
 for an even season (12 months) the book uses a "2×12" average (3.3), which the tool doesn't; the three theory-only
 entries (71).
 
+### Automated tests and a parsing fix (23 Dec 2026)
+72. **Numbers are read per column, not per value** (`core.to_number`). Found by the brute-force tests: Italian whole
+    numbers were misread (1.200 → 1.2, 1,000× too small; 10.000.000 → empty). The column now decides the decimal
+    mark: a value with both separators, two thousand groups, or a non-3-digit tail settles it. When EVERY value
+    looks like 1.200 (one separator + exactly 3 digits), it is read as thousands (business volumes); accepted
+    trade-off: a column of 3-decimal rates (1.085, 1.092) would read as 1085, 1092. A leading 0 or 4+ digits
+    before the separator still mean decimals. Still open: very short daily files (days 1-12 only) read as monthly.
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

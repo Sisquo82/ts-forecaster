@@ -4,6 +4,7 @@ and anomaly detection. There's no Streamlit (screen) code in here, which keeps i
 """
 
 import io
+import re
 import warnings
 from dataclasses import dataclass, replace
 
@@ -48,22 +49,43 @@ def load_file(name: str, data: bytes) -> pd.DataFrame:
     return pd.read_csv(io.BytesIO(data), sep=None, engine="python")
 
 
-def _clean_number_text(v: str) -> str:
-    """Turn '1.234,5' (European) or '1,234.5' (US) into '1234.5'."""
+# A whole number written with thousand separators: 1.200 · 12.800 · 10.000.000 (or 1,200 · 48,339).
+# The first group has no leading zero, so 0.125 can never be mistaken for thousands.
+_THOUSANDS = {".": re.compile(r"^-?[1-9]\d{0,2}(\.\d{3})+$"), ",": re.compile(r"^-?[1-9]\d{0,2}(,\d{3})+$")}
+
+
+def _decimal_mark(texts: pd.Series):
+    """Which character is the decimal mark in this column: ',' (Italian), '.' (English) or None (no separators).
+    Decided on the WHOLE column, because one value alone can be ambiguous: '1.200' is 1200 in Italy and 1.2 in
+    the US, but a column that also holds '10.000.000' or '9,5' settles it. Found by the brute-force tests."""
+    both = texts[texts.str.contains(",", regex=False) & texts.str.contains(".", regex=False)]
+    if len(both):  # '1.234,5' or '1,234.5': whichever comes last is the decimal mark
+        v = both.iloc[0]
+        return "," if v.rfind(",") > v.rfind(".") else "."
+    for sep, other in ((".", ","), (",", ".")):
+        has = texts[texts.str.contains(sep, regex=False)]
+        if not len(has):
+            continue
+        if not has.map(lambda v: bool(_THOUSANDS[sep].match(v))).all():
+            return sep    # e.g. '9.5' or '1234.56': this separator is a decimal mark
+        return other      # every value looks like 1.200 / 10.000.000: thousands (decision 72: business volumes)
+    return None
+
+
+def _clean_number_text(v: str, decimal) -> str:
+    """'1.234,5' -> '1234.5', knowing the column's decimal mark (',' or '.'; None = no separators at all)."""
     v = v.replace(" ", "").replace("\u00a0", "")
-    if "," in v and "." in v:
-        if v.rfind(",") > v.rfind("."):
-            return v.replace(".", "").replace(",", ".")
-        return v.replace(",", "")
-    if v.count(",") == 1:
-        return v.replace(",", ".")
+    if decimal == ",":
+        return v.replace(".", "").replace(",", ".")
     return v.replace(",", "")
 
 
 def to_number(col: pd.Series) -> pd.Series:
     if pd.api.types.is_numeric_dtype(col):
         return col.astype(float)
-    out = pd.to_numeric(col.astype(str).map(_clean_number_text), errors="coerce")
+    texts = col.astype(str).str.replace(" ", "").str.replace("\u00a0", "")
+    decimal = _decimal_mark(texts[col.notna()])
+    out = pd.to_numeric(texts.map(lambda v: _clean_number_text(v, decimal)), errors="coerce")
     return out.where(col.notna())
 
 
@@ -107,7 +129,7 @@ def detect_columns(df: pd.DataFrame):
     def looks_numeric_text(c):  # '9,5' or '1200' stored as text is a number, not a date
         vals = df[c].dropna()
         return (not pd.api.types.is_numeric_dtype(df[c]) and len(vals) > 0
-                and pd.to_numeric(vals.astype(str).map(_clean_number_text), errors="coerce").notna().mean() > 0.8)
+                and to_number(vals).notna().mean() > 0.8)
 
     date_cols = [c for c in df.columns if not looks_numeric_text(c) and to_dates(df[c]).notna().mean() > 0.8]
     date_cols.sort(key=lambda c: pd.api.types.is_numeric_dtype(df[c]))  # real dates first

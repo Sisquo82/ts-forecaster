@@ -3,9 +3,12 @@ Reading dates and numbers from a client's file: fixed examples, then "brute forc
 invents hundreds of dates and numbers, writes them the Italian / ISO / English way, and checks the app reads
 them back exactly. If this breaks, every chart and forecast after it is wrong.
 
-Three things Hypothesis found on 23 Dec 2026 are kept as "known issue" tests (xfail): they are reported to
-Francesco and wait for his decision. They show in the report without turning the build red; if someone fixes
-one, its test starts passing and pytest says so (strict), so this list gets updated.
+Hypothesis found three problems on 23 Dec 2026. Issues 1 and 2 (Italian whole numbers such as 1.200 and
+10.000.000) were fixed the same day by reading the whole column (decision 72); their tests now pass. Issue 3 is
+kept as a "known issue" test (xfail): it shows in the report without turning the build red, and if someone fixes
+it, the test starts passing and pytest says so (strict), so this list gets updated.
+
+Note: a column is read as a whole, as in a real file. Each test column uses ONE writing style.
 """
 import pandas as pd
 import pytest
@@ -41,8 +44,24 @@ def test_iso_dates():
 
 
 def test_numbers_fixed_examples():
-    assert read_numbers("1.234,5", "1,234.5", "1234.5", "9,5", "-2.000,25", "1 234,5") == \
-        [1234.5, 1234.5, 1234.5, 9.5, -2000.25, 1234.5]
+    """Each example is its own column (one file = one writing style)."""
+    examples = {"1.234,5": 1234.5, "1,234.5": 1234.5, "1234.5": 1234.5, "9,5": 9.5, "-2.000,25": -2000.25,
+                "1 234,5": 1234.5, "10.000.000": 10_000_000, "1.200": 1200, "48,339": 48339, "0.125": 0.125}
+    for text, value in examples.items():
+        assert read_numbers(text) == [value], text
+
+
+def test_italian_column_mixing_whole_and_decimal_numbers():
+    assert read_numbers("1.200", "950", "1.234,5", "9,5") == [1200, 950, 1234.5, 9.5]
+
+
+def test_decision_72_three_decimal_column_is_read_as_thousands():
+    """Decision 72 (23 Dec 2026): a column where EVERY value has one separator followed by exactly 3 digits is
+    read as whole numbers with thousand separators (business volumes). A leading 0 or a 4th digit before the
+    separator still means decimals."""
+    assert read_numbers("1.085", "1.092") == [1085, 1092]          # the accepted trade-off
+    assert read_numbers("1.085", "0.997") == [1.085, 0.997]        # '0.' gives it away: decimals
+    assert read_numbers("1.085", "1234.567") == [1.085, 1234.567]  # 4 digits before the dot: decimals
 
 
 # ---- Brute force (Hypothesis) -----------------------------------------------------------------------------
@@ -54,11 +73,22 @@ def italian(v):  # 1.234.567,89
     return ("-" if v < 0 else "") + s
 
 
-@given(amounts)
-def test_any_number_with_decimals_any_style(v):
+@given(st.lists(amounts, min_size=1, max_size=30))
+def test_any_column_with_decimals_any_style(values):
     """With decimals, every style must read back exactly: Italian, English, plain, Italian without dots."""
-    styles = [italian(v), f"{v:,.2f}", f"{v:.2f}", f"{v:.2f}".replace(".", ",")]
-    assert read_numbers(*styles) == pytest.approx([v] * 4)
+    for write in (italian, lambda v: f"{v:,.2f}", lambda v: f"{v:.2f}", lambda v: f"{v:.2f}".replace(".", ",")):
+        assert read_numbers(*map(write, values)) == pytest.approx(values)
+
+
+whole = st.integers(-10**9, 10**9)
+
+
+@given(st.lists(whole, min_size=1, max_size=30))
+def test_any_column_of_whole_numbers_with_thousand_separators(values):
+    """Whole numbers (sales, orders, visits) written 1.200 / 10.000.000 (Italian) or 1,200 (English)."""
+    for sep in (".", ","):
+        texts = [("-" if v < 0 else "") + f"{abs(v):,}".replace(",", sep) for v in values]
+        assert read_numbers(*texts) == values
 
 
 DATE_STYLES = ["%d/%m/%Y", "%d.%m.%Y", "%d-%m-%Y", "%d/%m/%y", "%m/%d/%Y", "%Y-%m-%d", "%Y/%m/%d"]
@@ -78,19 +108,17 @@ def test_any_weekly_monthly_quarterly_series_any_style(start, n, style, freq):
     assert (read_dates(real.strftime(style)).values == real.values).all()
 
 
-# ---- Known issues found by Hypothesis (23 Dec 2026), waiting for a decision -------------------------------
+# ---- Formerly known issues 1 and 2 (fixed 23 Dec 2026, decision 72) --------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="KNOWN ISSUE 1: Italian numbers with several thousand dots and no "
-                   "decimals (10.000.000) are not read at all. Reported, waiting for a decision.")
-def test_known_issue_italian_millions_without_decimals():
-    assert read_numbers("10.000.000") == [10_000_000]
+def test_fixed_issue_1_italian_millions_without_decimals():
+    assert read_numbers("10.000.000", "2.500.000") == [10_000_000, 2_500_000]
 
 
-@pytest.mark.xfail(strict=True, reason="KNOWN ISSUE 2: a whole number with one thousand separator (Italian "
-                   "1.200, English 48,339) is read as a decimal (1.2, 48.339). Ambiguous one value at a time; "
-                   "the whole column would tell. Reported, waiting for a decision.")
-def test_known_issue_whole_numbers_with_one_separator():
+def test_fixed_issue_2_whole_numbers_with_one_separator():
     assert read_numbers("1.200", "3.450", "12.800") == [1200, 3450, 12800]
+
+
+# ---- Known issue found by Hypothesis (23 Dec 2026), waiting for a decision --------------------------------
 
 
 @pytest.mark.xfail(strict=True, reason="KNOWN ISSUE 3: daily dates covering only days 1-12 of one month "

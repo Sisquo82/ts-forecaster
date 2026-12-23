@@ -87,6 +87,8 @@ For trivial edits (a typo, a label), use judgment: the full routine is for real 
 - On/off switches with translated labels use `stable_toggle(...)` (same reason as `stable(...)`).
 - Any other widget with a translated label (e.g. the file uploader) needs a fixed `key=`, or changing language
   resets it (the uploaded file was lost this way).
+- Numbers: `core.to_number` decides the decimal mark from the whole column (decision 72), so 1.200 and
+  10.000.000 are Italian thousands. Test any change with one writing style per column.
 - Dates: `core.to_dates` handles day-first vs month-first. Test any change with Italian dates
   (`31/12/2024`, `01/02/2021`) and ISO dates (`2024-12-31`).
 - Anomaly detection was tuned to give no false alarms on clean data. Re-check with the sample

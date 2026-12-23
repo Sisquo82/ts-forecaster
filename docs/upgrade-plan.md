@@ -219,6 +219,24 @@ To write in Phase 4 (from chapter 2): the "Year over year" entry must mention su
 seasonal pattern" entry must explain the season-length switch (66); the "Correlation" entry must warn that
 correlation only sees straight-line links, so look at the chart too (2.6).
 
+### FPP chapter 3, Time series decomposition (read online 23 Dec 2026)
+Already in the tool, as the chapter recommends: robust STL (3.6) rather than classical decomposition (3.4); a centred
+moving average on the Overview chart (3.3); anomaly checks on logged data when all values are positive, the
+multiplicative route the chapter suggests for STL (3.6); several seasons through MSTL (3.6, 3.8).
+68. **Seasonally adjusted data (3.2): guide only.** The decomposition entry explains it and why the trend panel
+    answers the same question ("real growth, or just the season?").
+69. **Trading-day adjustment (3.1): guide only for now.** Candidate feature for monthly/weekly data (working days from
+    the holiday calendar already in the app), to revisit after Phase 4.
+70. **Decomposition chart stays additive** (raw data), so the trend/season strength numbers don't change. The guide
+    explains additive vs multiplicative and when each fits; it notes that the anomaly check already uses logs.
+71. **Theory-only entries**: inflation and population adjustments and Box-Cox (3.1), classical decomposition (3.4),
+    X-11 and SEATS (3.5: monthly/quarterly only, need extra software).
+
+To write in Phase 4 (from chapter 3): decomposition entry (68, 70); trading days in the Time settings entry (69);
+the Overview moving-average entry says that a window equal to the season length removes the seasonal wiggle, and that
+for an even season (12 months) the book uses a "2×12" average (3.3), which the tool doesn't; the three theory-only
+entries (71).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

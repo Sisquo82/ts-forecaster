@@ -35,6 +35,10 @@ public GitHub repo.
 - `i18n.py`: **every** user-facing text, as `"key": ("English", "Italiano")`. Never hard-code text
   in `app.py` or `report.py`. Always add both languages.
 - `report.py`: the Excel report (openpyxl).
+- `guide.py`: the teaching guide, one entry per screen element (what / how / why, a deeper layer, sources with
+  green / yellow / red status). Opened by `guide_button(key)` in `app.py` (a "📖 Guide" pop-up). Entry texts
+  live here, not in `i18n.py`; write them from scratch, never copy the books; never invent a chapter or section
+  number (unchecked = yellow); note the date the online book was consulted.
 - `.streamlit/config.toml`: two themes, light and dark (navy), sharing the teal accent `#2a9d8f` and the Inter font
   served from `static/fonts`. Default follows the visitor's device. No custom CSS.
   Chart colors: mid blue `#3b6ea5` = history, teal = chosen forecast and good news, greys = everything else, red =

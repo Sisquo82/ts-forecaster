@@ -20,6 +20,7 @@ from statsmodels.tsa.stattools import acf, adfuller, pacf
 
 import core
 import report
+from guide import BOOKS, GUIDE
 from i18n import HELP, METHOD, TEXTS
 
 # ✏️ Your details: shown in the footer and in the Excel report
@@ -181,6 +182,30 @@ def footer():
         unsafe_allow_html=True,
     )
     theme_toggle()
+
+
+def guide_button(key, place=st):
+    """The "📖 Guide" button next to a chart or number: opens the guide entry right there (handoff 4.3).
+    Texts come from guide.py; the popover has a fixed key because its label is translated."""
+    entry, i = GUIDE[key], 0 if LANG == "en" else 1
+    with place.popover(t("g_button"), key=f"guide_{key}"):
+        st.markdown(f"#### {entry['title'][i]}")
+        if entry["kind"] == "theory_only":
+            st.info(t("g_theory_only", why=entry["why_not"][i]))
+        for part in ("what", "how", "why"):
+            if part in entry:
+                st.markdown(f"**{t('g_' + part)}**\n\n{entry[part][i]}")
+        with st.expander(t("g_deeper")):
+            st.markdown(entry["deep"][i])
+            st.markdown(f"**{t('g_sources')}**")
+            icons = {"green": "🟢", "yellow": "🟡", "red": "🔴"}
+            for book in dict.fromkeys(src["book"] for src in entry["sources"]):  # each book once, in order
+                lines = [f"*{BOOKS[book]}*"]
+                for src in (x for x in entry["sources"] if x["book"] == book):
+                    where = f"[{src['where'][i]}]({src['url']})" if src.get("url") else src["where"][i]
+                    when = f" · {t('g_checked', date=fdate(pd.Timestamp(src['checked'])))}" if src.get("checked") else ""
+                    lines.append(f"- {icons[src['status']]} {where} <small>({t('g_status_' + src['status'])}{when})</small>")
+                st.markdown("\n".join(lines), unsafe_allow_html=True)
 
 
 def theme_toggle():
@@ -813,7 +838,9 @@ with tabs[0]:
                     t("p_stationary" if p_value < 0.05 else "p_not_stationary", p=num(p_value, 3)))
             except Exception as e:
                 st.info(t("p_adf_failed", err=e))
-            st.markdown(f"**{t('p_autocorr')}**")
+            c1, c2 = st.columns([5, 1], vertical_alignment="center")
+            c1.markdown(f"**{t('p_autocorr')}**")
+            guide_button("g_an_acf", place=c2)
             nlags = int(min(max(2 * m, 24), len(y) // 2 - 1))
             if nlags >= 2:
                 bound = 1.96 / np.sqrt(len(y))

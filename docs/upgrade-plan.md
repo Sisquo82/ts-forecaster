@@ -187,6 +187,21 @@ cycles (energy, tourism) are most affected; the sample passes. To fix on the PC,
 Known limit: the % shown for a lasting change is the raw jump, seasonal movement included (on a made-up test
 with a planted +25% change at the start of September, it showed +15.9%). Daily data behaves the same way.
 
+## Teaching guide and theme (22-23 Dec 2026, handoff "guida didattica e tema")
+58. **Theme**: teal accent `#2a9d8f`, Inter font served with the app (no outside calls), few chart colors with one
+    meaning each (blue history, teal chosen forecast, greys the rest, red alerts). Emojis kept in tabs and menus.
+59. **Dark theme (navy)**, following the visitor's device, with a light/dark button in the top bar. Streamlit can't
+    switch themes from Python, so the button presses Streamlit's own theme buttons (no reload, nothing lost).
+    History color moved to a mid blue `#3b6ea5` to read on both backgrounds.
+60. **Guide texts live in `guide.py`** (one entry per screen element: kind, title, what / how / why, deep layer,
+    sources with green / yellow / red status and consultation date). Labels around the entries stay in `i18n.py`.
+61. **Opening an entry: a "📖 Guide" button** next to the element, opening a pop-up panel (`st.popover`) with the
+    base layer and a "Want to go deeper?" fold-out. Kept distinct from the (?) one-line tooltips.
+62. **Pilot entry: the ACF/PACF chart** (the hardest idea for a beginner). Checked online against FPP 2.8, 2.9 and
+    9.5 (green); MMTSF ch.4 yellow (book not in the cloud). The entry warns that textbooks read these charts on
+    differenced data to tune ARIMA by hand, while the app shows the raw series to reveal trend and rhythm.
+    The pilot will be read by someone without a statistics background before more entries are written.
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

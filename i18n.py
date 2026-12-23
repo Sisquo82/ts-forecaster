@@ -125,8 +125,8 @@ _T = {
                     "24 ore in un giorno. Usa 1 se non c'è stagionalità."),
     "series_pick": ("Series ({col})", "Serie ({col})"),
     "season_detected": ("Found in the data: {cycles}.", "Trovato nei dati: {cycles}."),
-    "season_none": ("No clear repeating cycle found in the data: using the usual one for this frequency.",
-                    "Nessun ciclo chiaro trovato nei dati: uso quello abituale per questa frequenza."),
+    "season_none": ("No clear repeating season found in the data: using the usual one for this frequency.",
+                    "Nessuna stagionalità chiara trovata nei dati: uso quella abituale per questa frequenza."),
     # Recent window for long histories
     "win_label": ("History used for analysis and forecasts", "Storico usato per analisi e previsioni"),
     "win_help": ("Long, detailed histories are slow to analyse, and old patterns matter less than recent ones. "
@@ -160,7 +160,7 @@ _T = {
                       "Le anomalie sono cercate dal {start} in poi (lo storico recente scelto in Impostazioni "
                       "temporali)."),
     "cyc_7": ("weekly", "settimanale"),
-    "cyc_24": ("daily", "giornaliero"),
+    "cyc_24": ("daily", "giornaliera"),  # feminine: always follows "stagionalità"
     "cyc_168": ("weekly", "settimanale"),
     "cyc_52": ("yearly", "annuale"),
     "cyc_12": ("yearly", "annuale"),
@@ -205,8 +205,8 @@ _T = {
                     "({low_v}).",
                     "Una **stagionalità {cycle} {w}**: punto più alto alle **{top}** ({top_v} rispetto alla "
                     "tendenza), più basso alle **{low}** ({low_v})."),
-    "fi_extra_cycle": ("There is also a **{cycle} cycle** in the data (e.g. busy and quiet seasons).",
-                       "Nei dati c'è anche un **ciclo {cycle}** (es. stagioni intense e tranquille)."),
+    "fi_extra_cycle": ("There is also a **{cycle} pattern** in the data (e.g. busy and quiet periods).",
+                       "Nei dati c'è anche una **stagionalità {cycle}** (es. periodi intensi e tranquilli)."),
     "fi_forecastability": ("Forecastability: **{label}**. A simple average is off by about **{e}**; demand type: "
                            "**{cls}**.",
                            "Prevedibilità: **{label}**. Una semplice media sbaglia di circa **{e}**; tipo di "
@@ -253,9 +253,9 @@ _T = {
                      "{years} anni ({n} punti): abbastanza per imparare gli andamenti."),
     "q_history_warn": ("only {years} years ({n} points): yearly patterns can't be learned reliably.",
                        "solo {years} anni ({n} punti): gli andamenti annuali non si imparano in modo affidabile."),
-    "q_history_bad": ("only {n} points: less than two full cycles of {m} steps, so seasonal patterns can't be "
+    "q_history_bad": ("only {n} points: less than two full seasons of {m} steps, so seasonal patterns can't be "
                       "learned. Use a shorter season length or more history.",
-                      "solo {n} punti: meno di due cicli completi da {m} periodi, quindi la stagionalità non si "
+                      "solo {n} punti: meno di due stagioni complete da {m} periodi, quindi la stagionalità non si "
                       "può imparare. Usa una stagionalità più corta o più storico."),
 
     # --- Overview ------------------------------------------------------------------
@@ -287,7 +287,7 @@ _T = {
                             "Più scuro = più alto. Cerca le strisce (un ritmo regolare) e le macchie chiare "
                             "(festività, chiusure, dati mancanti)."),
     "ov_hist": ("How often each value occurs", "Quanto spesso compare ogni valore"),
-    "ov_box": ("Spread by position in the {cycle} cycle", "Dispersione per posizione nel ciclo {cycle}"),
+    "ov_box": ("Spread by position in the {cycle} pattern", "Dispersione per posizione nella stagionalità {cycle}"),
     "ov_dist_caption": ("Boxes show the middle half of the values; dots are unusually high or low points.",
                         "I box mostrano la metà centrale dei valori; i punti sono valori insolitamente alti o "
                         "bassi."),
@@ -309,8 +309,8 @@ _T = {
     "see_data": ("See the cleaned data", "Vedi i dati puliti"),
 
     # --- Patterns ----------------------------------------------------------------
-    "p_cycles": ("Repeating cycles found", "Cicli ricorrenti trovati"),
-    "p_no_cycle": ("none clear", "nessuno chiaro"),
+    "p_cycles": ("Repeating seasons found", "Stagionalità ricorrenti trovate"),
+    "p_no_cycle": ("none clear", "nessuna chiara"),
     "p_expert": ("Show technical details (statistical tests)", "Mostra dettagli tecnici (test statistici)"),
     "p_decomp": ("Trend, seasonality and noise", "Tendenza, stagionalità e rumore"),
     "p_need_seasons": ("To split the series into trend + seasonality I need at least two full seasons ({n} points "
@@ -409,8 +409,8 @@ _T = {
                    "before the block.",
                    "Riferimento: {desc}, testato {folds} volte su blocchi di {h} periodi, usando ogni volta solo i "
                    "dati precedenti."),
-    "bm_seasonal": ("average of the same position in the last {k} {cycle} cycles",
-                    "media della stessa posizione negli ultimi {k} cicli ({cycle})"),
+    "bm_seasonal": ("average of the same position in the last {k} seasons ({cycle})",
+                    "media della stessa posizione nelle ultime {k} stagioni ({cycle})"),
     "bm_plain": ("average of the last {k} points", "media degli ultimi {k} punti"),
     "bm_need": ("Not enough history to test a simple average yet.",
                 "Storico non sufficiente per testare una media semplice."),
@@ -424,15 +424,15 @@ _T = {
                 "Nessun fattore esterno selezionato. Scegli colonne di fattori o un Paese per le festività nella "
                 "barra laterale per vedere cosa muove i numeri."),
     "dr_uplift": ("{name}: effect", "{name}: effetto"),
-    "dr_uplift_help": ("Based on {n} periods, each compared with ordinary periods at the same point of the cycle "
+    "dr_uplift_help": ("Based on {n} periods, each compared with ordinary periods at the same point of the season "
                        "just before and after.",
-                       "Basato su {n} periodi, ciascuno confrontato con periodi normali nello stesso punto del "
-                       "ciclo subito prima e dopo."),
+                       "Basato su {n} periodi, ciascuno confrontato con periodi normali nello stesso punto della "
+                       "stagione subito prima e dopo."),
     "dr_events_caption": ("Each event period is compared with ordinary periods in the same position of the {cycle} "
-                          "cycle, 1–2 cycles before and after (e.g. the same weekday). A first look; the "
+                          "pattern, 1–2 seasons before and after (e.g. the same weekday). A first look; the "
                           "Regression model measures it more precisely.",
-                          "Ogni periodo con l'evento è confrontato con periodi normali nella stessa posizione del "
-                          "ciclo {cycle}, 1–2 cicli prima e dopo (es. lo stesso giorno della settimana). Una prima "
+                          "Ogni periodo con l'evento è confrontato con periodi normali nella stessa posizione della "
+                          "stagionalità {cycle}, 1–2 stagioni prima e dopo (es. lo stesso giorno della settimana). Una prima "
                           "occhiata; il modello di Regressione lo misura con più precisione."),
     "dr_corr": ("**{name}**: correlation with the numbers **{r}** ({w}).",
                 "**{name}**: correlazione con i numeri **{r}** ({w})."),
@@ -466,10 +466,10 @@ _T = {
                        "before trusting this forecast.",
                        "L'Analisi dei dati ha trovato {n} problema/i nei dati, almeno uno serio. Controlla "
                        "'Qualità dei dati' prima di fidarti di questa previsione."),
-    "f_analysis_note": ("Using a {cycle} cycle of {m} steps ({src}).",
-                        "Ciclo {cycle} di {m} periodi ({src})."),
-    "f_src_detected": ("found in the Data analysis", "trovato nell'Analisi dei dati"),
-    "f_src_manual": ("set in the sidebar", "impostato nella barra laterale"),
+    "f_analysis_note": ("Using a {cycle} season of {m} steps ({src}).",
+                        "Stagionalità {cycle} di {m} periodi ({src})."),
+    "f_src_detected": ("found in the Data analysis", "trovata nell'Analisi dei dati"),
+    "f_src_manual": ("set in the sidebar", "impostata nella barra laterale"),
 
     # --- Anomalies ---------------------------------------------------------------
     "a_title": ("Unusual spikes and drops", "Picchi e cali insoliti"),
@@ -550,7 +550,7 @@ _T = {
     "m_theta": ("Theta", "Theta"),
     "m_ces": ("Complex Exp. Smoothing", "Livellamento esp. complesso"),
     "m_arima": ("ARIMA", "ARIMA"),
-    "m_mstl": ("MSTL (several cycles)", "MSTL (più cicli)"),
+    "m_mstl": ("MSTL (several seasons)", "MSTL (più stagionalità)"),
     "m_croston": ("Croston (many zeros)", "Croston (molti zeri)"),
     "m_regression": ("Regression", "Regressione"),
     "m_lgbm": ("LightGBM (machine learning)", "LightGBM (machine learning)"),
@@ -621,10 +621,10 @@ _T = {
                               "Il MAPE ignora i valori a zero. Il modello migliore ha il punteggio più basso = MAE + "
                               "|distorsione media|, quindi è preciso ed equilibrato."),
     "f_skipped": ("Not used for this series: {models}.", "Non usati per questa serie: {models}."),
-    "skip_mstl": ("needs two cycles, such as weekly + yearly, with enough history",
-                  "servono due cicli, es. settimanale + annuale, con storico sufficiente"),
+    "skip_mstl": ("needs two seasons, such as weekly + yearly, with enough history",
+                  "servono due stagionalità, es. settimanale + annuale, con storico sufficiente"),
     "skip_croston": ("only for series with many zero periods", "solo per serie con molti periodi a zero"),
-    "skip_naive": ("needs a repeating cycle", "serve un ciclo ricorrente"),
+    "skip_naive": ("needs a repeating season", "serve una stagionalità ricorrente"),
     "skip_lgbm": ("needs more history to learn from", "serve più storico da cui imparare"),
     "f_tests_caption": ("Dashed lines: what each model predicted in the test blocks (dotted lines mark where each "
                         "block starts). The best model and the benchmark are shown; click a name in the legend to "
@@ -669,17 +669,17 @@ _T = {
     "f_total": ("Total over {n} steps", "Totale su {n} periodi"),
     "f_average": ("Average over {n} steps", "Media su {n} periodi"),
     "f_see_numbers": ("See the forecast numbers", "Vedi i numeri della previsione"),
-    "note_naive": ("repeats the last cycle ({m} steps)", "ripete l'ultimo ciclo ({m} periodi)"),
-    "note_season": ("with {cycle} cycle", "con ciclo {cycle}"),
-    "note_no_season": ("no cycle", "senza ciclo"),
-    "note_mstl": ("{cycles} cycles + trend", "cicli {cycles} + tendenza"),
+    "note_naive": ("repeats the last season ({m} steps)", "ripete l'ultima stagione ({m} periodi)"),
+    "note_season": ("with {cycle} season", "con stagionalità {cycle}"),
+    "note_no_season": ("no season", "senza stagionalità"),
+    "note_mstl": ("{cycles} seasons + trend", "stagionalità {cycles} + tendenza"),
     "note_croston": ("average demand rate", "ritmo medio della domanda"),
     "note_combo": ("average of {models}", "media di {models}"),
     "note_lgbm": ("leans most on: {top}", "si basa soprattutto su: {top}"),
     "note_lgbm_global": ("one model learned from {n} series", "un modello imparato da {n} serie"),
     "feat_step": ("steps ahead", "periodi avanti"),
     "feat_level_change": ("recent trend", "andamento recente"),
-    "feat_same_season": ("same point of the last cycle", "stesso punto dell'ultimo ciclo"),
+    "feat_same_season": ("same point of the last season", "stesso punto dell'ultima stagione"),
     "feat_last_year": ("same day last year", "stesso giorno dell'anno scorso"),
     "feat_recent": ("latest values", "ultimi valori"),
     "feat_month": ("month", "mese"),
@@ -977,7 +977,7 @@ tomorrow better than old ones, and the app stays fast. The overview charts still
 the window can be changed in the sidebar. On hourly data, the classic models (ETS, Theta, CES, ARIMA, MSTL)
 learn from the last 8 weeks only: they weigh recent data most anyway, and on thousands of hours they would
 take minutes each. ARIMA is left out by default on hourly data (it can be added back under Advanced): its
-search for the daily cycle still takes minutes.
+search for the daily season still takes minutes.
 
 ### 2 · Out-of-stock periods are demand, not sales
 When a product is out of stock, low sales don't mean low demand. Periods marked out of stock are treated as
@@ -1001,20 +1001,20 @@ makes the result less dependent on luck.
 ### 5 · The models
 | Model | Idea in one line | Good when |
 |---|---|---|
-| **Moving average** (benchmark) | Average of recent values, or of the same weekday/month in the last few cycles | The bar every model must clear |
-| **Seasonal Naive** | Next cycle = copy of the last cycle | Very regular series |
+| **Moving average** (benchmark) | Average of recent values, or of the same weekday/month in the last few seasons | The bar every model must clear |
+| **Seasonal Naive** | Next season = copy of the last season | Very regular series |
 | **Exponential Smoothing** | Weighted average where recent data counts more; best variant picked automatically | Most business data |
 | **Theta** | Long-term trend line combined with a smoothed recent level | Trending data |
 | **Complex Exp. Smoothing** | Smoothing that doesn't need to decide up front if there's a trend | Steady series |
 | **ARIMA** | Learns from its own past values and errors, plus outside factors | Stable behaviour, factors matter |
-| **MSTL** | Splits several cycles (e.g. weekly + yearly) and forecasts each | Daily/hourly data with 2+ years |
+| **MSTL** | Splits several seasons (e.g. weekly + yearly) and forecasts each | Daily/hourly data with 2+ years |
 | **Croston** | Forecasts the average demand rate, not each period | Many zero periods |
 | **Regression** | Trend + seasonality + outside factors added together | When you want each factor's effect |
 | **LightGBM** | Machine learning (decision trees) on recent values, calendar and factors | Long histories, promotions, many series |
 | **Combination of top 3** | Average of the 3 best models | Often steadier than any single model |
 
 **LightGBM in more detail.** For many past dates the model pretends "this is the last day I know" and learns
-to predict 1, 2, 3… steps later from what was known then: recent values, the same point of the last cycle,
+to predict 1, 2, 3… steps later from what was known then: recent values, the same point of the last season,
 the same day last year, the calendar and outside factors of the target date. Values are divided by the recent
 average, so it learns shapes rather than sizes. In *All series* one model can also learn from **all series
 together**; it's kept for a series only if it wins that series' tests.
@@ -1062,7 +1062,7 @@ domani meglio di quelli vecchi, e l'app resta veloce. I grafici di panoramica mo
 e la finestra si può cambiare nella barra laterale. Sui dati orari, i modelli classici (ETS, Theta, CES, ARIMA,
 MSTL) imparano solo dalle ultime 8 settimane: danno comunque più peso ai dati recenti, e su migliaia di ore
 impiegherebbero minuti ciascuno. Sui dati orari ARIMA è escluso di default (si può riaggiungere in Avanzate):
-la sua ricerca del ciclo giornaliero richiede comunque minuti.
+la sua ricerca della stagionalità giornaliera richiede comunque minuti.
 
 ### 2 · I periodi esauriti sono domanda, non vendite
 Quando un prodotto è esaurito, vendite basse non significano domanda bassa. I periodi segnati come esauriti
@@ -1086,13 +1086,13 @@ rende il risultato meno dipendente dalla fortuna.
 ### 5 · I modelli
 | Modello | L'idea in una riga | Ideale quando |
 |---|---|---|
-| **Media mobile** (riferimento) | Media dei valori recenti, o dello stesso giorno/mese negli ultimi cicli | La soglia che ogni modello deve superare |
-| **Naive stagionale** | Il prossimo ciclo = copia dell'ultimo | Serie molto regolari |
+| **Media mobile** (riferimento) | Media dei valori recenti, o dello stesso giorno/mese nelle ultime stagioni | La soglia che ogni modello deve superare |
+| **Naive stagionale** | La prossima stagione = copia dell'ultima | Serie molto regolari |
 | **Livellamento esponenziale** | Media ponderata in cui i dati recenti contano di più; variante scelta in automatico | La maggior parte dei dati aziendali |
 | **Theta** | Linea di tendenza di lungo periodo unita a un livello recente smussato | Dati con tendenza |
 | **Livellamento esp. complesso** | Livellamento che non deve decidere in anticipo se c'è una tendenza | Serie stabili |
 | **ARIMA** | Impara dai propri valori ed errori passati, più i fattori esterni | Comportamento stabile, fattori importanti |
-| **MSTL** | Separa più cicli (es. settimanale + annuale) e prevede ciascuno | Dati giornalieri/orari con 2+ anni |
+| **MSTL** | Separa più stagionalità (es. settimanale + annuale) e prevede ciascuna | Dati giornalieri/orari con 2+ anni |
 | **Croston** | Prevede il ritmo medio della domanda, non ogni periodo | Molti periodi a zero |
 | **Regressione** | Tendenza + stagionalità + fattori esterni sommati | Quando vuoi l'effetto di ogni fattore |
 | **LightGBM** | Machine learning (alberi decisionali) su valori recenti, calendario e fattori | Storici lunghi, promozioni, molte serie |
@@ -1100,7 +1100,7 @@ rende il risultato meno dipendente dalla fortuna.
 
 **LightGBM nel dettaglio.** Per molte date passate il modello finge "questo è l'ultimo giorno che conosco" e
 impara a prevedere 1, 2, 3… periodi dopo da ciò che si sapeva allora: valori recenti, lo stesso punto
-dell'ultimo ciclo, lo stesso giorno dell'anno prima, il calendario e i fattori esterni della data da
+dell'ultima stagione, lo stesso giorno dell'anno prima, il calendario e i fattori esterni della data da
 prevedere. I valori sono divisi per la media recente, così impara forme e non dimensioni. In *Tutte le serie*
 un modello può anche imparare da **tutte le serie insieme**; viene tenuto per una serie solo se vince i suoi
 test.

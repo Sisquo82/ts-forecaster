@@ -107,6 +107,10 @@ GUIDE = {
             "**Reading the shapes.** With a trend, the first bars are tall and shrink slowly, because values "
             "close in time are also close in size. With seasonality, bars rise again at the season length and "
             "its multiples (7, 14, 21 on daily data). With both, you see a slow decline with regular bumps.\n\n"
+            "**The picture behind each bar.** Draw a dot for every day: across, the value *k* steps earlier; up, "
+            "the value that day. That cloud is a *lag plot*. If the dots line up along a rising diagonal, the "
+            "bar at lag *k* is tall; a shapeless cloud gives a bar near zero. The ACF sums up each cloud in one "
+            "number, so you can compare many lags at a glance.\n\n"
             "**Why a second chart (PACF).** If today resembles yesterday, and yesterday resembles the day "
             "before, then today also resembles the day before *second-hand*. The ACF counts that echo; the "
             "PACF removes it and keeps only each lag's own contribution. Technically, the PACF at lag *k* is "
@@ -127,6 +131,11 @@ GUIDE = {
             "valori vicini nel tempo sono vicini anche come grandezza. Con la stagionalità, le barre risalgono "
             "alla durata della stagione e ai suoi multipli (7, 14, 21 sui dati giornalieri). Con entrambe, si "
             "vede un calo lento con gobbe regolari.\n\n"
+            "**L'immagine dietro ogni barra.** Disegna un punto per ogni giorno: in orizzontale il valore di *k* "
+            "passi prima, in verticale il valore di quel giorno. Quella nuvola è un *lag plot* (grafico dei "
+            "ritardi). Se i punti si allineano lungo una diagonale in salita, la barra al ritardo *k* è alta; una "
+            "nuvola senza forma dà una barra vicina a zero. L'ACF riassume ogni nuvola in un numero, così si "
+            "confrontano molti ritardi a colpo d'occhio.\n\n"
             "**Perché un secondo grafico (PACF).** Se oggi somiglia a ieri, e ieri somiglia all'altro ieri, "
             "allora oggi somiglia all'altro ieri anche *di riflesso*. L'ACF conta quell'eco; la PACF la "
             "toglie e tiene solo il contributo proprio di ogni ritardo. Tecnicamente, la PACF al ritardo *k* è "
@@ -144,6 +153,8 @@ GUIDE = {
             "almeno 24 ritardi, o due stagioni intere se sono di più (meno sulle serie molto corte).",
         ),
         "sources": [
+            {"book": "FPP", "where": ("Section 2.7 Lag plots", "Sezione 2.7 Lag plots"),
+             "url": FPP + "02-graphics.html#lag-plots", "status": "green", "checked": "2026-12-23"},
             {"book": "FPP", "where": ("Section 2.8 Autocorrelation", "Sezione 2.8 Autocorrelation"),
              "url": FPP + "02-graphics.html#sec-acf", "status": "green", "checked": "2026-12-23"},
             {"book": "FPP", "where": ("Section 2.9 White noise (the band)", "Sezione 2.9 White noise (la fascia)"),

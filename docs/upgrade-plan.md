@@ -202,6 +202,23 @@ with a planted +25% change at the start of September, it showed +15.9%). Daily d
     differenced data to tune ARIMA by hand, while the app shows the raw series to reveal trend and rhythm.
     The pilot will be read by someone without a statistics background before more entries are written.
 
+63. **Every guide entry opens with "In short"**: one or two sentences, TL;DR + plain words, shown first.
+
+### FPP chapter 2, Time series graphics (read online 23 Dec 2026)
+Already in the tool: time plot, year over year (seasonal plot), seasonal profile, calendar, distribution, scatter
++ correlation for numeric factors (with the chart, as 2.6 advises), similarity between series, ACF/PACF with the
+±1.96/√T band (2.8, 2.9), automatic season length (2.1).
+64. **Seasonal subseries plot (2.5): guide only.** Explained in the "Year over year" entry; no new chart.
+65. **Lag plots (2.7): guide only.** Added to the ACF entry's deeper layer ("the picture behind each bar").
+66. **Several seasons at once (2.4): guide only.** The profile follows the sidebar's season length; the guide says
+    so and how to switch.
+67. **"Cycle" renamed "season" on screen** (both languages, about 25 texts). FPP 2.3: a cycle has no fixed length;
+    the tool's "cycles" were fixed seasons. Text only. Also fixes "stagionalità giornaliero" (now "giornaliera").
+
+To write in Phase 4 (from chapter 2): the "Year over year" entry must mention subseries plots (64); the "Average
+seasonal pattern" entry must explain the season-length switch (66); the "Correlation" entry must warn that
+correlation only sees straight-line links, so look at the chart too (2.6).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

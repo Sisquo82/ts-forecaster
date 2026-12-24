@@ -445,4 +445,89 @@ GUIDE = {
              "url": None, "status": "yellow", "checked": None},
         ],
     },
+
+    # ------------------------------------------------------------------------------------------------
+    # Forecast → Advanced: choose the models → Exponential smoothing (plain-words label added with FPP ch.8)
+    # ------------------------------------------------------------------------------------------------
+    "g_model_ets": {
+        "kind": "in_tool",
+        "title": ("Exponential smoothing (ETS)", "Livellamento esponenziale (ETS)"),
+        "tldr": (
+            "A forecast built from a weighted average of the past where recent days count most, keeping track of "
+            "the level, the trend and the season. Its label, like ETS(M,N,M), says which of those it uses.",
+            "Una previsione costruita con una media pesata del passato in cui i giorni recenti contano di più, "
+            "tenendo traccia di livello, tendenza e stagionalità. La sua etichetta, come ETS(M,N,M), dice quali usa.",
+        ),
+        "what": (
+            "One of the models the app tests. In the results table its settings read like **ETS(M,N,M): no "
+            "trend, season grows with the level**. The three letters are **E**rror, **T**rend, **S**eason:\n"
+            "- **Trend**: N = none, A = a straight trend, Ad = a trend that flattens out (*damped*).\n"
+            "- **Season**: N = none, A = the same size every season, M = bigger when sales are higher.\n"
+            "- **Error**: A or M, how the uncertainty grows (it doesn't change the forecast line).\n\n"
+            "*Example: an ice-cream shop that keeps growing, with summer peaks that grow too, would be ETS(M,A,M).*",
+            "Uno dei modelli che l'app mette alla prova. Nella tabella dei risultati le sue impostazioni si leggono "
+            "come **ETS(M,N,M): senza tendenza, stagionalità che cresce con il livello**. Le tre lettere sono "
+            "**E**rrore, **T**endenza, **S**tagionalità:\n"
+            "- **Tendenza**: N = nessuna, A = lineare, Ad = una tendenza che si appiattisce (*smorzata*).\n"
+            "- **Stagionalità**: N = nessuna, A = sempre della stessa ampiezza, M = più ampia quando le vendite "
+            "sono più alte.\n"
+            "- **Errore**: A o M, come cresce l'incertezza (non cambia la linea della previsione).\n\n"
+            "*Esempio: una gelateria che continua a crescere, con picchi estivi che crescono anche loro, sarebbe "
+            "ETS(M,A,M).*",
+        ),
+        "how": (
+            "Each new value nudges three running estimates: the current **level**, the current **trend** and the "
+            "**seasonal** shape. How strongly it nudges them (how fast old data is forgotten) is learned from the "
+            "data. The app tries the possible combinations of letters and keeps the one with the best balance "
+            "between fitting the past and staying simple; then, like every model, it is judged on the three "
+            "hidden test blocks.",
+            "Ogni nuovo valore corregge tre stime che si aggiornano: il **livello** attuale, la **tendenza** "
+            "attuale e la forma **stagionale**. Quanto forte le corregge (quanto in fretta si dimentica il passato) "
+            "viene imparato dai dati. L'app prova le combinazioni di lettere possibili e tiene quella con il "
+            "miglior equilibrio tra adattarsi al passato e restare semplice; poi, come ogni modello, viene "
+            "giudicata sui tre blocchi di prova nascosti.",
+        ),
+        "why": (
+            "It is one of the most widely used and reliable families of forecasting methods for business data, "
+            "and its label tells a planner in a few letters what the model believes about the series.",
+            "È una delle famiglie di metodi di previsione più usate e affidabili sui dati aziendali, e la sua "
+            "etichetta dice a un pianificatore in poche lettere cosa pensa il modello della serie.",
+        ),
+        "deep": (
+            "**Weighted averages.** The simplest version (no trend, no season) is a weighted average where the "
+            "weights shrink the further back you go: yesterday counts most, last month a little. Its forecast is a "
+            "flat line at the latest level.\n\n"
+            "**Damped trends.** A straight trend carried forever tends to overshoot on long horizons; a damped "
+            "trend fades to flat. That is why damped versions are popular and often among the most accurate.\n\n"
+            "**Choosing the letters.** The app's engine (AutoETS) fits the combinations and picks the one with the "
+            "lowest AICc, a score that rewards a good fit and penalises extra parts. For seasons longer than 24 steps "
+            "(e.g. 365 days) the app leaves the season out of this model, because seasonal exponential smoothing "
+            "becomes unstable there; it also needs at least two full seasons of history.",
+            "**Medie pesate.** La versione più semplice (senza tendenza né stagionalità) è una media pesata in cui i "
+            "pesi calano andando indietro nel tempo: ieri conta di più, il mese scorso poco. La sua previsione è "
+            "una linea piatta all'ultimo livello.\n\n"
+            "**Tendenze smorzate.** Una tendenza lineare portata avanti per sempre tende a esagerare sugli orizzonti "
+            "lunghi; una tendenza smorzata si appiattisce. Per questo le versioni smorzate sono molto usate e spesso "
+            "tra le più precise.\n\n"
+            "**Scegliere le lettere.** Il motore dell'app (AutoETS) prova le combinazioni e sceglie quella con "
+            "l'AICc più basso, un punteggio che premia un buon adattamento e penalizza le parti in più. Per stagioni più "
+            "lunghe di 24 periodi (es. 365 giorni) l'app toglie la stagionalità da questo modello, perché lì il "
+            "livellamento stagionale diventa instabile; servono inoltre almeno due stagioni intere di storia.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 8.1 Simple exponential smoothing", "Sezione 8.1 Simple exponential smoothing"),
+             "url": FPP + "08-exponential-smoothing.html#sec-ses", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 8.2, part \"Damped trend methods\"",
+                                      "Sezione 8.2, parte \"Damped trend methods\""),
+             "url": FPP + "08-exponential-smoothing.html#damped-trend-methods", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 8.4 A taxonomy of exponential smoothing methods (the letters)",
+                                      "Sezione 8.4 A taxonomy of exponential smoothing methods (le lettere)"),
+             "url": FPP + "08-exponential-smoothing.html#sec-taxonomy", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 8.6 Estimation and model selection (AICc)",
+                                      "Sezione 8.6 Estimation and model selection (AICc)"),
+             "url": FPP + "08-exponential-smoothing.html#sec-ets-estimation", "status": "green", "checked": "2026-12-24"},
+            {"book": "MMTSF", "where": ("Chapter 5, exponential smoothing", "Capitolo 5, livellamento esponenziale"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
 }

@@ -299,6 +299,16 @@ model choice by test errors rather than R² (7.5), factor effects shown in "What
     spurious regression on trending data (7.3); why R² is not used to pick models (7.5); residual checks (see 76).
     Theory only: AIC/AICc/BIC, best-subset and stepwise selection (7.5), matrix formulation (7.9).
 
+### FPP chapter 8, Exponential smoothing (read online 24 Dec 2026)
+Already in the tool: AutoETS tries the book's whole family (8.4: no/straight/damped trend, no/additive/multiplicative
+season, additive/multiplicative errors) and picks by AICc (8.6); Holt-Winters with daily data and a weekly season
+(8.3) is the typical pick on the sample, ETS(M,N,M). Long seasons are left out of ETS (over 24 steps).
+85. **ETS label in plain words**: "ETS(M,N,M): no trend, season grows with the level" (both languages, helper
+    `ets_words` in app.py, texts `ets_t_*` / `ets_s_*`). Golden refreshed: only that Settings text changed. Guide
+    entry `g_model_ets` (FPP 8.1, 8.2, 8.4, 8.6 green), button in "Advanced: choose the models".
+86. **Theory only**: the state-space equations and ETS prediction-interval formulas (8.5, 8.7; the app builds its
+    bands from test errors instead), parameter optimisation details (8.1).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

@@ -203,7 +203,7 @@
      ],
      [
       "Exponential Smoothing",
-      "ETS(M,N,M) · with weekly season",
+      "ETS(M,N,M): no trend, season grows with the level · with weekly season",
       "15.9",
       "-0.1",
       "94.0"
@@ -747,7 +747,7 @@
      ],
      [
       "Exponential Smoothing",
-      "ETS(M,N,M) · with weekly season",
+      "ETS(M,N,M): no trend, season grows with the level · with weekly season",
       "13.9",
       "-3.2",
       "98.8"
@@ -1255,7 +1255,7 @@
      ],
      [
       "Exponential Smoothing",
-      "ETS(M,N,M) · with weekly season",
+      "ETS(M,N,M): no trend, season grows with the level · with weekly season",
       "16.2",
       "-9.0",
       "84.5"
@@ -1780,7 +1780,7 @@
      ],
      [
       "Exponential Smoothing",
-      "ETS(M,N,M) · with weekly season",
+      "ETS(M,N,M): no trend, season grows with the level · with weekly season",
       "15.9",
       "-0.1",
       "94.0"

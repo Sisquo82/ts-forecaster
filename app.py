@@ -154,7 +154,8 @@ def describe(note):
     if kind == "naive":
         return t("note_naive", m=d["m"])
     if kind == "ets":
-        return f"{d['method']} · {season(d['season'])}"
+        words = ets_words(d["method"])
+        return f"{d['method']}{': ' + words if words else ''} · {season(d['season'])}"
     if kind in ("theta", "ces"):
         return season(d["season"])
     if kind == "arima":
@@ -207,6 +208,17 @@ def guide_button(key, place=st):
                     when = f" · {t('g_checked', date=fdate(pd.Timestamp(src['checked'])))}" if src.get("checked") else ""
                     lines.append(f"- {icons[src['status']]} {where} <small>({t('g_status_' + src['status'])}{when})</small>")
                 st.markdown("\n".join(lines), unsafe_allow_html=True)
+
+
+def ets_words(method):
+    """'ETS(M,N,M)' -> 'no trend, season grows with the level' [FPP 8.4]. The letters are Error, Trend, Season;
+    the error letter is left to the guide (it changes the uncertainty, not the shape of the forecast)."""
+    try:
+        _, trend, season_type = method[method.index("(") + 1:method.index(")")].split(",")
+    except ValueError:
+        return ""
+    words = [TEXTS.get(f"ets_t_{trend}", {}).get(LANG), TEXTS.get(f"ets_s_{season_type}", {}).get(LANG)]
+    return ", ".join(w for w in words if w)
 
 
 def theme_toggle():
@@ -1117,6 +1129,7 @@ with tabs[2]:
     level = c2.select_slider(t("f_level"), [80, 90, 95], 95, format_func=lambda v: f"{v}%",
                              help=t("f_level_help"), key="level")
     with st.expander(t("f_advanced")):
+        guide_button("g_model_ets")  # first model entry; the others come in Phase 4
         options = [key for key in core.MODEL_KEYS if key != core.BENCHMARK]  # the benchmark always runs
         # Hourly data: ARIMA's seasonal search takes minutes on the free hosting (3 min on a test file)
         # and rarely wins, so it starts unticked there. Hourly files remember their own choice.

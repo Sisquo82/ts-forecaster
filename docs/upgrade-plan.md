@@ -361,6 +361,13 @@ Before: the "Total" row in All series had its own model, so its forecast didn't 
 96. **Theory only**: grouped and mixed hierarchies (11.1), top-down and middle-out (11.2), MinT (11.3), reconciled
     intervals (11.5). Multi-level hierarchies (shop × product) are a candidate for the future modules (handoff §11).
 
+### FPP chapter 12, Advanced forecasting methods (read online 24 Dec 2026)
+Already in the tool: MSTL for several seasons (12.1); dynamic harmonic regression with Fourier terms for the year
+in ARIMA (12.1, decision 90) and in Regression; Prophet excluded earlier in the plan (heavy install, slow).
+97. **Theory only**: bagging with bootstrapped series (12.4; multiplies run time per copy on the free cloud; the
+    "Combination of top 3" is a cheaper relative), Prophet (12.2), vector autoregression VAR (12.3; the "all series
+    together" LightGBM already learns across series; the statsmodels VAR import is the kind blocked on the PC).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

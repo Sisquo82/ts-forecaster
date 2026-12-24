@@ -368,6 +368,21 @@ in ARIMA (12.1, decision 90) and in Regression; Prophet excluded earlier in the 
     "Combination of top 3" is a cheaper relative), Prophet (12.2), vector autoregression VAR (12.3; the "all series
     together" LightGBM already learns across series; the statsmodels VAR import is the kind blocked on the PC).
 
+### FPP chapter 13, Some practical forecasting issues (read online 24 Dec 2026)
+Already in the tool: daily and hourly data with several seasons (13.1: MSTL, hourly weekly rhythm, recent window),
+counts with many zeros (13.2: Croston), no negative forecasts (13.3: cut at zero), forecast combinations with
+bands from test errors (13.4: "Combination of top 3", the book's conformal intervals), very long and short series
+(13.6: recent window, short-history warnings), outliers and missing values (13.7: anomaly detection, opt-in
+"ignore anomalies", gap filling).
+98. **Yearly waves for ARIMA on weekly data (13.1): tried and NOT shipped.** Sample summed to weeks (104 per shop):
+    Milano 8.07% -> 7.82%, Roma 6.62 -> 5.70, Torino 19.55 -> 22.58; average 11.41 -> 12.03 (worse), and Regression
+    wins weekly data anyway (3.4-4.0% on Milano/Roma). Met the old rule literally (2 of 3) but worse on average with
+    thin evidence: candidate for a real weekly client file. Experiment rule tightened (see CLAUDE.md).
+99. **Theory only**: positive forecasts by log transform and forecasts inside a range (13.3; the app cuts at zero),
+    backcasting (13.5), Croston variants SBA and classic (13.2; the app uses the optimised one).
+100. **Third book, chapters 2-13 done.** Chapters 14 and 15 (neural networks, foundation models) were decided as
+    theory only in the handoff (section 4.5). Next: Phase 4 (remaining guide entries and the section 8 checks).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

@@ -26,6 +26,9 @@ public GitHub repo.
    after", "a test that shows the bug, then passes"). For multi-step work, list the steps with how each is checked.
    At the end, say what passed and what was not checked.
 For trivial edits (a typo, a label), use judgment: the full routine is for real changes.
+**Model experiments** (chapters 7-13): try a model change in a scratch copy first, measure the test error on every
+sample series, and keep it only if it is better on most series AND not worse on average. Record the numbers in
+`docs/upgrade-plan.md` either way (decisions 81, 90, 93, 95, 98 are examples).
 
 ## Product decisions already made
 - Audience: clients / portfolio. Data: business metrics (daily to monthly).

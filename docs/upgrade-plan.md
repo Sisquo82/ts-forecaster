@@ -309,6 +309,17 @@ season, additive/multiplicative errors) and picks by AICc (8.6); Holt-Winters wi
 86. **Theory only**: the state-space equations and ETS prediction-interval formulas (8.5, 8.7; the app builds its
     bands from test errors instead), parameter optimisation details (8.1).
 
+### FPP chapter 9, ARIMA models (read online 24 Dec 2026)
+Already in the tool: AutoARIMA with the Hyndman-Khandakar stepwise search and AICc (9.7), seasonal ARIMA (9.9, seasons
+up to 24 steps, 3 full seasons needed), factors as regressors (ch.10), ARIMA vs ETS decided by test errors (9.10).
+87. **Stationarity messages reworded** (book vs app: FPP 9.1 says trend OR seasonality means non-stationary; the ADF
+    test only checks for a wandering level). Now "No wandering level ... seasonal ups and downs can still be there"
+    / "Wandering level ... not stationary". Test and p-value unchanged; numbers identical.
+88. **ARIMA label: guide only** (no plain words on screen). Entry `g_model_arima` decodes (p,d,q)(P,D,Q)[m]; model guide
+    buttons now carry the model's name ("📖 Guide · ETS", "📖 Guide · ARIMA").
+89. **Theory only**: picking orders by hand from ACF/PACF (9.5, 9.9), KPSS (book) vs ADF (app) unit-root tests, both
+    valid and can disagree (9.1), backshift notation (9.2), characteristic roots (9.7), ARIMA interval formulas (9.8).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

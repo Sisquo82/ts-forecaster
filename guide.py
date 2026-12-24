@@ -530,4 +530,97 @@ GUIDE = {
              "url": None, "status": "yellow", "checked": None},
         ],
     },
+
+    # ------------------------------------------------------------------------------------------------
+    # Forecast → Advanced: choose the models → ARIMA (added with FPP chapter 9, decision 88)
+    # ------------------------------------------------------------------------------------------------
+    "g_model_arima": {
+        "kind": "in_tool",
+        "title": ("ARIMA", "ARIMA"),
+        "tldr": (
+            "A model that forecasts from the series' own recent values and its own recent mistakes, often after "
+            "turning the data into changes. Its label, like ARIMA(2,0,2)(2,1,1)[7], lists how much of each it uses.",
+            "Un modello che prevede partendo dai valori recenti della serie e dai suoi errori recenti, spesso dopo "
+            "aver trasformato i dati in variazioni. La sua etichetta, come ARIMA(2,0,2)(2,1,1)[7], dice quanto usa "
+            "di ciascuno.",
+        ),
+        "what": (
+            "One of the models the app tests. Its label has two groups of three numbers, then the season length:\n"
+            "- **(p, d, q)** for the days just before: **p** = how many past values it looks at, **d** = how many "
+            "times it turns the data into changes first (0 or 1), **q** = how many past mistakes it corrects for.\n"
+            "- **(P, D, Q)[m]**: the same three ideas, one season back (m = 7: the same weekday last week).\n"
+            "- **+ n factor(s)**: your own columns and holidays, used alongside.\n\n"
+            "*Example: ARIMA(2,0,2)(2,1,1)[7] looks at the last 2 days and the same day of the last 2 weeks, works "
+            "on week-on-week changes (D = 1), and corrects for its 2 latest daily misses and last week's miss.*",
+            "Uno dei modelli che l'app mette alla prova. La sua etichetta ha due gruppi di tre numeri, poi la "
+            "durata della stagione:\n"
+            "- **(p, d, q)** per i giorni appena prima: **p** = quanti valori passati guarda, **d** = quante volte "
+            "trasforma prima i dati in variazioni (0 o 1), **q** = di quanti errori passati tiene conto.\n"
+            "- **(P, D, Q)[m]**: le stesse tre idee, una stagione indietro (m = 7: lo stesso giorno della "
+            "settimana scorsa).\n"
+            "- **+ n fattore/i**: le tue colonne e le festività, usate insieme.\n\n"
+            "*Esempio: ARIMA(2,0,2)(2,1,1)[7] guarda gli ultimi 2 giorni e lo stesso giorno delle ultime 2 "
+            "settimane, lavora sulle variazioni da una settimana all'altra (D = 1), e tiene conto dei suoi 2 errori "
+            "giornalieri più recenti e dell'errore della settimana scorsa.*",
+        ),
+        "how": (
+            "The app's engine (AutoARIMA) first decides whether to work on changes instead of levels (a test for a "
+            "wandering level), then tries many combinations of the other numbers, step by step, keeping the one "
+            "with the best balance between fit and simplicity (the AICc score). With your factors it becomes a "
+            "regression whose leftover errors are modelled by ARIMA. Then, like every model, it is judged on the "
+            "three hidden test blocks.",
+            "Il motore dell'app (AutoARIMA) decide prima se lavorare sulle variazioni invece che sui livelli (un "
+            "test per il livello che vaga), poi prova molte combinazioni degli altri numeri, passo dopo passo, e "
+            "tiene quella con il miglior equilibrio tra adattamento e semplicità (il punteggio AICc). Con i tuoi "
+            "fattori diventa una regressione i cui errori residui sono modellati da ARIMA. Poi, come ogni modello, "
+            "viene giudicato sui tre blocchi di prova nascosti.",
+        ),
+        "why": (
+            "ARIMA captures how today depends on the recent past in a way other models don't, and with factors it "
+            "can also measure promotions and holidays. Having it in the line-up gives the comparison a strong, "
+            "well-known contender.",
+            "ARIMA coglie il modo in cui oggi dipende dal passato recente in un modo che gli altri modelli non "
+            "colgono, e con i fattori può anche misurare promozioni e festività. Averlo tra i candidati dà al "
+            "confronto un concorrente forte e conosciuto.",
+        ),
+        "deep": (
+            "**Why changes.** ARIMA needs data whose behaviour doesn't depend on when you look (*stationary*). A "
+            "trend or a season breaks that, so ARIMA first takes differences: today minus yesterday (d) or minus "
+            "the same day last season (D).\n\n"
+            "**Values and mistakes.** The AR part is a regression on the series' own past values; the MA part is "
+            "a regression on its own past forecast errors (not the same thing as a moving average of the data).\n\n"
+            "**Different machines, slightly different picks.** The step-by-step search can land on a neighbouring "
+            "combination when tiny rounding differs, so the label may change a little between computers while the "
+            "accuracy stays close. The app tests both ARIMA and ETS and lets the test errors decide.\n\n"
+            "**Limits here.** Seasons longer than 24 steps are left out of ARIMA, and the seasonal part needs at "
+            "least three full seasons of history. Because the search is slow, ARIMA is off by default on hourly "
+            "data and in \"All series\" (you can tick it back on).",
+            "**Perché le variazioni.** ARIMA vuole dati il cui comportamento non dipende da quando li si guarda "
+            "(*stazionari*). Una tendenza o una stagionalità lo impediscono, quindi ARIMA prima calcola differenze: "
+            "oggi meno ieri (d) o meno lo stesso giorno della stagione scorsa (D).\n\n"
+            "**Valori ed errori.** La parte AR è una regressione sui valori passati della serie; la parte MA è una "
+            "regressione sui suoi errori di previsione passati (non è la stessa cosa di una media mobile dei "
+            "dati).\n\n"
+            "**Computer diversi, scelte un po' diverse.** La ricerca passo dopo passo può fermarsi su una "
+            "combinazione vicina quando cambiano piccoli arrotondamenti, quindi l'etichetta può variare un po' tra "
+            "computer mentre la precisione resta simile. L'app prova sia ARIMA sia ETS e lascia decidere gli errori "
+            "di prova.\n\n"
+            "**Limiti qui.** Le stagioni più lunghe di 24 periodi non entrano in ARIMA, e la parte stagionale "
+            "richiede almeno tre stagioni intere di storia. Poiché la ricerca è lenta, ARIMA è spento di default "
+            "sui dati orari e in \"Tutte le serie\" (si può riattivare).",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 9.1 Stationarity and differencing", "Sezione 9.1 Stationarity and differencing"),
+             "url": FPP + "09-arima.html#sec-stationarity", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Sections 9.3 to 9.5 AR, MA and ARIMA models", "Sezioni da 9.3 a 9.5 modelli AR, MA e ARIMA"),
+             "url": FPP + "09-arima.html#sec-AR", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 9.7, part \"How does AutoARIMA() work?\"",
+                                      "Sezione 9.7, parte \"How does AutoARIMA() work?\""),
+             "url": FPP + "09-arima.html#how-does-autoarima-work", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 9.9 Seasonal ARIMA models", "Sezione 9.9 Seasonal ARIMA models"),
+             "url": FPP + "09-arima.html#sec-seasonal-arima", "status": "green", "checked": "2026-12-24"},
+            {"book": "MMTSF", "where": ("Chapter 4, ARIMA", "Capitolo 4, ARIMA"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
 }

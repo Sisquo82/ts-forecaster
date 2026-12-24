@@ -185,11 +185,12 @@ def footer():
     theme_toggle()
 
 
-def guide_button(key, place=st):
+def guide_button(key, place=st, name=None):
     """The "📖 Guide" button next to a chart or number: opens the guide entry right there (handoff 4.3).
-    Texts come from guide.py; the popover has a fixed key because its label is translated."""
+    Texts come from guide.py; the popover has a fixed key because its label is translated.
+    name: shown on the button when several sit side by side (e.g. "📖 Guide · ARIMA")."""
     entry, i = GUIDE[key], 0 if LANG == "en" else 1
-    with place.popover(t("g_button"), key=f"guide_{key}"):
+    with place.popover(t("g_button") + (f" · {name}" if name else ""), key=f"guide_{key}"):
         st.markdown(f"#### {entry['title'][i]}")
         st.info(f"**{t('g_tldr')}** {entry['tldr'][i]}", icon="💡")  # the point first, for skimmers
         if entry["kind"] == "theory_only":
@@ -1129,7 +1130,9 @@ with tabs[2]:
     level = c2.select_slider(t("f_level"), [80, 90, 95], 95, format_func=lambda v: f"{v}%",
                              help=t("f_level_help"), key="level")
     with st.expander(t("f_advanced")):
-        guide_button("g_model_ets")  # first model entry; the others come in Phase 4
+        c1, c2, _ = st.columns([1, 1, 3])  # one guide button per model; the others come in Phase 4
+        guide_button("g_model_ets", place=c1, name="ETS")
+        guide_button("g_model_arima", place=c2, name="ARIMA")
         options = [key for key in core.MODEL_KEYS if key != core.BENCHMARK]  # the benchmark always runs
         # Hourly data: ARIMA's seasonal search takes minutes on the free hosting (3 min on a test file)
         # and rarely wins, so it starts unticked there. Hourly files remember their own choice.

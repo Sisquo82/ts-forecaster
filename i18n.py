@@ -343,15 +343,19 @@ _T = {
                          "tendenza) e il **più basso** alle **{low}** ({low_v})."),
     "p_stationarity": ("Is the series stable over time? (stationarity)",
                        "La serie è stabile nel tempo? (stazionarietà)"),
-    "p_stationary": ("**Looks stationary** (ADF test p-value = {p}). The series wobbles around a stable average, "
-                     "with no strong long-term drift.",
-                     "**Sembra stazionaria** (test ADF, p-value = {p}). La serie oscilla attorno a una media "
-                     "stabile, senza una forte deriva di lungo periodo."),
-    "p_not_stationary": ("**Not stationary** (ADF test p-value = {p}). The average level moves over time (a trend "
-                         "or drift). Forecasting models handle this by looking at step-to-step changes.",
-                         "**Non stazionaria** (test ADF, p-value = {p}). Il livello medio cambia nel tempo "
-                         "(tendenza o deriva). I modelli lo gestiscono guardando le variazioni tra un periodo e "
-                         "l'altro."),
+    # What the ADF test really checks: whether the level wanders off (a "unit root"). It ignores seasonality, and
+    # FPP 9.1 says a seasonal series is not stationary, so the wording never calls a series simply "stationary".
+    "p_stationary": ("**No wandering level** (ADF test p-value = {p}): the average doesn't drift away over time. "
+                     "Seasonal ups and downs can still be there, so strictly the series may not be 'stationary'.",
+                     "**Nessun livello che vaga** (test ADF, p-value = {p}): la media non si allontana nel tempo. "
+                     "Possono esserci comunque alti e bassi stagionali, quindi a rigore la serie potrebbe non "
+                     "essere 'stazionaria'."),
+    "p_not_stationary": ("**Wandering level** (ADF test p-value = {p}): the average drifts over time (a trend or "
+                         "drift), so the series is not stationary. Forecasting models handle this by looking at "
+                         "step-to-step changes.",
+                         "**Livello che vaga** (test ADF, p-value = {p}): la media si sposta nel tempo (tendenza o "
+                         "deriva), quindi la serie non è stazionaria. I modelli lo gestiscono guardando le "
+                         "variazioni tra un periodo e l'altro."),
     "p_adf_failed": ("Couldn't run the stationarity test: {err}", "Impossibile eseguire il test: {err}"),
     "p_autocorr": ("Does the past predict the future? (autocorrelation)",
                    "Il passato aiuta a prevedere il futuro? (autocorrelazione)"),

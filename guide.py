@@ -633,4 +633,80 @@ GUIDE = {
              "url": None, "status": "yellow", "checked": None},
         ],
     },
+
+    # ------------------------------------------------------------------------------------------------
+    # All series → Total (bottom-up added with FPP chapter 11, decision 95)
+    # ------------------------------------------------------------------------------------------------
+    "g_all_total": {
+        "kind": "in_tool",
+        "title": ("The Total row", "La riga Totale"),
+        "tldr": (
+            "The Total is the sum of your series added together, and its forecast is the sum of their forecasts, "
+            "so the numbers always add up: one consistent plan from shop to company level.",
+            "Il Totale è la somma delle tue serie, e la sua previsione è la somma delle loro previsioni, così i "
+            "numeri tornano sempre: un unico piano coerente dal negozio all'azienda.",
+        ),
+        "what": (
+            "An extra row in the All series table, for data that is added up (sales, orders). Its actual values "
+            "are your series added together; its forecast adds up each series' chosen forecast. The table shows "
+            "how accurate that sum was on the test blocks, like any other row.\n\n"
+            "*Example: Milano 22,000 + Roma 17,000 + Torino 7,000 = Total 46,000, never a Total of 45,600 that "
+            "contradicts the shops.*",
+            "Una riga in più nella tabella Tutte le serie, per dati che si sommano (vendite, ordini). I suoi valori "
+            "reali sono le tue serie sommate; la sua previsione somma la previsione scelta di ciascuna serie. La "
+            "tabella mostra quanto è stata precisa quella somma sui blocchi di prova, come per ogni altra riga.\n\n"
+            "*Esempio: Milano 22.000 + Roma 17.000 + Torino 7.000 = Totale 46.000, mai un Totale di 45.600 che "
+            "contraddice i negozi.*",
+        ),
+        "how": (
+            "Each series is forecast with its own best model first. The Total's forecast is then their sum, step "
+            "by step (the *bottom-up* approach), and the same sum of their test forecasts is compared with the real "
+            "Total to score it. If some series ran on different test blocks or horizons, the Total keeps a model of "
+            "its own instead.",
+            "Prima ogni serie viene prevista con il suo modello migliore. La previsione del Totale è poi la loro "
+            "somma, periodo per periodo (l'approccio *bottom-up*), e la stessa somma delle loro previsioni di prova "
+            "viene confrontata con il Totale reale per dargli un voto. Se alcune serie hanno blocchi di prova o "
+            "orizzonti diversi, il Totale tiene invece un modello suo.",
+        ),
+        "why": (
+            "A plan must be consistent: purchasing, finance and each shop should work from numbers that add up. "
+            "Forecasting the Total separately would give a figure that doesn't match the shops. On the sample, the "
+            "sum was also more accurate than forecasting the Total on its own.",
+            "Un piano deve essere coerente: acquisti, finanza e ogni negozio devono lavorare su numeri che "
+            "tornano. Prevedere il Totale a parte darebbe una cifra che non coincide con i negozi. Sul campione, la "
+            "somma è stata anche più precisa della previsione del Totale da solo.",
+        ),
+        "deep": (
+            "**Coherent forecasts.** When series form a hierarchy (shops into a company), forecasts are *coherent* "
+            "if the lower levels add up to the higher ones. Bottom-up is the simplest way to get there.\n\n"
+            "**Other ways.** Top-down splits a Total forecast by historical shares; *reconciliation* adjusts all "
+            "forecasts together so they add up. The app tried the book's simple (OLS) reconciliation on the sample: "
+            "it made the shops' forecasts worse, so the app uses bottom-up.\n\n"
+            "**Limits.** Only one level (series and their Total), and only for data that is summed. Deeper "
+            "structures (shop × product, regions) are not handled here.",
+            "**Previsioni coerenti.** Quando le serie formano una gerarchia (negozi dentro un'azienda), le "
+            "previsioni sono *coerenti* se i livelli bassi si sommano a quelli alti. Il bottom-up è il modo più "
+            "semplice per arrivarci.\n\n"
+            "**Altri modi.** Il top-down divide la previsione del Totale secondo le quote storiche; la "
+            "*riconciliazione* corregge tutte le previsioni insieme perché tornino. L'app ha provato sul campione la "
+            "riconciliazione semplice del libro (OLS): peggiorava le previsioni dei negozi, quindi l'app usa il "
+            "bottom-up.\n\n"
+            "**Limiti.** Un solo livello (le serie e il loro Totale), e solo per dati che si sommano. Strutture più "
+            "profonde (negozio × prodotto, regioni) qui non sono gestite.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 11.1 Hierarchical and grouped time series",
+                                      "Sezione 11.1 Hierarchical and grouped time series"),
+             "url": FPP + "11-hierarchical-forecasting.html#sec-hts", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 11.2, part \"The bottom-up approach\"",
+                                      "Sezione 11.2, parte \"The bottom-up approach\""),
+             "url": FPP + "11-hierarchical-forecasting.html#the-bottom-up-approach", "status": "green",
+             "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 11.3 Forecast reconciliation", "Sezione 11.3 Forecast reconciliation"),
+             "url": FPP + "11-hierarchical-forecasting.html#sec-reconciliation", "status": "green",
+             "checked": "2026-12-24"},
+            {"book": "DFBP", "where": ("Chapter 7, the one-number forecast", "Capitolo 7, la previsione unica"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
 }

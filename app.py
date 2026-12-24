@@ -161,6 +161,8 @@ def describe(note):
     if kind == "arima":
         return (d["label"] + (t("note_reg_yearly") if d.get("yearly") else "")
                 + (t("note_with_factors", n=d["factors"]) if d["factors"] else ""))
+    if kind == "bottom_up":
+        return t("note_bottom_up", n=d["n"])
     if kind == "mstl":
         return t("note_mstl", cycles=" + ".join(cycle_name(p) for p in d["cycles"]))
     if kind == "croston":
@@ -1403,6 +1405,8 @@ with tabs[3]:
         use_global = stable_toggle(t("all_global"), "all_global", default=True, place=c1, help=t("all_global_help"))
         add_total = agg == "sum" and stable_toggle(t("all_total_toggle"), "all_total", default=True, place=c2,
                                                     help=t("all_total_help"))
+        if agg == "sum":
+            guide_button("g_all_total", place=c2, name=t("all_total_name"))
         sig = base_sig + (h_all, tuple(models_all), use_global, add_total, opt)
 
         if st.button(t("all_run"), type="primary"):
@@ -1450,6 +1454,17 @@ with tabs[3]:
                     o = runs[n]["out"] = {**o, "results": {**o["results"], "lgbm_global": scored}}
                     if scored["scores"]["score"] < o["results"][o["best"]]["scores"]["score"]:
                         runs[n]["out"] = {**o, "best": "lgbm_global"}
+            # The Total = the sum of the series' chosen forecasts, so the numbers always add up [FPP 11.2,
+            # DFBP ch.7]. Only when every series ran on the same test blocks and horizon as the Total.
+            tot = runs.get("__total__")
+            if tot and all(n in runs for n in targets):
+                parts = [runs[n]["out"]["results"][runs[n]["out"]["best"]] for n in targets]
+                same = all(runs[n]["h"] == tot["h"] and runs[n]["out"]["actual"].shape == tot["out"]["actual"].shape
+                           for n in targets)
+                if same:
+                    bu = core.bottom_up(parts, tot["out"]["actual"], tot["P"].y, 0.95, tot["h"])
+                    o = tot["out"]
+                    tot["out"] = {**o, "results": {**o["results"], "bottom_up": bu}, "best": "bottom_up"}
             bar.empty()
 
             rows, fcs, kpi_items = [], [], []

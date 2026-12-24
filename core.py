@@ -909,6 +909,17 @@ def judgment_split(actual, plan, model, is_event, min_points=5):
     return out
 
 
+def bottom_up(parts, actual, y_total, level, horizon):
+    """The Total as the sum of its series' own forecasts ("bottom-up") [FPP 11.2], so the numbers always add up
+    (one consistent set, as DFBP ch.7 asks). `parts` are the series' chosen results (same test blocks and horizon
+    as the Total). Scored exactly like any other model, on the sum of their test forecasts. Tested on the sample
+    (24 Dec 2026, decision 95): shops unchanged, Total error 6.13% -> 5.52%; the book's OLS reconciliation made
+    the shops worse, so it wasn't used."""
+    res = {"mean": np.sum([p["mean"] for p in parts], axis=0), "tests": np.sum([p["tests"] for p in parts], axis=0),
+           "note": ("bottom_up", {"n": len(parts)})}
+    return score_extra(res, actual, y_total, level, horizon)
+
+
 def score_extra(res, actual, y, level, horizon):
     """Score a result made outside run_models (the global LightGBM) exactly like the others:
     test scores, uncertainty band from its test errors, and the band check."""

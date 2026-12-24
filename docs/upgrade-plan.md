@@ -349,6 +349,18 @@ your columns and holidays), future factor values from the file.
     settings (`tests/arima_specs.json`) and the golden runs replay them; the other tests still run the real search.
     Proved by corrupting the stored settings on purpose: the golden test went red (Combination 5.9% -> 7.7%).
 
+### FPP chapter 11, Hierarchical and grouped time series (read online 24 Dec 2026)
+Before: the "Total" row in All series had its own model, so its forecast didn't equal the sum of the shops
+(incoherent, 11.2-11.3; DFBP ch.7 "one-number forecast", yellow).
+95. **Total = sum of the series ("bottom-up", 11.2): tried and KEPT.** Experiment on the hidden test blocks (24 Dec
+    2026): bottom-up left the shops unchanged and cut the Total's error 6.13% -> 5.52%; the book's OLS reconciliation
+    made every shop worse (7.68 -> 7.85, 8.25 -> 8.75, 8.04 -> 8.31), so it was rejected. Now `core.bottom_up` builds
+    the Total from each series' final chosen model (after the global LightGBM step), when all share the Total's test
+    blocks and horizon; otherwise the Total keeps its own model. Golden: only the Total row changed ("Sum of the
+    series", 6.1% -> 5.2%), and its forecast equals the sum of the shops (46,011). Guide entry `g_all_total`.
+96. **Theory only**: grouped and mixed hierarchies (11.1), top-down and middle-out (11.2), MinT (11.3), reconciled
+    intervals (11.5). Multi-level hierarchies (shop × product) are a candidate for the future modules (handoff §11).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

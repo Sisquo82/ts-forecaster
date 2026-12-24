@@ -43,3 +43,16 @@ def test_yearly_waves_shape():
     assert (w.abs().max() <= 1).all()
     # 1 March 2023 vs 1 March 2024 (leap year shifts day-of-year by one): nearly the same values
     assert (w.loc["2023-03-01"] - w.loc["2024-03-01"]).abs().max() < 0.1
+
+
+def test_bottom_up_adds_up():
+    """Decision 95: the Total's forecast and test forecasts are the sums of its series' own."""
+    a = {"mean": np.array([10.0, 20.0]), "tests": np.array([[1.0, 2.0], [3.0, 4.0]])}
+    b = {"mean": np.array([5.0, 5.0]), "tests": np.array([[2.0, 2.0], [1.0, 1.0]])}
+    actual = np.array([[3.0, 4.0], [4.0, 5.0]])
+    import pandas as pd
+    res = core.bottom_up([a, b], actual, pd.Series([1.0] * 10), 0.95, 2)
+    assert list(res["mean"]) == [15, 25]
+    assert res["tests"].tolist() == [[3, 4], [4, 5]]
+    assert res["scores"]["MAE%"] == 0  # the sum matches the actual Total exactly in this example
+    assert res["note"] == ("bottom_up", {"n": 2})

@@ -337,6 +337,12 @@ your columns and holidays), future factor values from the file.
     them). Lagged predictors (10.6) stay a candidate under decision 82. Weekly data (yearly season ≈ 52) could get
     the same waves: candidate, not tested.
 
+93. **Regression's yearly shape from 1 year of history (fixes 91).** Before/after on the sample: Milano 12.22% -> 7.04%
+    (bias -11.2 -> -2.6), Roma 11.11 -> 7.02, Torino 12.31 -> 10.54. The tested model and the shown model are now the
+    same. Side effect: "Combination of top 3" now wins on all three shops (5.9 / 6.0 / 6.7%). Since the Combination
+    can contain ARIMA, every sample screen's forecast numbers now get the ARIMA tolerance in the golden test; the
+    golden-related deliberate breaks are still caught. Golden refreshed on purpose.
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

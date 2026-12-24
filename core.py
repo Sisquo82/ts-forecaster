@@ -471,7 +471,10 @@ def m_regression(y, h, m, ctx):
     factor (a promotion, a holiday) adds or removes, which is easy to explain to clients."""
     X, Xf = _usable(ctx.get("X"), ctx.get("Xf"))
     freq = ctx["freq"]
-    yearly = freq == "D" and len(y) >= 2 * 365
+    # From one year of history (was two): with exactly 2 years the rolling tests ran WITHOUT the yearly shape
+    # but the final forecast WITH it, so the model shown wasn't the one tested. Fixed 24 Dec 2026 (decision 93):
+    # Regression error on the sample fell from 11-12% to 7-10.5%.
+    yearly = freq == "D" and len(y) >= 365
     n = len(y)
     f_idx = future_index(y, h, freq)
     D = _design(y.index, np.arange(n), m, yearly, X)

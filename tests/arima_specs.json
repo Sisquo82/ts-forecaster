@@ -1,0 +1,47 @@
+{
+ "b56e6be080faf1f68c4c51796086650b": {
+  "order": [
+   1,
+   0,
+   1
+  ],
+  "seasonal_order": [
+   0,
+   1,
+   0
+  ],
+  "season_length": 7,
+  "include_mean": false,
+  "include_drift": true
+ },
+ "4a99c612161bf557cd642dfd6c665e9e": {
+  "order": [
+   2,
+   0,
+   3
+  ],
+  "seasonal_order": [
+   0,
+   1,
+   0
+  ],
+  "season_length": 7,
+  "include_mean": false,
+  "include_drift": true
+ },
+ "9c68d7b3020ddee2d551d4401275af1e": {
+  "order": [
+   1,
+   0,
+   0
+  ],
+  "seasonal_order": [
+   0,
+   1,
+   0
+  ],
+  "season_length": 7,
+  "include_mean": false,
+  "include_drift": false
+ }
+}

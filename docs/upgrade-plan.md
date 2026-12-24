@@ -343,6 +343,12 @@ your columns and holidays), future factor values from the file.
     can contain ARIMA, every sample screen's forecast numbers now get the ARIMA tolerance in the golden test; the
     golden-related deliberate breaks are still caught. Golden refreshed on purpose.
 
+94. **Golden test freezes ARIMA's settings** (tests only, the app is unchanged). After 93, GitHub showed Milano's
+    "Value added" at +54.9% vs +58.3% here (same code): ARIMA's search picked other settings on another processor,
+    and the winning Combination carried that into headline numbers. Now `make_golden.py` records the search's
+    settings (`tests/arima_specs.json`) and the golden runs replay them; the other tests still run the real search.
+    Proved by corrupting the stored settings on purpose: the golden test went red (Combination 5.9% -> 7.7%).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

@@ -5,11 +5,13 @@ Run it ONLY when a number changes on purpose, and say why in the commit:   pytho
 import json
 from pathlib import Path
 
-from conftest import SAMPLE_SERIES, run_app, screen
+from conftest import golden_runs, screen
 
 if __name__ == "__main__":
-    golden = {name: screen(run_app("en", series=name)) for name in SAMPLE_SERIES}
-    golden["All series"] = screen(run_app("en", all_series=True))
+    # First pass: run the real ARIMA search and store its settings in arima_specs.json (decision 94).
+    # Second pass: make the golden numbers by REPLAYING those settings, exactly as the test will.
+    golden_runs(record=True)
+    golden = {name: screen(at) for name, at in golden_runs().items()}
     path = Path(__file__).with_name("golden_sample.json")
     path.write_text(json.dumps(golden, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print("written", path)

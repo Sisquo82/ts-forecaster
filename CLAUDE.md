@@ -113,6 +113,8 @@ For trivial edits (a typo, a label), use judgment: the full routine is for real 
   of top 3" rows are compared within a tolerance (everything else, and the winning model, stays exact). When
   ARIMA or the Combination wins a screen (all sample shops since decision 93), that screen's forecast numbers get
   the same tolerance; labels, anomalies, lasting changes and non-ARIMA model rows stay exact.
+  On top of that, the golden runs replay ARIMA's settings stored in `tests/arima_specs.json` (decision 94);
+  `make_golden.py` refreshes both files. A KeyError in `frozen_arima` means the sample data changed: refresh.
   Known issues found by the brute-force tests are marked xfail in `tests/test_dates_numbers.py`.
 - After changes, check the app in the browser in **both languages**, with the sample data and
   an uploaded Italian-style CSV.

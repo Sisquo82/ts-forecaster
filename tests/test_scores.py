@@ -32,3 +32,14 @@ def test_winkler_by_hand():
 
 def test_winkler_needs_two_windows():
     assert np.isnan(core.winkler_score([[10]], [[12]], 0.95))
+
+
+def test_yearly_waves_shape():
+    """Decision 90: 4 sine/cosine pairs over the day of the year, the same on the same date every year."""
+    import pandas as pd
+    idx = pd.date_range("2023-01-01", "2024-12-31")
+    w = core.yearly_waves(idx)
+    assert w.shape == (len(idx), 8)
+    assert (w.abs().max() <= 1).all()
+    # 1 March 2023 vs 1 March 2024 (leap year shifts day-of-year by one): nearly the same values
+    assert (w.loc["2023-03-01"] - w.loc["2024-03-01"]).abs().max() < 0.1

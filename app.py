@@ -159,7 +159,8 @@ def describe(note):
     if kind in ("theta", "ces"):
         return season(d["season"])
     if kind == "arima":
-        return d["label"] + (t("note_with_factors", n=d["factors"]) if d["factors"] else "")
+        return (d["label"] + (t("note_reg_yearly") if d.get("yearly") else "")
+                + (t("note_with_factors", n=d["factors"]) if d["factors"] else ""))
     if kind == "mstl":
         return t("note_mstl", cycles=" + ".join(cycle_name(p) for p in d["cycles"]))
     if kind == "croston":

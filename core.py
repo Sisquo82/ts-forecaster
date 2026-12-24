@@ -384,6 +384,13 @@ def m_ces(y, h, m, ctx):
     return AutoCES(season_length=s).fit(y.to_numpy(float)).predict(h)["mean"], ("ces", {"season": s})
 
 
+def yearly_waves(index, k_max=4):
+    """The shape of the year as 4 pairs of smooth sine/cosine waves (Fourier terms) [FPP 7.4, 10.5]."""
+    doy = index.dayofyear.to_numpy() / 365.25
+    return pd.DataFrame({f"{fn.__name__}_year_{k}": fn(2 * np.pi * k * doy) for k in range(1, k_max + 1)
+                         for fn in (np.sin, np.cos)}, index=index)
+
+
 def m_arima(y, h, m, ctx):
     """ARIMA learns from its own past values and past errors, plus outside factors. The settings are
     searched automatically [MMTSF ch.4.9]. The search is slow, so it runs once (on the first test
@@ -391,6 +398,15 @@ def m_arima(y, h, m, ctx):
     from statsforecast.arima import arima_string
     from statsforecast.models import ARIMA, AutoARIMA
     X, Xf = _usable(ctx.get("X"), ctx.get("Xf"))
+    n_factors = 0 if X is None else X.shape[1]
+    # Daily data: ARIMA can't hold a 365-day season, so the yearly shape goes in as smooth sine/cosine waves
+    # ("dynamic harmonic regression") [FPP 10.5]. From one year of history, so the rolling tests include them.
+    # Tested on the sample (24 Dec 2026, decision 90): error down on 2 of 3 shops, bias nearly gone, faster.
+    yearly = ctx["freq"] == "D" and len(y) >= 365
+    if yearly:
+        W, Wf = yearly_waves(y.index), yearly_waves(future_index(y, h, ctx["freq"]))
+        X = W if X is None else X.join(W)
+        Xf = Wf if Xf is None else Xf.iloc[:h].set_axis(Wf.index).join(Wf)
     Xa = None if X is None else X.to_numpy(float)
     spec = ctx.get("arima_spec")
     if spec:
@@ -404,7 +420,7 @@ def m_arima(y, h, m, ctx):
                 "include_mean": "intercept" in coef, "include_drift": "drift" in coef}
     mean = fit.predict(h, X=None if Xf is None else Xf.to_numpy(float)[:h])["mean"]
     label = arima_string(fit.model_).replace("Regression with ", "").replace(" errors", "").strip()
-    return mean, ("arima", {"label": label, "factors": 0 if X is None else X.shape[1], "spec": spec})
+    return mean, ("arima", {"label": label, "factors": n_factors, "yearly": yearly, "spec": spec})
 
 
 def _mstl_cycles(n, m, cycles):

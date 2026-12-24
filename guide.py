@@ -592,7 +592,10 @@ GUIDE = {
             "**Different machines, slightly different picks.** The step-by-step search can land on a neighbouring "
             "combination when tiny rounding differs, so the label may change a little between computers while the "
             "accuracy stays close. The app tests both ARIMA and ETS and lets the test errors decide.\n\n"
-            "**Limits here.** Seasons longer than 24 steps are left out of ARIMA, and the seasonal part needs at "
+            "**The yearly shape.** A 365-day season is too long for ARIMA's seasonal part, so on daily data with a "
+            "year or more of history the app adds the shape of the year as smooth sine/cosine waves (shown as "
+            "\"+ yearly shape\"): the book's *dynamic harmonic regression*.\n\n"
+            "**Limits here.** Other seasons longer than 24 steps are left out of ARIMA, and the seasonal part needs at "
             "least three full seasons of history. Because the search is slow, ARIMA is off by default on hourly "
             "data and in \"All series\" (you can tick it back on).",
             "**Perché le variazioni.** ARIMA vuole dati il cui comportamento non dipende da quando li si guarda "
@@ -605,7 +608,11 @@ GUIDE = {
             "combinazione vicina quando cambiano piccoli arrotondamenti, quindi l'etichetta può variare un po' tra "
             "computer mentre la precisione resta simile. L'app prova sia ARIMA sia ETS e lascia decidere gli errori "
             "di prova.\n\n"
-            "**Limiti qui.** Le stagioni più lunghe di 24 periodi non entrano in ARIMA, e la parte stagionale "
+            "**L'andamento annuale.** Una stagione di 365 giorni è troppo lunga per la parte stagionale di ARIMA, "
+            "quindi sui dati giornalieri con almeno un anno di storia l'app aggiunge la forma dell'anno come onde "
+            "seno/coseno morbide (mostrate come \"+ andamento annuale\"): la *dynamic harmonic regression* del "
+            "libro.\n\n"
+            "**Limiti qui.** Le altre stagioni più lunghe di 24 periodi non entrano in ARIMA, e la parte stagionale "
             "richiede almeno tre stagioni intere di storia. Poiché la ricerca è lenta, ARIMA è spento di default "
             "sui dati orari e in \"Tutte le serie\" (si può riattivare).",
         ),
@@ -619,6 +626,9 @@ GUIDE = {
              "url": FPP + "09-arima.html#how-does-autoarima-work", "status": "green", "checked": "2026-12-24"},
             {"book": "FPP", "where": ("Section 9.9 Seasonal ARIMA models", "Sezione 9.9 Seasonal ARIMA models"),
              "url": FPP + "09-arima.html#sec-seasonal-arima", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 10.5 Dynamic harmonic regression (the yearly shape)",
+                                      "Sezione 10.5 Dynamic harmonic regression (l'andamento annuale)"),
+             "url": FPP + "10-dynamic-regression.html#sec-dhr", "status": "green", "checked": "2026-12-24"},
             {"book": "MMTSF", "where": ("Chapter 4, ARIMA", "Capitolo 4, ARIMA"),
              "url": None, "status": "yellow", "checked": None},
         ],

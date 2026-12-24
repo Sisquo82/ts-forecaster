@@ -320,6 +320,23 @@ up to 24 steps, 3 full seasons needed), factors as regressors (ch.10), ARIMA vs 
 89. **Theory only**: picking orders by hand from ACF/PACF (9.5, 9.9), KPSS (book) vs ADF (app) unit-root tests, both
     valid and can disagree (9.1), backshift notation (9.2), characteristic roots (9.7), ARIMA interval formulas (9.8).
 
+### FPP chapter 10, Dynamic regression models (read online 24 Dec 2026)
+Already in the tool: regression with ARIMA errors when factors are given (10.1-10.3: the app's ARIMA with
+your columns and holidays), future factor values from the file.
+90. **Yearly shape in ARIMA ("dynamic harmonic regression", 10.5): tried and KEPT.** Daily data with 1+ year of
+    history: 4 sine/cosine pairs over the day of the year as extra inputs (`core.yearly_waves`). Experiment on 24 Dec
+    2026, all 3 shops: Milano ARIMA 9.18% -> 8.20% (bias -7.5 -> -1.3), Roma 8.35 -> 7.07 (now Roma's best model,
+    bias -6.9 -> -1.1), Torino 8.47 -> 8.58 (slightly worse); faster (13 s vs 19 s). Label shows "+ yearly shape".
+    First try used a 2-year threshold: the waves never reached the rolling tests (see 91), so the threshold is 1 year.
+    Golden refreshed on purpose. Because ARIMA now wins Roma, that screen's numbers get the ARIMA tolerance.
+91. **Found, NOT fixed (rule 3): Regression's yearly shape has the same test/forecast mismatch.** It switches on at
+    2 years of history (`m_regression`: `len(y) >= 2 * 365`). With exactly 2 years (the sample), the rolling tests
+    run WITHOUT it (less history before each test block) but the final forecast WITH it, so the Regression shown is
+    not the one that was tested. Fix candidate: the same 1-year threshold. Waiting for a decision.
+92. **Theory only**: stochastic vs deterministic trends (10.4), non-linear factor effects (10.3; LightGBM can learn
+    them). Lagged predictors (10.6) stay a candidate under decision 82. Weekly data (yearly season ≈ 52) could get
+    the same waves: candidate, not tested.
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

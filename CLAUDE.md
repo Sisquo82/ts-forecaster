@@ -110,7 +110,8 @@ For trivial edits (a typo, a label), use judgment: the full routine is for real 
   `requirements.txt`. **Never merge into main unless the branch's run is green.** If a number changes on
   purpose, refresh `tests/golden_sample.json` with `python tests/make_golden.py` and say why in the commit.
   ARIMA's automatic search can pick neighbouring settings on different processors, so ARIMA and "Combination
-  of top 3" rows are compared within a tolerance (everything else, and the winning model, stays exact).
+  of top 3" rows are compared within a tolerance (everything else, and the winning model, stays exact). When
+  ARIMA itself wins a screen (Roma, since decision 90), that screen's forecast numbers get the same tolerance.
   Known issues found by the brute-force tests are marked xfail in `tests/test_dates_numbers.py`.
 - After changes, check the app in the browser in **both languages**, with the sample data and
   an uploaded Italian-style CSV.

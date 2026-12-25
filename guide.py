@@ -1615,4 +1615,234 @@ GUIDE = {
              "url": None, "status": "yellow", "checked": None},
         ],
     },
+    # ================================================================================================
+    # Phase 4, batch 4: Forecast tab (decision 104)
+    # ================================================================================================
+    "g_fc_settings": {
+        "kind": "in_tool",
+        "title": ("Forecast settings", "Impostazioni della previsione"),
+        "tldr": (
+            "Choose how far ahead to forecast and how wide the uncertainty band should be. Every model that suits "
+            "your data is tested automatically; you can untick models or tell them to ignore one-off anomalies.",
+            "Scegli quanto avanti prevedere e quanto larga deve essere la fascia di incertezza. Ogni modello adatto "
+            "ai tuoi dati viene provato automaticamente; puoi togliere modelli o dire loro di ignorare anomalie "
+            "isolate.",
+        ),
+        "what": (
+            "- **Notes at the top**: what the Data analysis found that matters here (data problems, the season "
+            "used, future rows of your factors, a lasting change).\n"
+            "- **How far ahead?**: the number of future steps.\n"
+            "- **Uncertainty range**: 80, 90 or 95%: how often the band should contain the real value.\n"
+            "- **Advanced: choose the models**: which models compete (the moving average always runs, as the "
+            "benchmark), and **Ignore flagged anomalies when forecasting**.\n\n"
+            "*Example: if a new order takes 3 weeks to arrive and you order weekly, forecast about 4 weeks ahead, "
+            "not 6 months.*",
+            "- **Note in alto**: ciò che l'Analisi dei dati ha trovato e che conta qui (problemi nei dati, la "
+            "stagionalità usata, righe future dei tuoi fattori, un cambiamento duraturo).\n"
+            "- **Quanto avanti?**: il numero di periodi futuri.\n"
+            "- **Intervallo di incertezza**: 80, 90 o 95%: quanto spesso la fascia dovrebbe contenere il valore "
+            "reale.\n"
+            "- **Avanzate: scegli i modelli**: quali modelli competono (la media mobile gira sempre, come "
+            "riferimento), e **Ignora le anomalie segnalate nella previsione**.\n\n"
+            "*Esempio: se un nuovo ordine impiega 3 settimane ad arrivare e ordini ogni settimana, prevedi circa 4 "
+            "settimane avanti, non 6 mesi.*",
+        ),
+        "how": (
+            "The horizon is capped by your data: with factors, by how many future rows they have. Models that don't "
+            "suit the data are skipped and the reason is shown (e.g. Croston only for series with many zeros). "
+            "With \"ignore anomalies\" on, the flagged periods are replaced by their expected value before the "
+            "models learn.",
+            "L'orizzonte è limitato dai tuoi dati: con i fattori, da quante righe future hanno. I modelli che non "
+            "si adattano ai dati vengono saltati e il motivo viene mostrato (es. Croston solo per serie con molti "
+            "zeri). Con \"ignora le anomalie\" attivo, i periodi segnalati vengono sostituiti dal valore atteso "
+            "prima che i modelli imparino.",
+        ),
+        "why": (
+            "A forecast is for a decision: the horizon should match the time you need to act, because further ahead "
+            "is always less accurate. The band level sets how cautious the plan is: 95% is wider and safer, 80% "
+            "narrower and riskier.",
+            "Una previsione serve a una decisione: l'orizzonte deve corrispondere al tempo che ti serve per agire, "
+            "perché più avanti è sempre meno preciso. Il livello della fascia decide quanto è prudente il piano: 95% "
+            "è più larga e sicura, 80% più stretta e rischiosa.",
+        ),
+        "deep": (
+            "**The horizon in practice.** A common rule is lead time (how long new stock takes to arrive) plus the "
+            "review period (time until the next order).\n\n"
+            "**Ignoring anomalies** helps only for true one-offs (a data error, a one-day closure). If the surprise "
+            "can happen again (a big event every year), keep it, or better, add it as a factor.\n\n"
+            "**Hourly data.** ARIMA is off by default (slow), and the classic models learn from the last 8 weeks "
+            "only.",
+            "**L'orizzonte nella pratica.** Una regola comune è il tempo di consegna (quanto impiega ad arrivare la "
+            "nuova merce) più il periodo di revisione (il tempo fino al prossimo ordine).\n\n"
+            "**Ignorare le anomalie** aiuta solo per veri eventi isolati (un errore nei dati, una chiusura di un "
+            "giorno). Se la sorpresa può ripetersi (un grande evento ogni anno), tienila, o meglio aggiungila come "
+            "fattore.\n\n"
+            "**Dati orari.** ARIMA è spento di default (lento), e i modelli classici imparano solo dalle ultime 8 "
+            "settimane.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 5.5 Distributional forecasts and prediction intervals",
+                                      "Sezione 5.5 Distributional forecasts and prediction intervals"),
+             "url": FPP + "05-toolbox.html#sec-prediction-intervals", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 13.7, part \"Outliers\"", "Sezione 13.7, parte \"Outliers\""),
+             "url": FPP + "13-practical.html#outliers", "status": "green", "checked": "2026-12-24"},
+            {"book": "DFBP", "where": ("Chapter 6, forecast horizon", "Capitolo 6, orizzonte di previsione"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
+    "g_fc_step1": {
+        "kind": "in_tool",
+        "title": ("Step 1 · Testing the models on the past", "Passo 1 · Mettere alla prova i modelli sul passato"),
+        "tldr": (
+            "Before trusting any model, the app hides recent data, asks each model to forecast it, and compares "
+            "with what really happened. The model with the smallest, most balanced error wins.",
+            "Prima di fidarsi di un modello, l'app nasconde dati recenti, chiede a ogni modello di prevederli e "
+            "confronta con quello che è successo davvero. Vince il modello con l'errore più piccolo ed equilibrato.",
+        ),
+        "what": (
+            "- **The verdict**: the best model and how much smaller its error is than the simple moving average.\n"
+            "- **The table**: for each model, **Error %** (total miss ÷ total actual), **Bias %** (leaning too high + "
+            "or too low −; amber beyond ±5%) and **In band** (how often reality fell inside its band).\n"
+            "- **The test chart**: real values and each model's test forecasts, with the three blocks marked.\n"
+            "- **Error by steps ahead**: how the error grows the further ahead the model looks.\n"
+            "- **Is the band honest?**: the share of real values inside the band, against the target level.\n\n"
+            "*Example: Error 6%, Bias +2% means the model was off by about 6% of volume and ran slightly high.*",
+            "- **Il verdetto**: il modello migliore e di quanto il suo errore è più piccolo di quello della media "
+            "mobile semplice.\n"
+            "- **La tabella**: per ogni modello, **Errore %** (errore totale ÷ totale reale), **Distorsione %** "
+            "(tendenza troppo in alto + o troppo in basso −; in arancione oltre ±5%) e **Nella fascia** (quanto spesso "
+            "la realtà è caduta dentro la sua fascia).\n"
+            "- **Il grafico delle prove**: valori reali e previsioni di prova di ogni modello, con i tre blocchi "
+            "segnati.\n"
+            "- **Errore per periodi in avanti**: come cresce l'errore più il modello guarda avanti.\n"
+            "- **La fascia è affidabile?**: la quota di valori reali dentro la fascia, rispetto al livello obiettivo.\n\n"
+            "*Esempio: Errore 6%, Distorsione +2% vuol dire che il modello ha sbagliato di circa il 6% del volume e "
+            "tendeva un po' in alto.*",
+        ),
+        "how": (
+            "Three times, a block of recent points (as long as the horizon, if the data allows) is hidden; each "
+            "model learns only from the data before it and forecasts the block. All three blocks are scored "
+            "together. The best model has the lowest MAE + |average bias|. The band is built from each model's own "
+            "test errors, and its honesty is checked fairly: each block is judged with a band made from the other "
+            "blocks only.",
+            "Tre volte, un blocco di punti recenti (lungo quanto l'orizzonte, se i dati lo permettono) viene "
+            "nascosto; ogni modello impara solo dai dati precedenti e prevede il blocco. I tre blocchi vengono "
+            "valutati insieme. Il modello migliore ha il valore più basso di MAE + |distorsione media|. La fascia "
+            "nasce dagli errori di prova di ogni modello, e la sua onestà viene controllata in modo equo: ogni "
+            "blocco è giudicato con una fascia fatta solo dagli altri blocchi.",
+        ),
+        "why": (
+            "A model that fits the past well can still forecast badly. Testing on hidden data, the way the model "
+            "will really be used, is the only fair way to compare models and to know how much to trust the winner.",
+            "Un modello che si adatta bene al passato può comunque prevedere male. Mettere alla prova su dati "
+            "nascosti, nel modo in cui il modello verrà davvero usato, è l'unico modo equo per confrontare i "
+            "modelli e sapere quanto fidarsi del vincitore.",
+        ),
+        "deep": (
+            "**Rolling tests.** This is time series cross-validation with a few long blocks instead of many "
+            "one-step tests: closer to how a planner uses a forecast (weeks ahead, not tomorrow only).\n\n"
+            "**Why error % and not MAPE.** Error % divides the total miss by the total volume, so small or zero "
+            "days don't blow it up; MAPE is in the expert table.\n\n"
+            "**Error + bias.** Picking by MAE alone can favour a model that is always a little low; adding the "
+            "bias rewards balance, which matters for stock.\n\n"
+            "**Bands from real errors.** Instead of assuming a bell curve, the band uses the errors the model really "
+            "made (a *conformal* approach), so it widens where the model is less reliable.",
+            "**Prove a rotazione.** È la validazione incrociata per serie storiche con pochi blocchi lunghi invece "
+            "di molte prove di un passo: più vicina a come un pianificatore usa una previsione (settimane avanti, non "
+            "solo domani).\n\n"
+            "**Perché l'errore % e non il MAPE.** L'errore % divide l'errore totale per il volume totale, così i "
+            "giorni piccoli o a zero non lo fanno esplodere; il MAPE è nella tabella per esperti.\n\n"
+            "**Errore + distorsione.** Scegliere solo con il MAE può favorire un modello sempre un po' basso; "
+            "aggiungere la distorsione premia l'equilibrio, che conta per le scorte.\n\n"
+            "**Fasce dagli errori reali.** Invece di supporre una curva a campana, la fascia usa gli errori che il "
+            "modello ha fatto davvero (un approccio *conformal*), così si allarga dove il modello è meno affidabile.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 5.10 Time series cross-validation", "Sezione 5.10 Time series cross-validation"),
+             "url": FPP + "05-toolbox.html#sec-tscv", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 5.8 Evaluating point forecast accuracy", "Sezione 5.8 Evaluating point forecast accuracy"),
+             "url": FPP + "05-toolbox.html#sec-accuracy", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 5.5, part \"Conformal prediction\" (bands from past errors)",
+                                      "Sezione 5.5, parte \"Conformal prediction\" (fasce dagli errori passati)"),
+             "url": FPP + "05-toolbox.html#conformal-prediction-for-distribution-free-prediction-intervals",
+             "status": "green", "checked": "2026-12-23"},
+            {"book": "DFBP", "where": ("Chapters 8-10, metrics, choosing the KPI, benchmarks",
+                                       "Capitoli 8-10, metriche, scelta del KPI, riferimenti"),
+             "url": None, "status": "yellow", "checked": None},
+            {"book": "MMTSF", "where": ("Chapter 6, performance evaluation", "Capitolo 6, valutazione delle prestazioni"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
+    "g_fc_step2": {
+        "kind": "in_tool",
+        "title": ("Step 2 · The forecast", "Passo 2 · La previsione"),
+        "tldr": (
+            "The winning model, trained on all your data, forecasts the future with a shaded band showing the "
+            "likely range. Key numbers, the table and the Excel report sit underneath.",
+            "Il modello vincente, allenato su tutti i tuoi dati, prevede il futuro con una fascia colorata che "
+            "mostra l'intervallo probabile. Numeri chiave, tabella e report Excel sono sotto.",
+        ),
+        "what": (
+            "- **What drives the numbers** (above, with factors): the estimated effect of each factor per step, "
+            "e.g. +150 = a promotion day adds about 150.\n"
+            "- **Model to show**: the best is pre-selected; you can display any other.\n"
+            "- **The chart**: history, the forecast and its band, plus your own forecast if you gave one.\n"
+            "- **Next step, Last step, Total, Average** over the horizon.\n"
+            "- **See the forecast numbers**: the table, with the band's lower and upper limits.\n"
+            "- **Download Excel report**: summary, analysis, forecast with chart, model comparison, anomalies.\n\n"
+            "*Example: a 95% band from 600 to 900 means that, if the future behaves like the tests, the real "
+            "value should land in that range 19 times out of 20.*",
+            "- **Cosa influenza i numeri** (sopra, con i fattori): l'effetto stimato di ogni fattore per periodo, "
+            "es. +150 = un giorno di promozione aggiunge circa 150.\n"
+            "- **Modello da mostrare**: il migliore è già scelto; puoi mostrarne un altro.\n"
+            "- **Il grafico**: storia, previsione e sua fascia, più la tua previsione se l'hai data.\n"
+            "- **Prossimo periodo, Ultimo periodo, Totale, Media** sull'orizzonte.\n"
+            "- **Vedi i numeri della previsione**: la tabella, con i limiti inferiore e superiore della fascia.\n"
+            "- **Scarica il report Excel**: riepilogo, analisi, previsione con grafico, confronto modelli, anomalie.\n\n"
+            "*Esempio: una fascia al 95% da 600 a 900 vuol dire che, se il futuro si comporta come nelle prove, il "
+            "valore reale dovrebbe cadere in quell'intervallo 19 volte su 20.*",
+        ),
+        "how": (
+            "The chosen model is retrained on the whole history and forecasts the horizon. The band's width at each "
+            "step comes from that model's test errors at the chosen level, widening the further ahead you go. For "
+            "sales and other values that can't be negative, forecasts and lower limits are cut at zero.",
+            "Il modello scelto viene riallenato su tutta la storia e prevede l'orizzonte. La larghezza della fascia "
+            "a ogni periodo viene dagli errori di prova di quel modello al livello scelto, e si allarga andando "
+            "avanti. Per vendite e altri valori che non possono essere negativi, previsioni e limiti inferiori "
+            "sono tagliati a zero.",
+        ),
+        "why": (
+            "A single number hides the risk; the band shows it. Planners can size safety stock from the band, and "
+            "the Excel report carries the same numbers to people who don't use the app.",
+            "Un solo numero nasconde il rischio; la fascia lo mostra. I pianificatori possono dimensionare la scorta "
+            "di sicurezza dalla fascia, e il report Excel porta gli stessi numeri a chi non usa l'app.",
+        ),
+        "deep": (
+            "**The band assumes the future behaves like the tests.** A new competitor, a price change or a crisis "
+            "can push reality outside it: the band measures known uncertainty, not surprises.\n\n"
+            "**Combinations.** When \"Combination of top 3\" wins, the forecast is the average of the three best "
+            "models: averaging different methods usually beats picking one.\n\n"
+            "**Staying positive.** The book keeps forecasts positive with a log transformation; the app simply cuts "
+            "at zero, which is enough when the band already comes from real errors.",
+            "**La fascia presume che il futuro si comporti come nelle prove.** Un nuovo concorrente, un cambio di "
+            "prezzo o una crisi possono spingere la realtà fuori: la fascia misura l'incertezza nota, non le "
+            "sorprese.\n\n"
+            "**Combinazioni.** Quando vince \"Combinazione dei migliori 3\", la previsione è la media dei tre "
+            "modelli migliori: fare la media di metodi diversi di solito batte sceglierne uno.\n\n"
+            "**Restare positivi.** Il libro mantiene le previsioni positive con una trasformazione logaritmica; "
+            "l'app taglia semplicemente a zero, il che basta quando la fascia viene già dagli errori reali.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 5.5 Distributional forecasts and prediction intervals",
+                                      "Sezione 5.5 Distributional forecasts and prediction intervals"),
+             "url": FPP + "05-toolbox.html#sec-prediction-intervals", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 13.4 Forecast combinations", "Sezione 13.4 Forecast combinations"),
+             "url": FPP + "13-practical.html#sec-combinations", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 13.3, part \"Positive forecasts\"", "Sezione 13.3, parte \"Positive forecasts\""),
+             "url": FPP + "13-practical.html#positive-forecasts", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 7.4 Some useful predictors (factor effects)",
+                                      "Sezione 7.4 Some useful predictors (effetti dei fattori)"),
+             "url": FPP + "07-regression.html#sec-useful-predictors", "status": "green", "checked": "2026-12-23"},
+        ],
+    },
 }

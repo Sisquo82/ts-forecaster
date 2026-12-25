@@ -404,6 +404,11 @@ stays as the pilot (the outside reader hasn't answered yet; adjust in one pass i
     Known limits stated to the reader: the "mirror" change near the start of a series, the raw % jump. Second red
     source: the robust z-score thresholds (6 / 4.5 / 3.5) are tuned in-house, not from a book.
 
+104. **Batch 4, Forecast tab: three guide entries** (`g_fc_settings`: notes, horizon, uncertainty level, models,
+    ignore anomalies; `g_fc_step1`: verdict, accuracy table, test chart, error by step, band check; `g_fc_step2`:
+    drivers, model to show, forecast chart, key numbers, table, Excel report). With the existing planner, expert
+    scores, ETS and ARIMA entries, they cover the 19 Forecast items. Italian labels aligned (2).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

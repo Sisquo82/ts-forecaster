@@ -1147,6 +1147,7 @@ with tabs[2]:
     if factor_ok:
         max_h = min(max_h, len(P.X_future))
         st.caption(t("f_future_rows", n=len(P.X_future), cols=", ".join(factors)))
+    guide_button("g_fc_settings")  # decision 104
     c1, c2 = st.columns(2)
     horizon = int(c1.number_input(t("f_horizon"), 1, max(1, max_h), max(1, min(core.default_horizon(freq, len(y)), max_h)),
                                   help=t("f_horizon_help"), key=f"h_{k}_{target}_{freq}_{factor_ok}"))
@@ -1207,7 +1208,9 @@ with tabs[2]:
             st.warning(t("f_little_history"))
 
         # --- Step 1: test on the past ---
-        st.subheader(t("f_step1"))
+        c1, c2 = st.columns([5, 1], vertical_alignment="center")
+        c1.subheader(t("f_step1"))
+        guide_button("g_fc_step1", place=c2)  # decision 104
         st.caption(t("f_step1_caption", folds=len(starts), n=size))
         # The verdict: does the best model beat a simple average? (Forecast Value Added) [DFBP ch.12]
         if best == bench:
@@ -1350,7 +1353,9 @@ with tabs[2]:
             st.caption(t("f_drivers_caption"))
 
         # --- Step 2: the forecast ---
-        st.subheader(t("f_step2"))
+        c1, c2 = st.columns([5, 1], vertical_alignment="center")
+        c1.subheader(t("f_step2"))
+        guide_button("g_fc_step2", place=c2)  # decision 104
         pick = stable("selectbox", st, t("f_show_model"), order, f"pick_{k}_{target}", default=best,
                       format_func=lambda key: model_name(key) + (f"  {t('f_best_tag')}" if key == best else ""))
         r = ok[pick]

@@ -383,6 +383,14 @@ bands from test errors (13.4: "Combination of top 3", the book's conformal inter
 100. **Third book, chapters 2-13 done.** Chapters 14 and 15 (neural networks, foundation models) were decided as
     theory only in the handoff (section 4.5). Next: Phase 4 (remaining guide entries and the section 8 checks).
 
+### Phase 4: the remaining guide entries (started 25 Dec 2026)
+Plan agreed: follow the user's journey in 6 batches (sidebar, Data analysis, Anomalies, Forecast, All series, models
+and theory only incl. FPP ch.14-15), review batch by batch, the "walk me through" tour after the entries. Format
+stays as the pilot (the outside reader hasn't answered yet; adjust in one pass if needed).
+101. **Batch 1, sidebar: one guide entry per section** (`g_sb_data`, `g_sb_columns`, `g_sb_time`), covering the 18
+    sidebar items of the Phase 0 inventory without crowding the sidebar. Buttons are icon-only ("📖", "Guide" on hover)
+    because the sidebar is narrow. Italian wording checked against the on-screen labels (3 mismatches fixed).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

@@ -709,4 +709,242 @@ GUIDE = {
              "url": None, "status": "yellow", "checked": None},
         ],
     },
+    # ================================================================================================
+    # Phase 4, batch 1: the sidebar (one entry per section, decision 101)
+    # ================================================================================================
+    "g_sb_data": {
+        "kind": "in_tool",
+        "title": ("1 · Data: what the app needs", "1 · Dati: cosa serve all'app"),
+        "tldr": (
+            "A table with one column of dates and one of numbers is enough. Try the sample first, or upload your "
+            "own CSV or Excel file: Italian dates and numbers (31/12/2024, 1.234,5) are understood.",
+            "Basta una tabella con una colonna di date e una di numeri. Prova prima l'esempio, oppure carica un tuo "
+            "file CSV o Excel: date e numeri all'italiana (31/12/2024, 1.234,5) vengono capiti.",
+        ),
+        "what": (
+            "- **Language** (top): English or Italian; your choices stay when you switch.\n"
+            "- **Where's your data?** The *sample* is invented daily sales for three shops (Milano, Roma, Torino) "
+            "with promotions, holidays and a few planted surprises, good for exploring. *Upload* takes your file.\n"
+            "- **The file**: one row per date (or per date and series), a date column, at least one number column. "
+            "Extra columns, such as a shop name or a promotion flag, are optional.\n\n"
+            "*Example: a sheet with columns date, shop, sales, promo, exported from your till system.*",
+            "- **Lingua** (in alto): inglese o italiano; le tue scelte restano quando cambi.\n"
+            "- **Da dove arrivano i dati?** L'*esempio* sono vendite giornaliere inventate di tre negozi (Milano, "
+            "Roma, Torino) con promozioni, festività e qualche sorpresa inserita apposta, utile per esplorare. "
+            "*Carica* prende il tuo file.\n"
+            "- **Il file**: una riga per data (o per data e serie), una colonna di date, almeno una colonna di "
+            "numeri. Altre colonne, come il nome del negozio o un indicatore di promozione, sono facoltative.\n\n"
+            "*Esempio: un foglio con le colonne data, negozio, vendite, promo, esportato dal tuo gestionale.*",
+        ),
+        "how": (
+            "The app guesses the column separator (comma, semicolon, tab), then reads every column as a whole: "
+            "for dates it decides between day-first (Italian) and month-first (US) by which reading gives a "
+            "regular calendar; for numbers it decides from the whole column whether the dot or the comma is the "
+            "decimal mark, so 1.200 is read as one thousand two hundred in an Italian file.",
+            "L'app indovina il separatore delle colonne (virgola, punto e virgola, tabulazione), poi legge ogni "
+            "colonna per intero: per le date sceglie tra giorno-prima (italiano) e mese-prima (americano) in base a "
+            "quale lettura dà un calendario regolare; per i numeri decide dall'intera colonna se il punto o la "
+            "virgola è il separatore decimale, così 1.200 in un file italiano vale milleduecento.",
+        ),
+        "why": (
+            "Most business files come straight out of a spreadsheet or a management system, with local habits. "
+            "Reading them as they are means no reformatting before you can see anything.",
+            "La maggior parte dei file aziendali esce direttamente da un foglio di calcolo o da un gestionale, con "
+            "le abitudini locali. Leggerli così come sono vuol dire non doverli riformattare prima di vedere "
+            "qualcosa.",
+        ),
+        "deep": (
+            "**One series or many.** A *long* file has one row per date per series (date, shop, sales); a *wide* "
+            "file has one column per series (date, Milano, Roma). Both work: pick the series column in step 2, or "
+            "leave it empty for wide files.\n\n"
+            "**Ambiguous files.** A very short file whose dates all fall on days 1 to 12 of one month can be read "
+            "either way (1-10 March, or January to October): give it a few more rows, or ISO dates (2024-03-01). "
+            "A column where every number looks like 1.200 is read as thousands; the app is built for volumes.\n\n"
+            "**Your data stays here.** The file is read inside the app; nothing is sent to outside services.",
+            "**Una serie o molte.** Un file *lungo* ha una riga per data e per serie (data, negozio, vendite); uno "
+            "*largo* ha una colonna per serie (data, Milano, Roma). Vanno bene entrambi: scegli la colonna delle "
+            "serie al punto 2, o lasciala vuota per i file larghi.\n\n"
+            "**File ambigui.** Un file molto corto con date tutte tra il 1 e il 12 di un mese può essere letto in "
+            "due modi (1-10 marzo, o da gennaio a ottobre): aggiungi qualche riga in più, o usa date ISO "
+            "(2024-03-01). Una colonna in cui ogni numero è come 1.200 viene letta come migliaia: l'app è pensata "
+            "per i volumi.\n\n"
+            "**I tuoi dati restano qui.** Il file viene letto dentro l'app; nulla viene inviato a servizi esterni.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 2.1 DataFrame objects (one row per time and series)",
+                                      "Sezione 2.1 DataFrame objects (una riga per tempo e serie)"),
+             "url": FPP + "02-graphics.html#sec-DataFrame", "status": "green", "checked": "2026-12-23"},
+        ],
+    },
+    "g_sb_columns": {
+        "kind": "in_tool",
+        "title": ("2 · Columns: telling the app what is what", "2 · Colonne: dire all'app cosa è cosa"),
+        "tldr": (
+            "Point the app to your date column, the numbers to forecast and, if your file holds several shops or "
+            "products, the column that names them. Optional columns (promotions, out of stock, your own forecast, "
+            "price) make the analysis smarter.",
+            "Indica all'app la colonna delle date, i numeri da prevedere e, se il file contiene più negozi o "
+            "prodotti, la colonna che li distingue. Le colonne facoltative (promozioni, esaurito, la tua "
+            "previsione, prezzo) rendono l'analisi più intelligente.",
+        ),
+        "what": (
+            "- **Date column, Value to analyze**: when and how much.\n"
+            "- **Column that names each series**: e.g. *shop*; each name becomes its own series, picked above the "
+            "tabs.\n"
+            "- **Out of stock (1 = yes)**: days when you couldn't sell, so sales show less than real demand.\n"
+            "- **My forecast**: your own forecast, graded against the app's.\n"
+            "- **Price**: to weigh series by value (units × price) in All series.\n"
+            "- **Outside factors**: columns that move the numbers, like a promotion flag or temperature.\n"
+            "- **Public holidays**: a country's holidays, added as a factor automatically.\n\n"
+            "*Example: promo = 1 on promotion days lets the app measure the promotion's lift and plan for future "
+            "ones.*",
+            "- **Colonna delle date, Valore da analizzare**: quando e quanto.\n"
+            "- **Colonna che identifica le serie**: es. *negozio*; ogni nome diventa una serie, scelta sopra le "
+            "schede.\n"
+            "- **Esaurito (1 = sì)**: giorni in cui non potevi vendere, quindi le vendite mostrano meno della "
+            "domanda reale.\n"
+            "- **La mia previsione**: la tua previsione, valutata contro quella dell'app.\n"
+            "- **Prezzo**: per pesare le serie per valore (pezzi × prezzo) in Tutte le serie.\n"
+            "- **Fattori esterni**: colonne che muovono i numeri, come un indicatore di promozione o la "
+            "temperatura.\n"
+            "- **Festività nazionali**: le festività di un paese, aggiunte automaticamente come fattore.\n\n"
+            "*Esempio: promo = 1 nei giorni di promozione permette all'app di misurare l'effetto della promozione "
+            "e di pianificare quelle future.*",
+        ),
+        "how": (
+            "Out-of-stock days are treated as missing and estimated from the days around them, so the models learn "
+            "demand rather than empty shelves; a week with some out-of-stock days is scaled up from its good days. "
+            "Factors and holidays become extra inputs for the models that can use them (ARIMA, Regression, "
+            "LightGBM). To forecast with a factor, add future rows with its planned values and the number left empty.",
+            "I giorni esauriti vengono trattati come mancanti e stimati dai giorni vicini, così i modelli imparano "
+            "la domanda invece degli scaffali vuoti; una settimana con alcuni giorni esauriti viene riportata in "
+            "proporzione dai giorni buoni. Fattori e festività diventano input in più per i modelli che li sanno "
+            "usare (ARIMA, Regressione, LightGBM). Per prevedere con un fattore, aggiungi righe future con i valori "
+            "pianificati e il numero lasciato vuoto.",
+        ),
+        "why": (
+            "Sales are not demand: an empty shelf or a promotion changes what you sell without changing what "
+            "customers want in the same way. Telling the app about them separates the real pattern from the "
+            "one-offs.",
+            "Le vendite non sono la domanda: uno scaffale vuoto o una promozione cambiano ciò che vendi senza "
+            "cambiare allo stesso modo ciò che i clienti vogliono. Dirlo all'app separa l'andamento vero dagli "
+            "eventi isolati.",
+        ),
+        "deep": (
+            "**Factors known in advance.** Calendar facts (holidays, planned promotions) can be used for real "
+            "forecasts because their future values are known. A factor you can't know ahead, like next month's "
+            "temperature, needs your own guess in the future rows: the forecast is then only as good as that "
+            "guess.\n\n"
+            "**Holidays as 0/1 columns.** A holiday is a *dummy variable*: 1 on the day, 0 otherwise. On weekly or "
+            "monthly data it becomes the share of holiday days in the period.\n\n"
+            "**Your forecast** is never used to build the app's forecast: it is only compared with it, so the "
+            "comparison stays fair.",
+            "**Fattori noti in anticipo.** I fatti di calendario (festività, promozioni pianificate) si possono "
+            "usare per previsioni vere perché i loro valori futuri sono noti. Un fattore che non si conosce prima, "
+            "come la temperatura del mese prossimo, richiede una tua stima nelle righe future: la previsione è "
+            "allora buona quanto quella stima.\n\n"
+            "**Festività come colonne 0/1.** Una festività è una *variabile indicatrice*: 1 nel giorno, 0 "
+            "altrimenti. Sui dati settimanali o mensili diventa la quota di giorni festivi del periodo.\n\n"
+            "**La tua previsione** non viene mai usata per costruire quella dell'app: viene solo confrontata, così "
+            "il confronto resta onesto.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 7.4, parts \"Dummy variables\" and \"Intervention variables\"",
+                                      "Sezione 7.4, parti \"Dummy variables\" e \"Intervention variables\""),
+             "url": FPP + "07-regression.html#dummy-variables", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 7.6, part \"Ex-ante versus ex-post forecasts\" (future factor values)",
+                                      "Sezione 7.6, parte \"Ex-ante versus ex-post forecasts\" (valori futuri dei fattori)"),
+             "url": FPP + "07-regression.html#ex-ante-versus-ex-post-forecasts", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 13.7, part \"Missing values\"", "Sezione 13.7, parte \"Missing values\""),
+             "url": FPP + "13-practical.html#missing-values", "status": "green", "checked": "2026-12-24"},
+            {"book": "DFBP", "where": ("Chapter 3, unconstrained demand vs sales (out of stock)",
+                                       "Capitolo 3, domanda non vincolata e vendite (esaurito)"),
+             "url": None, "status": "yellow", "checked": None},
+            {"book": "DFBP", "where": ("Chapter 11, value-weighted KPIs (price)", "Capitolo 11, KPI pesati per valore (prezzo)"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
+    "g_sb_time": {
+        "kind": "in_tool",
+        "title": ("3 · Time settings: the rhythm of your data", "3 · Impostazioni temporali: il ritmo dei dati"),
+        "tldr": (
+            "Choose how detailed the series should be (day, week, month...), how to add up values when you "
+            "go coarser, how to fill gaps, and the season length. The app pre-fills sensible choices from your data.",
+            "Scegli quanto deve essere dettagliata la serie (giorno, settimana, mese...), come sommare i valori "
+            "quando la rendi meno dettagliata, come riempire i buchi e la durata della stagione. L'app propone "
+            "scelte sensate a partire dai tuoi dati.",
+        ),
+        "what": (
+            "- **One data point per…**: hour, day, week, month, quarter or year.\n"
+            "- **Combine values by**: sum for things you count (sales, visits), average for levels (prices, "
+            "temperatures).\n"
+            "- **Fill missing time steps by**: connecting the dots, repeating the last value, or zero.\n"
+            "- **Season length**: how many steps before the pattern repeats (7 days, 12 months, 24 hours); the "
+            "app says which rhythms it found.\n"
+            "- **History used**: for long, detailed files, only the recent years are analysed and forecast.\n\n"
+            "*Example: three years of daily sales viewed per week becomes about 156 weekly totals, with a yearly "
+            "season of 52 weeks.*",
+            "- **Un dato ogni…**: ora, giorno, settimana, mese, trimestre o anno.\n"
+            "- **Combina i valori con**: somma per ciò che si conta (vendite, visite), media per i livelli "
+            "(prezzi, temperature).\n"
+            "- **Riempi i periodi mancanti con**: interpolazione (unire i punti), ripetizione dell'ultimo valore, o "
+            "zero.\n"
+            "- **Lunghezza della stagionalità**: quanti periodi prima che l'andamento si ripeta (7 giorni, 12 mesi, 24 "
+            "ore); l'app dice quali ritmi ha trovato.\n"
+            "- **Storico usato**: per file lunghi e dettagliati, si analizzano e prevedono solo gli anni recenti.\n\n"
+            "*Esempio: tre anni di vendite giornaliere viste per settimana diventano circa 156 totali settimanali, "
+            "con una stagione annuale di 52 settimane.*",
+        ),
+        "how": (
+            "Values are grouped into the chosen periods with the chosen rule. When days are summed into weeks or "
+            "months, an incomplete first or last period is dropped, because a \"week\" holding one day would look "
+            "like a slump. Gaps are then filled. The suggested season comes from checking which repeat lengths "
+            "really show up in the data (a high autocorrelation at that lag).",
+            "I valori vengono raggruppati nei periodi scelti con la regola scelta. Quando i giorni si sommano in "
+            "settimane o mesi, un primo o ultimo periodo incompleto viene scartato, perché una \"settimana\" con un "
+            "solo giorno sembrerebbe un crollo. Poi si riempiono i buchi. La stagione suggerita nasce dal "
+            "controllare quali durate di ripetizione compaiono davvero nei dati (un'autocorrelazione alta a quel "
+            "ritardo).",
+        ),
+        "why": (
+            "The right level of detail depends on the decision: daily for staffing, weekly or monthly for "
+            "purchasing. Coarser data is also smoother and faster to forecast. The season length tells every model "
+            "which rhythm to look for, so it matters a lot.",
+            "Il giusto livello di dettaglio dipende dalla decisione: giornaliero per i turni, settimanale o "
+            "mensile per gli acquisti. I dati meno dettagliati sono anche più lisci e più veloci da prevedere. La "
+            "durata della stagione dice a ogni modello quale ritmo cercare, quindi conta molto.",
+        ),
+        "deep": (
+            "**Common season lengths.** Daily data: 7 (week), and 365 for the year; hourly: 24 (day) and 168 "
+            "(week); weekly: 52; monthly: 12; quarterly: 4. Weeks don't fit a year exactly (52.18 on average), one "
+            "reason weekly data is tricky.\n\n"
+            "**Filling gaps** changes the data the models learn from: connecting the dots suits smooth series, "
+            "zero suits genuinely empty days (a closed shop), repeating the last value suits levels like prices.\n\n"
+            "**Recent history only.** Very long series rarely follow one model all the way; the app keeps the "
+            "recent years (5 for daily data, 2 for hourly) for analysis and forecasts, and still uses the full "
+            "history for the overview, the data checks and lasting changes.",
+            "**Durate di stagione comuni.** Dati giornalieri: 7 (settimana) e 365 per l'anno; orari: 24 (giorno) e "
+            "168 (settimana); settimanali: 52; mensili: 12; trimestrali: 4. Le settimane non stanno esattamente in "
+            "un anno (52,18 in media), uno dei motivi per cui i dati settimanali sono difficili.\n\n"
+            "**Riempire i buchi** cambia i dati da cui i modelli imparano: l'interpolazione va bene per serie lisce, "
+            "zero per giorni davvero vuoti (negozio chiuso), ripetere l'ultimo valore per livelli come i prezzi.\n\n"
+            "**Solo la storia recente.** Le serie molto lunghe raramente seguono un unico modello dall'inizio alla "
+            "fine; l'app tiene gli anni recenti (5 per i dati giornalieri, 2 per gli orari) per analisi e "
+            "previsioni, e usa comunque tutta la storia per la panoramica, i controlli dei dati e i cambiamenti "
+            "duraturi.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 2.1, part \"The seasonal period\"", "Sezione 2.1, parte \"The seasonal period\""),
+             "url": FPP + "02-graphics.html#the-seasonal-period", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 13.1 Weekly, daily and sub-daily data", "Sezione 13.1 Weekly, daily and sub-daily data"),
+             "url": FPP + "13-practical.html#sec-weekly", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 13.6, part \"Forecasting very long time series\"",
+                                      "Sezione 13.6, parte \"Forecasting very long time series\""),
+             "url": FPP + "13-practical.html#forecasting-very-long-time-series", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 13.7, part \"Missing values\"", "Sezione 13.7, parte \"Missing values\""),
+             "url": FPP + "13-practical.html#missing-values", "status": "green", "checked": "2026-12-24"},
+            {"book": "DFBP", "where": ("Chapter 5, choosing the aggregation level", "Capitolo 5, scegliere il livello di aggregazione"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
 }

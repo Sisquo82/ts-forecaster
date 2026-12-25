@@ -188,12 +188,14 @@ def footer():
     theme_toggle()
 
 
-def guide_button(key, place=st, name=None):
+def guide_button(key, place=st, name=None, compact=False):
     """The "📖 Guide" button next to a chart or number: opens the guide entry right there (handoff 4.3).
     Texts come from guide.py; the popover has a fixed key because its label is translated.
-    name: shown on the button when several sit side by side (e.g. "📖 Guide · ARIMA")."""
+    name: shown on the button when several sit side by side (e.g. "📖 Guide · ARIMA").
+    compact: just "📖" (with "Guide" on hover), for narrow places like the sidebar."""
     entry, i = GUIDE[key], 0 if LANG == "en" else 1
-    with place.popover(t("g_button") + (f" · {name}" if name else ""), key=f"guide_{key}"):
+    label = "📖" if compact else t("g_button") + (f" · {name}" if name else "")
+    with place.popover(label, key=f"guide_{key}", help=t("g_button") if compact else None):
         st.markdown(f"#### {entry['title'][i]}")
         st.info(f"**{t('g_tldr')}** {entry['tldr'][i]}", icon="💡")  # the point first, for skimmers
         if entry["kind"] == "theory_only":
@@ -367,7 +369,9 @@ def c_quality(df, date_col, value_col, series_col, series_name, factors, freq, a
 # Sidebar: data and settings
 # ---------------------------------------------------------------------------
 with st.sidebar:
-    st.header(t("sb_data"))
+    c1, c2 = st.columns([3, 1], vertical_alignment="center")
+    c1.header(t("sb_data"))
+    guide_button("g_sb_data", place=c2, compact=True)  # one guide entry per sidebar section (decision 101)
     source = stable("radio", st, t("data_source"), ["sample", "upload"], "source", format_func=lambda s: t(f"src_{s}"))
     raw, data_id = None, None
     if source == "upload":
@@ -400,7 +404,9 @@ if not date_cols or not num_cols:
 
 k = data_id  # widget keys include the dataset, so switching files starts fresh
 with st.sidebar:
-    st.header(t("sb_columns"))
+    c1, c2 = st.columns([3, 1], vertical_alignment="center")
+    c1.header(t("sb_columns"))
+    guide_button("g_sb_columns", place=c2, compact=True)  # one guide entry per sidebar section (decision 101)
     date_col = st.selectbox(t("date_col"), date_cols, key=f"date_{k}")
     series_col = stable("selectbox", st, t("series_col"), [None] + cat_cols, f"scol_{k}",
                          default=cat_cols[0] if cat_cols else None,
@@ -429,7 +435,9 @@ with st.sidebar:
                      default="IT" if k == "sample" else None, help=t("holidays_help"),
                      format_func=lambda c: t("no_holidays") if c is None else core.HOLIDAY_COUNTRIES[c])
 
-    st.header(t("sb_time"))
+    c1, c2 = st.columns([3, 1], vertical_alignment="center")
+    c1.header(t("sb_time"))
+    guide_button("g_sb_time", place=c2, compact=True)  # one guide entry per sidebar section (decision 101)
     guessed = core.guess_frequency(core.to_dates(raw[date_col]))
     freq_label = stable("selectbox", st, t("freq"), core.FREQUENCIES, f"freq_{k}_{date_col}", default=guessed,
                         format_func=lambda f: t(f"freq_{f}"), help=t("freq_help"))

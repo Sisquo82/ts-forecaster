@@ -871,10 +871,12 @@ _T = {
     "all_global_won": ("The shared LightGBM model beat the single-series models for {n} series.",
                        "Il modello LightGBM condiviso ha battuto i modelli per singola serie in {n} serie."),
     "all_total_toggle": ("Add a Total row", "Aggiungi una riga Totale"),
-    "all_total_help": ("Forecasts the sum of all series as its own series. It's often more accurate than adding "
-                       "up the single forecasts, because ups and downs of single series cancel out.",
-                       "Prevede la somma di tutte le serie come una serie a sé. Spesso è più precisa della somma "
-                       "delle singole previsioni, perché gli alti e bassi delle singole serie si compensano."),
+    "all_total_help": ("Adds a Total row: all series added up. Its forecast is the sum of the series' own forecasts "
+                       "(bottom-up), so the numbers always add up; on the sample this was also more accurate than "
+                       "forecasting the Total on its own.",
+                       "Aggiunge una riga Totale: tutte le serie sommate. La sua previsione è la somma delle "
+                       "previsioni delle singole serie (bottom-up), così i numeri tornano sempre; sul campione è "
+                       "stata anche più precisa della previsione del Totale da solo."),
     "all_total_name": ("Total", "Totale"),
     "all_class": ("Class", "Classe"),
     "all_class_help": ("ABC-XYZ class: letter 1 = importance (A = biggest), letter 2 = how hard to forecast "

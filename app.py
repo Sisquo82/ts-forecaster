@@ -1418,7 +1418,9 @@ with tabs[3]:
     if len(targets) < 2:
         st.info(t("all_need_multiple"))
     else:
-        st.caption(t("all_intro", n=len(targets)))
+        c1, c2 = st.columns([5, 1], vertical_alignment="center")
+        c1.caption(t("all_intro", n=len(targets)))
+        guide_button("g_all_run", place=c2)  # decision 105
         c1, c2 = st.columns([1, 2])
         h_all = int(c1.number_input(t("f_horizon"), 1, 400, core.default_horizon(freq, len(y)),
                                     help=t("f_horizon_help"), key=f"hall_{k}_{freq}"))
@@ -1551,7 +1553,9 @@ with tabs[3]:
             # --- Portfolio KPIs [DFBP ch.11] ---
             kp = res_all["kpis"]
             if kp:
-                st.markdown(f"**{t('pf_title')}**")
+                c1, c2 = st.columns([5, 1], vertical_alignment="center")
+                c1.markdown(f"**{t('pf_title')}**")
+                guide_button("g_all_portfolio", place=c2)  # decision 105
                 c1, c2, c3, c4 = st.columns(4)
                 c1.metric(t("pf_error", w=t(f"pf_by_{kp['weighted_by']}")), pct(kp["error"], False),
                           help=t("pf_error_help"))

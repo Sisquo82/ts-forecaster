@@ -1845,4 +1845,158 @@ GUIDE = {
              "url": FPP + "07-regression.html#sec-useful-predictors", "status": "green", "checked": "2026-12-23"},
         ],
     },
+    # ================================================================================================
+    # Phase 4, batch 5: All series tab (decision 105)
+    # ================================================================================================
+    "g_all_run": {
+        "kind": "in_tool",
+        "title": ("Forecasting all series at once", "Prevedere tutte le serie insieme"),
+        "tldr": (
+            "One button forecasts every series, each with its own best model. One extra option trains a single "
+            "machine-learning model on all series together, kept only where it beats the series' own model.",
+            "Un pulsante prevede tutte le serie, ognuna con il suo modello migliore. Un'opzione in più allena un "
+            "unico modello di machine learning su tutte le serie insieme, tenuto solo dove batte il modello della "
+            "serie.",
+        ),
+        "what": (
+            "- **How far ahead?**: one horizon for all series.\n"
+            "- **Models to compare**: as in the Forecast tab; ARIMA is off by default because it's the slowest.\n"
+            "- **Also try one LightGBM model for all series**: a shared model that learns from every series.\n"
+            "- **Add a Total row**: all series added up (see its own guide).\n"
+            "- **▶️ Forecast all series**: runs everything, with a progress bar.\n"
+            "- **The table**: per series, the best model, error, bias, **Better than benchmark**, the next "
+            "period's forecast, the expected change and the **Class** (ABC-XYZ).\n\n"
+            "*Example: with 50 products, one click gives 50 tested forecasts and shows which product the shared "
+            "model improved.*",
+            "- **Quanto avanti?**: un unico orizzonte per tutte le serie.\n"
+            "- **Modelli da confrontare**: come nella scheda Previsione; ARIMA è spento di default perché è il più "
+            "lento.\n"
+            "- **Prova anche un modello LightGBM per tutte le serie**: un modello comune che impara da ogni "
+            "serie.\n"
+            "- **Aggiungi una riga Totale**: tutte le serie sommate (vedi la sua guida).\n"
+            "- **▶️ Prevedi tutte le serie**: fa girare tutto, con una barra di avanzamento.\n"
+            "- **La tabella**: per serie, il modello migliore, errore, distorsione, **Meglio del riferimento**, la "
+            "previsione del prossimo periodo, la variazione attesa e la **Classe** (ABC-XYZ).\n\n"
+            "*Esempio: con 50 prodotti, un clic dà 50 previsioni messe alla prova e mostra per quale prodotto il "
+            "modello comune ha fatto meglio.*",
+        ),
+        "how": (
+            "Each series goes through the same tests as in the Forecast tab: three hidden blocks, then the best "
+            "model by error + bias. The shared LightGBM learns shapes rather than sizes (each series divided by its "
+            "own recent level), so a big and a small shop can teach each other; it is scored on each series' own "
+            "test blocks and replaces that series' model only if it does better there.",
+            "Ogni serie passa per le stesse prove della scheda Previsione: tre blocchi nascosti, poi il modello "
+            "migliore per errore + distorsione. Il LightGBM comune impara forme invece che dimensioni (ogni serie "
+            "divisa per il suo livello recente), così un negozio grande e uno piccolo possono insegnarsi a vicenda; "
+            "viene valutato sui blocchi di prova di ciascuna serie e sostituisce il modello di quella serie solo se "
+            "lì fa meglio.",
+        ),
+        "why": (
+            "Planning many products one by one doesn't scale. A single run gives every series a tested forecast; "
+            "the shared model helps series with little history learn from similar ones.",
+            "Pianificare molti prodotti uno per uno non è sostenibile. Un'unica esecuzione dà a ogni serie una "
+            "previsione messa alla prova; il modello comune aiuta le serie con poca storia a imparare da quelle "
+            "simili.",
+        ),
+        "deep": (
+            "**Local vs global models.** A *local* model learns one series; a *global* model learns many at once. "
+            "Global machine-learning models often win when series share patterns (the same weekly rhythm, the same "
+            "promotions).\n\n"
+            "**Expected change** compares the next period's forecast with the same period last year when there is "
+            "enough history (fairer for seasonal data), otherwise with the most recent period.\n\n"
+            "**Speed.** Every series runs every model, three times each; with many series this takes a while.",
+            "**Modelli locali e globali.** Un modello *locale* impara una serie; uno *globale* ne impara molte "
+            "insieme. I modelli globali di machine learning spesso vincono quando le serie condividono andamenti "
+            "(lo stesso ritmo settimanale, le stesse promozioni).\n\n"
+            "**La variazione attesa** confronta la previsione del prossimo periodo con lo stesso periodo dell'anno "
+            "scorso quando c'è abbastanza storia (più equo per dati stagionali), altrimenti con il periodo più "
+            "recente.\n\n"
+            "**Velocità.** Ogni serie fa girare ogni modello, tre volte ciascuno; con molte serie richiede un po' "
+            "di tempo.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 5.10 Time series cross-validation", "Sezione 5.10 Time series cross-validation"),
+             "url": FPP + "05-toolbox.html#sec-tscv", "status": "green", "checked": "2026-12-23"},
+            {"book": "MMTSF", "where": ("Chapter 8, global machine-learning models", "Capitolo 8, modelli globali di machine learning"),
+             "url": None, "status": "yellow", "checked": None},
+            {"book": "DFBP", "where": ("Chapter 15, machine learning", "Capitolo 15, machine learning"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
+    "g_all_portfolio": {
+        "kind": "in_tool",
+        "title": ("Portfolio KPIs and the ABC-XYZ grid", "KPI di portafoglio e griglia ABC-XYZ"),
+        "tldr": (
+            "One accuracy figure for the whole portfolio, where big series count more, and a grid that sorts every "
+            "series by importance (A, B, C) and by how hard it is to forecast (X, Y, Z), so you know where to spend "
+            "your time.",
+            "Un unico dato di precisione per tutto il portafoglio, dove le serie grandi contano di più, e una "
+            "griglia che ordina ogni serie per importanza (A, B, C) e per difficoltà di previsione (X, Y, Z), così "
+            "sai dove investire il tuo tempo.",
+        ),
+        "what": (
+            "- **Your portfolio at a glance**: the **Portfolio error**, all series' test errors added up, divided by total actual sales; weighted by "
+            "value (units × price) when you chose a price column, otherwise by volume.\n"
+            "- **Better than benchmark** and **Forecast value** for the portfolio.\n"
+            "- **Where to focus: ABC-XYZ grid**: A = the series making up the first 60% of the forecast, B = up to 80%, C = the "
+            "rest; X = easy (a simple average misses by under 15%), Y = moderate, Z = hard (over 30%).\n"
+            "- **Expected change**: next period vs the same period last year, per series.\n"
+            "- **Forecasts**: every series on one chart, and a CSV download.\n\n"
+            "*Example: AZ series (important and hard) deserve a planner's attention; CX series (small and easy) can "
+            "be left to the app.*",
+            "- **Il tuo portafoglio in sintesi**: l'**Errore di portafoglio**, gli errori di prova di tutte le serie sommati, divisi per le vendite reali "
+            "totali; pesati per valore (pezzi × prezzo) se hai scelto una colonna prezzo, altrimenti per volume.\n"
+            "- **Meglio del riferimento** e **Valore previsto** per il portafoglio.\n"
+            "- **Dove concentrarsi: griglia ABC-XYZ**: A = le serie che fanno il primo 60% della previsione, B = fino all'80%, C = il "
+            "resto; X = facile (una semplice media sbaglia meno del 15%), Y = moderata, Z = difficile (oltre il 30%).\n"
+            "- **Variazione attesa**: prossimo periodo rispetto allo stesso periodo dell'anno scorso, per serie.\n"
+            "- **Previsioni**: tutte le serie in un grafico, e un download CSV.\n\n"
+            "*Esempio: le serie AZ (importanti e difficili) meritano l'attenzione di un pianificatore; le CX "
+            "(piccole e facili) si possono lasciare all'app.*",
+        ),
+        "how": (
+            "The portfolio error pools every series' test blocks: big series weigh more because their errors are "
+            "bigger in units (or in value). Importance (ABC) is taken from the *forecast* value, looking ahead, not "
+            "from past sales. Difficulty (XYZ) is taken from how wrong the simple benchmark was in the tests, not "
+            "from how much the series varies: a strongly seasonal series varies a lot but can be easy to forecast.",
+            "L'errore di portafoglio mette insieme i blocchi di prova di tutte le serie: le serie grandi pesano di "
+            "più perché i loro errori sono più grandi in unità (o in valore). L'importanza (ABC) viene dal valore "
+            "della *previsione*, guardando avanti, non dalle vendite passate. La difficoltà (XYZ) viene da quanto ha "
+            "sbagliato il riferimento semplice nelle prove, non da quanto varia la serie: una serie molto "
+            "stagionale varia molto ma può essere facile da prevedere.",
+        ),
+        "why": (
+            "Averaging the errors of a top product and a tiny one would treat them as equally important. Weighting "
+            "by volume or value, and sorting series into the grid, points the effort where mistakes cost the most.",
+            "Fare la media degli errori di un prodotto di punta e di uno minuscolo li tratterebbe come ugualmente "
+            "importanti. Pesare per volume o valore, e ordinare le serie nella griglia, indirizza lo sforzo dove gli "
+            "errori costano di più.",
+        ),
+        "deep": (
+            "**Value beats volume** when prices differ a lot: a 10% miss on an expensive item costs more than the "
+            "same miss on a cheap one.\n\n"
+            "**XYZ from forecastability, not variability.** Many tools use the coefficient of variation for XYZ; that "
+            "calls every seasonal series \"hard\". Using the benchmark error measures how hard the series really is "
+            "to forecast.\n\n"
+            "**Cut-offs** (60/80% and 15/30%) are common starting points, not laws; they are the same as in the "
+            "Data analysis.",
+            "**Il valore batte il volume** quando i prezzi sono molto diversi: un errore del 10% su un articolo "
+            "costoso costa più dello stesso errore su uno economico.\n\n"
+            "**XYZ dalla prevedibilità, non dalla variabilità.** Molti strumenti usano il coefficiente di "
+            "variazione per l'XYZ; così ogni serie stagionale risulta \"difficile\". Usare l'errore del riferimento "
+            "misura quanto la serie è davvero difficile da prevedere.\n\n"
+            "**Le soglie** (60/80% e 15/30%) sono punti di partenza comuni, non leggi; sono le stesse dell'Analisi "
+            "dei dati.",
+        ),
+        "sources": [
+            {"book": "DFBP", "where": ("Chapter 11, accuracy on a portfolio, value-weighted KPIs",
+                                       "Capitolo 11, precisione su un portafoglio, KPI pesati per valore"),
+             "url": None, "status": "yellow", "checked": None},
+            {"book": "DFBP", "where": ("Chapter 13, ABC-XYZ segmentation", "Capitolo 13, segmentazione ABC-XYZ"),
+             "url": None, "status": "yellow", "checked": None},
+            {"book": "FPP", "where": ("Section 5.8, part \"Scale-dependent errors\" (pooling errors across series)",
+                                      "Sezione 5.8, parte \"Scale-dependent errors\" (sommare errori tra serie)"),
+             "url": FPP + "05-toolbox.html#scale-dependent-errors", "status": "green", "checked": "2026-12-23"},
+        ],
+    },
 }

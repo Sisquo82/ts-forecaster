@@ -409,6 +409,11 @@ stays as the pilot (the outside reader hasn't answered yet; adjust in one pass i
     drivers, model to show, forecast chart, key numbers, table, Excel report). With the existing planner, expert
     scores, ETS and ARIMA entries, they cover the 19 Forecast items. Italian labels aligned (2).
 
+105. **Batch 5, All series tab: two guide entries** (`g_all_run`: settings, shared LightGBM, the series table;
+    `g_all_portfolio`: portfolio KPIs, ABC-XYZ grid, expected change, forecasts and CSV), with `g_all_total` covering
+    the 8 All series items. Also fixed a stale tooltip: "Add a Total row" still said the Total was forecast on its
+    own (out of date since decision 95). Labels aligned (EN 2, IT 4).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

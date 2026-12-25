@@ -1459,4 +1459,160 @@ GUIDE = {
              "url": None, "status": "yellow", "checked": None},
         ],
     },
+    # ================================================================================================
+    # Phase 4, batch 3: Anomalies (decision 103)
+    # ================================================================================================
+    "g_anom_spikes": {
+        "kind": "in_tool",
+        "title": ("Unusual spikes and drops", "Picchi e cali insoliti"),
+        "tldr": (
+            "Each point is compared with what it should have been, given the trend, the season and known events. "
+            "Points far off are flagged as anomalies: worth a look, they might be a data error, a stock-out or a "
+            "one-off event.",
+            "Ogni punto viene confrontato con quello che avrebbe dovuto essere, dati tendenza, stagionalità ed "
+            "eventi noti. I punti molto distanti vengono segnalati come anomalie: da verificare, potrebbero essere "
+            "un errore nei dati, un esaurito o un evento isolato.",
+        ),
+        "what": (
+            "- **Sensitivity**: low flags only big surprises, high flags more.\n"
+            "- **Anomalies found** and their share of all points.\n"
+            "- **The chart**: real values, expected values (dotted), red dots for anomalies (bigger = more unusual), "
+            "grey crosses for out-of-stock periods.\n"
+            "- **The table**: date, actual, expected, difference %, spike or drop, and the holiday if any.\n"
+            "- **Hourly data**: unusual hours close together are grouped into **events** (a heatwave afternoon, an "
+            "outage), one row each, counted in **Events found** and **Unusual hours**.\n\n"
+            "*Example: a day at 106 when about 423 was expected (−75%) is flagged as a drop: maybe the shop closed "
+            "early, or a delivery failed.*",
+            "- **Sensibilità**: bassa segnala solo grandi sorprese, alta segnala di più.\n"
+            "- **Anomalie trovate** e la loro quota sul totale.\n"
+            "- **Il grafico**: valori reali, valori attesi (tratteggiati), punti rossi per le anomalie (più grandi = "
+            "più insolite), croci grigie per i periodi esauriti.\n"
+            "- **La tabella**: data, reale, atteso, differenza %, picco o calo, e l'eventuale festività.\n"
+            "- **Dati orari**: le ore insolite vicine tra loro sono raggruppate in **eventi** (un pomeriggio di "
+            "caldo, un guasto), una riga ciascuno, contati in **Eventi trovati** e **Ore insolite**.\n\n"
+            "*Esempio: un giorno a 106 quando ci si aspettava circa 423 (−75%) viene segnalato come calo: forse il "
+            "negozio ha chiuso prima, o una consegna è saltata.*",
+        ),
+        "how": (
+            "The app works on a log scale when all values are positive, so percentage effects (a promotion = +25%) "
+            "become steady shifts. It removes the effect of known factors (promotions, holidays), then splits the "
+            "rest into trend, season and noise. The *expected* value is trend + season + factor effects. Each "
+            "point's distance from it is measured in \"typical deviations\", using a method that big outliers "
+            "can't distort. A point is flagged beyond 6 (low sensitivity), 4.5 (medium) or 3.5 (high).",
+            "L'app lavora in scala logaritmica quando tutti i valori sono positivi, così gli effetti in percentuale "
+            "(una promozione = +25%) diventano spostamenti costanti. Toglie l'effetto dei fattori noti (promozioni, "
+            "festività), poi divide il resto in tendenza, stagionalità e rumore. Il valore *atteso* è tendenza + "
+            "stagionalità + effetti dei fattori. La distanza di ogni punto viene misurata in \"deviazioni "
+            "tipiche\", con un metodo che i grandi valori anomali non possono falsare. Un punto viene segnalato "
+            "oltre 6 (sensibilità bassa), 4,5 (media) o 3,5 (alta).",
+        ),
+        "why": (
+            "Unusual points can be data errors to fix, missed demand to explain (stock-outs), or events worth "
+            "turning into a factor. Left alone, they also pull the models: one huge day teaches a model a "
+            "pattern that isn't there.",
+            "I punti insoliti possono essere errori da correggere, domanda persa da spiegare (esauriti) o eventi da "
+            "trasformare in un fattore. Lasciati lì, tirano anche i modelli: un giorno enorme insegna a un modello "
+            "un andamento che non esiste.",
+        ),
+        "deep": (
+            "**Don't just delete outliers.** Replacing an unusual value without asking why it happened is risky: "
+            "it may be a real event that will happen again. The Forecast tab lets you choose to have the models "
+            "ignore flagged points; it is off by default.\n\n"
+            "**Tuned for no false alarms.** The thresholds were set so that clean data gives no anomalies; on the "
+            "sample, exactly the two planted surprises are found.\n\n"
+            "**Hourly data** uses the weekly rhythm (24 × 7 hours), otherwise every quiet weekend morning would be "
+            "flagged as a drop.\n\n"
+            "**Select your factors.** If promotions or holidays aren't chosen in the sidebar, their peaks and dips "
+            "look surprising and get flagged.",
+            "**Non cancellare semplicemente i valori anomali.** Sostituire un valore insolito senza chiedersi "
+            "perché è successo è rischioso: potrebbe essere un evento reale che si ripeterà. La scheda Previsione "
+            "permette di far ignorare ai modelli i punti segnalati; è spento di default.\n\n"
+            "**Tarato per non dare falsi allarmi.** Le soglie sono state scelte in modo che dati puliti non diano "
+            "anomalie; sul campione vengono trovate esattamente le due sorprese inserite.\n\n"
+            "**I dati orari** usano il ritmo settimanale (24 × 7 ore), altrimenti ogni mattina tranquilla del fine "
+            "settimana verrebbe segnalata come calo.\n\n"
+            "**Seleziona i fattori.** Se promozioni o festività non sono scelte nella barra laterale, i loro picchi "
+            "e cali sembrano sorprendenti e vengono segnalati.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 13.7, part \"Outliers\"", "Sezione 13.7, parte \"Outliers\""),
+             "url": FPP + "13-practical.html#outliers", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 3.6 STL decomposition (robust to outliers)",
+                                      "Sezione 3.6 STL decomposition (robusta ai valori anomali)"),
+             "url": FPP + "03-decomposition.html#sec-stl", "status": "green", "checked": "2026-12-23"},
+            {"book": "MMTSF", "where": ("Chapter 6, drift and changepoint detection", "Capitolo 6, deriva e punti di cambiamento"),
+             "url": None, "status": "yellow", "checked": None},
+            {"book": "GENERAL", "where": ("The robust z-score (median absolute deviation) and its thresholds",
+                                          "Lo z-score robusto (deviazione assoluta mediana) e le sue soglie"),
+             "url": None, "status": "red", "checked": None},
+        ],
+    },
+    "g_anom_lasting": {
+        "kind": "in_tool",
+        "title": ("Lasting changes", "Cambiamenti duraturi"),
+        "tldr": (
+            "Not one odd day but a new normal: the series moved to a different level and stayed there, e.g. after a "
+            "competitor opened nearby. Seasonal swings are ruled out by comparing with the same time of the other "
+            "year.",
+            "Non un giorno strano ma una nuova normalità: la serie si è spostata su un altro livello e ci è "
+            "rimasta, per esempio dopo l'apertura di un concorrente vicino. Le oscillazioni stagionali vengono "
+            "escluse confrontando con lo stesso periodo dell'altro anno.",
+        ),
+        "what": (
+            "A line per change: when it happened, how big it was (%), and the typical level before and after. "
+            "The anomaly chart marks each change with a dashed red line. A change counts only if it is 10% or more "
+            "and the rest of the series stays on the new side.\n\n"
+            "*Example: the sample's Torino shop drops about 24% around 8 May 2024 and never comes back: a planted "
+            "competitor.*",
+            "Una riga per cambiamento: quando è successo, quanto è grande (%), e il livello tipico prima e dopo. Il "
+            "grafico delle anomalie segna ogni cambiamento con una linea rossa tratteggiata. Un cambiamento conta "
+            "solo se è del 10% o più e il resto della serie resta dalla nuova parte.\n\n"
+            "*Esempio: il negozio di Torino del campione cala di circa il 24% intorno all'8 maggio 2024 e non torna "
+            "più su: un concorrente inserito apposta.*",
+        ),
+        "how": (
+            "For every date, the typical level in the weeks after it (9 weeks on daily data) is compared with the "
+            "weeks before. A seasonal jump, like the Christmas rush, would look like a change too, so the same "
+            "comparison is made one year earlier and subtracted: seasonal jumps repeat every year and cancel out, "
+            "real changes don't. Promotions and holidays are removed first, so a run of promotions isn't mistaken "
+            "for a change.",
+            "Per ogni data, il livello tipico nelle settimane dopo (9 settimane sui dati giornalieri) viene "
+            "confrontato con quello delle settimane prima. Un salto stagionale, come la corsa di Natale, sembrerebbe "
+            "anch'esso un cambiamento, quindi lo stesso confronto viene fatto un anno prima e sottratto: i salti "
+            "stagionali si ripetono ogni anno e si annullano, i cambiamenti veri no. Promozioni e festività vengono "
+            "tolte prima, così una serie di promozioni non viene scambiata per un cambiamento.",
+        ),
+        "why": (
+            "A lasting change makes old history misleading: a model that averages over the old, higher level will "
+            "over-forecast. Knowing when it happened tells you how much history still reflects today, and prompts "
+            "the question \"what changed?\".",
+            "Un cambiamento duraturo rende ingannevole la storia vecchia: un modello che fa la media anche sul "
+            "vecchio livello più alto prevederà troppo. Sapere quando è successo dice quanta storia riflette ancora "
+            "l'oggi, e porta alla domanda \"cosa è cambiato?\".",
+        ),
+        "deep": (
+            "**Shifts in models.** In a regression, a lasting change can be modelled with a before/after (0/1) "
+            "column, an *intervention variable*. The app tried feeding detected changes to its models: it didn't "
+            "improve the tested accuracy, so it isn't done.\n\n"
+            "**Known limits.** Near the start of a series, the check compares with the year *after* instead, so a "
+            "real change can also show a mirror-image \"change\" a year earlier (a fix is planned). The % shown is "
+            "the raw jump, seasonal movement included, so it can differ from the true size of the change.\n\n"
+            "**Not on hourly data**: weather spells of a few days look like changes in level there.",
+            "**Cambiamenti nei modelli.** In una regressione, un cambiamento duraturo si può rappresentare con una "
+            "colonna prima/dopo (0/1), una *variabile di intervento*. L'app ha provato a dare ai modelli i "
+            "cambiamenti trovati: la precisione nelle prove non è migliorata, quindi non lo fa.\n\n"
+            "**Limiti noti.** Vicino all'inizio di una serie, il controllo confronta invece con l'anno *dopo*, "
+            "quindi un cambiamento vero può mostrare anche un \"cambiamento\" speculare un anno prima (una "
+            "correzione è prevista). La % mostrata è il salto grezzo, movimento stagionale compreso, quindi può "
+            "differire dalla vera ampiezza del cambiamento.\n\n"
+            "**Non sui dati orari**: lì periodi di meteo particolare di qualche giorno sembrano cambi di livello.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 7.4, part \"Intervention variables\" (level shifts)",
+                                      "Sezione 7.4, parte \"Intervention variables\" (cambi di livello)"),
+             "url": FPP + "07-regression.html#intervention-variables", "status": "green", "checked": "2026-12-23"},
+            {"book": "MMTSF", "where": ("Chapter 6, drift and changepoint detection", "Capitolo 6, deriva e punti di cambiamento"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
 }

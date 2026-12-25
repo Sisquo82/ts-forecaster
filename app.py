@@ -1056,7 +1056,9 @@ def fdatetime(d):
 
 
 with tabs[1]:
-    st.subheader(t("a_title"))
+    c1, c2 = st.columns([5, 1], vertical_alignment="center")
+    c1.subheader(t("a_title"))
+    guide_button("g_anom_spikes", place=c2)  # decision 103
     st.caption(t("a_intro"))
     sens = stable("select_slider", st, t("a_sensitivity"), ["low", "medium", "high"], "sensitivity",
                   default="medium", format_func=lambda s: t(f"sens_{s}"))
@@ -1112,7 +1114,9 @@ with tabs[1]:
         st.caption(t("a_table_caption"))
 
     # --- Lasting changes (a new normal, not a one-off) [MMTSF ch.6.4] ---
-    st.subheader(t("sh_title"))
+    c1, c2 = st.columns([5, 1], vertical_alignment="center")
+    c1.subheader(t("sh_title"))
+    guide_button("g_anom_lasting", place=c2)  # decision 103
     if shifts:
         for s in shifts:
             st.markdown(f"🔶 {shift_text(s)}")

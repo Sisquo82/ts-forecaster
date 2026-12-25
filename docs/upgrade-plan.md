@@ -399,6 +399,11 @@ stays as the pilot (the outside reader hasn't answered yet; adjust in one pass i
     demand classification (not found in the books checked; new `GENERAL` entry in `BOOKS`). Labels checked against
     the screen (EN 1 and IT 4 fixed). Also fixed a stale caption from Phase 1: the Pareto line is teal, not orange.
 
+103. **Batch 3, Anomalies: two guide entries** (`g_anom_spikes` for unusual points incl. sensitivity, counts, hourly
+    events, chart, table and holiday column; `g_anom_lasting` for lasting changes), covering the 7 Anomalies items.
+    Known limits stated to the reader: the "mirror" change near the start of a series, the raw % jump. Second red
+    source: the robust z-score thresholds (6 / 4.5 / 3.5) are tuned in-house, not from a book.
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

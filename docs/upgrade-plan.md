@@ -332,7 +332,7 @@ your columns and holidays), future factor values from the file.
 91. **Found, NOT fixed (rule 3): Regression's yearly shape has the same test/forecast mismatch.** It switches on at
     2 years of history (`m_regression`: `len(y) >= 2 * 365`). With exactly 2 years (the sample), the rolling tests
     run WITHOUT it (less history before each test block) but the final forecast WITH it, so the Regression shown is
-    not the one that was tested. Fix candidate: the same 1-year threshold. Waiting for a decision.
+    not the one that was tested. Fix candidate: the same 1-year threshold. **Fixed by decision 93.**
 92. **Theory only**: stochastic vs deterministic trends (10.4), non-linear factor effects (10.3; LightGBM can learn
     them). Lagged predictors (10.6) stay a candidate under decision 82. Weekly data (yearly season ≈ 52) could get
     the same waves: candidate, not tested.

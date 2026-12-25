@@ -736,7 +736,9 @@ with tabs[0]:
     stl = c_decompose(y, m)
 
     # --- Findings ---
-    st.subheader(t("an_findings"))
+    c1, c2 = st.columns([5, 1], vertical_alignment="center")
+    c1.subheader(t("an_findings"))
+    guide_button("g_an_findings", place=c2)
     findings = build_findings(A, stl, quality)
     st.markdown("\n".join(f"- {f}" for f in findings))
 
@@ -744,6 +746,7 @@ with tabs[0]:
     worst = "bad" if any(c["level"] == "bad" for c in quality) else \
         "warn" if any(c["level"] == "warn" for c in quality) else "ok"
     with st.expander(f"{LIGHT[worst]} {t('an_quality')}", expanded=worst != "ok"):
+        guide_button("g_an_quality")  # one guide entry per section (decision 102)
         for c in quality:
             st.markdown(f"{LIGHT[c['level']]} **{t('qc_' + c['check'])}**: {quality_text(c)}")
         st.caption(t("an_quality_caption"))
@@ -754,6 +757,7 @@ with tabs[0]:
 
     # --- 2. Overview ---
     with st.expander(f"📊 {t('an_overview')}", expanded=True):
+        guide_button("g_an_overview")  # one guide entry per section (decision 102)
         # The overview always shows the FULL history, even when a recent window is used for analysis
         c = st.columns(5)
         c[0].metric(t("k_points"), count(len(y_all)))
@@ -820,6 +824,7 @@ with tabs[0]:
 
     # --- 3. Patterns ---
     with st.expander(f"🔍 {t('an_patterns')}", expanded=False):
+        guide_button("g_an_patterns")  # one guide entry per section (decision 102)
         if stl is None:
             st.info(t("p_need_seasons", n=2 * m + 1, m=m))
         else:
@@ -882,6 +887,7 @@ with tabs[0]:
 
     # --- 4. Forecastability [DFBP ch.10, MMTSF ch.2] ---
     with st.expander(f"🎯 {t('an_forecastability')}", expanded=False):
+        guide_button("g_an_forecastability")  # one guide entry per section (decision 102)
         bm, dc = A["benchmark"], A["demand"]
         c1, c2, c3 = st.columns(3)
         c1.metric(t("dc_title"), t(f"dc_{dc['cls']}"), help=t("dc_help"))
@@ -897,6 +903,7 @@ with tabs[0]:
 
     # --- 5. Drivers [MMTSF ch.7, DFBP ch.15] ---
     with st.expander(f"🧲 {t('an_drivers')}", expanded=False):
+        guide_button("g_an_drivers")  # one guide entry per section (decision 102)
         if not A["drivers"]:
             st.info(t("dr_none"))
         else:
@@ -921,6 +928,7 @@ with tabs[0]:
     # --- 6. All series ---
     if len(targets) > 1:
         with st.expander(f"🗂️ {t('an_all', n=len(targets))}", expanded=False):
+            guide_button("g_an_all")  # one guide entry per section (decision 102)
             run_all = len(targets) <= 15 or st.toggle(t("an_all_toggle", n=len(targets)), False)
             if run_all:
                 rows, series = [], {}

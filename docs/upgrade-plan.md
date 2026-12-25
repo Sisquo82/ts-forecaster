@@ -391,6 +391,14 @@ stays as the pilot (the outside reader hasn't answered yet; adjust in one pass i
     sidebar items of the Phase 0 inventory without crowding the sidebar. Buttons are icon-only ("📖", "Guide" on hover)
     because the sidebar is narrow. Italian wording checked against the on-screen labels (3 mismatches fixed).
 
+102. **Batch 2, Data analysis: one guide entry per section** (`g_an_findings`, `g_an_quality`, `g_an_overview`,
+    `g_an_patterns`, `g_an_forecastability`, `g_an_drivers`, `g_an_all`), next to the existing ACF and series-map
+    entries; together they cover the 24 Data analysis items of the inventory. Writes the Phase 4 to-dos from chapters
+    2-4 into the entries (subseries plots, 2×12 average, seasonally adjusted, additive vs multiplicative, season
+    switch, spectral entropy, correlation ≠ causation, straight-line correlation). First red source: the ADI-CV²
+    demand classification (not found in the books checked; new `GENERAL` entry in `BOOKS`). Labels checked against
+    the screen (EN 1 and IT 4 fixed). Also fixed a stale caption from Phase 1: the Pareto line is teal, not orange.
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

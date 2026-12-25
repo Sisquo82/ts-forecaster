@@ -455,9 +455,9 @@ _T = {
     "ser_pareto": ("Share of the total", "Quota sul totale"),
     "ser_share": ("Share", "Quota"),
     "ser_cum": ("Cumulative share", "Quota cumulata"),
-    "ser_pareto_caption": ("Series sorted by size. The orange line shows how few series make most of the total: "
+    "ser_pareto_caption": ("Series sorted by size. The teal line shows how few series make most of the total: "
                            "that's where accuracy matters most.",
-                           "Serie ordinate per dimensione. La linea arancione mostra quante poche serie fanno la "
+                           "Serie ordinate per dimensione. La linea verde acqua mostra quante poche serie fanno la "
                            "maggior parte del totale: lì la precisione conta di più."),
     "ser_map": ("Series map: trend and seasonality", "Mappa delle serie: tendenza e stagionalità"),
     "ser_map_caption": ("One dot per series. Top: a strong yearly or weekly rhythm. Right: a clear long-term rise or "

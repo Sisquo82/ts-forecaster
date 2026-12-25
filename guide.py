@@ -33,6 +33,7 @@ BOOKS = {
            "Mergenthaler, Olivares)",
     "DFBP": "Demand Forecasting Best Practices (Nicolas Vandeput, Manning, 2023)",
     "MMTSF": "Mastering Modern Time Series Forecasting (Valery Manokhin, 2025)",
+    "GENERAL": "General knowledge (not found in the books checked so far)",  # for red sources
 }
 
 GUIDE = {
@@ -944,6 +945,517 @@ GUIDE = {
             {"book": "FPP", "where": ("Section 13.7, part \"Missing values\"", "Sezione 13.7, parte \"Missing values\""),
              "url": FPP + "13-practical.html#missing-values", "status": "green", "checked": "2026-12-24"},
             {"book": "DFBP", "where": ("Chapter 5, choosing the aggregation level", "Capitolo 5, scegliere il livello di aggregazione"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
+    # ================================================================================================
+    # Phase 4, batch 2: Data analysis (one entry per section, decision 102)
+    # ================================================================================================
+    "g_an_findings": {
+        "kind": "in_tool",
+        "title": ("Key findings", "Risultati principali"),
+        "tldr": (
+            "The most important facts about your series in a few lines: is it growing, what is its rhythm, how "
+            "hard is it to forecast, what moves it, and is the data clean.",
+            "I fatti più importanti sulla tua serie in poche righe: cresce o cala, qual è il suo ritmo, quanto è "
+            "difficile da prevedere, cosa la muove, e se i dati sono puliti.",
+        ),
+        "what": (
+            "A short list written for a busy reader, each line backed by a section further down:\n"
+            "- **Growth**: the last 12 months vs the 12 before (or the trend per year with less history).\n"
+            "- **Rhythm**: the main repeating pattern, its strength, and its highest and lowest points.\n"
+            "- **Forecastability**: how wrong a simple average would be, and the demand type.\n"
+            "- **Events and factors**: how much promotions or holidays move the numbers.\n"
+            "- **Lasting changes** and **data check**.\n\n"
+            "*Example: \"highest on Saturday (+31% vs trend), lowest on Monday (−15%)\" tells a manager where to "
+            "put staff.*",
+            "Un breve elenco scritto per chi ha poco tempo, ogni riga sostenuta da una sezione più in basso:\n"
+            "- **Crescita**: gli ultimi 12 mesi rispetto ai 12 precedenti (o la tendenza annua con meno storia).\n"
+            "- **Ritmo**: l'andamento ricorrente principale, la sua forza, i punti più alti e più bassi.\n"
+            "- **Prevedibilità**: quanto sbaglierebbe una semplice media, e il tipo di domanda.\n"
+            "- **Eventi e fattori**: quanto promozioni o festività muovono i numeri.\n"
+            "- **Cambiamenti duraturi** e **controllo dei dati**.\n\n"
+            "*Esempio: \"punto più alto sabato (+31% sulla tendenza), più basso lunedì (−15%)\" dice a un "
+            "responsabile dove mettere il personale.*",
+        ),
+        "how": (
+            "Each line is a summary of a calculation shown in detail below: growth from the totals of two "
+            "12-month periods, the rhythm from the seasonal part of the trend/season/noise split, forecastability "
+            "from testing a simple moving average on the recent past, event effects from comparing event periods "
+            "with similar ordinary ones.",
+            "Ogni riga riassume un calcolo mostrato in dettaglio più sotto: la crescita dai totali di due periodi "
+            "di 12 mesi, il ritmo dalla parte stagionale della scomposizione tendenza/stagionalità/rumore, la "
+            "prevedibilità dal mettere alla prova una semplice media mobile sul passato recente, l'effetto degli "
+            "eventi dal confronto tra periodi con eventi e periodi normali simili.",
+        ),
+        "why": (
+            "Looking at the data before forecasting is the first rule of good forecasting. These lines give the "
+            "big picture in seconds, so you know what to expect from the models.",
+            "Guardare i dati prima di prevedere è la prima regola di una buona previsione. Queste righe danno il "
+            "quadro generale in pochi secondi, così sai cosa aspettarti dai modelli.",
+        ),
+        "deep": (
+            "**Trend, season, cycle.** A *trend* is a long-term rise or fall; a *seasonal* pattern repeats with a "
+            "fixed length (week, year); a *cycle* rises and falls without a fixed length (the business cycle). The "
+            "findings talk about trend and seasons; cycles need many years of data.\n\n"
+            "**Numbers vs trend.** \"+31% vs trend\" means that day is typically 31% above the series' underlying "
+            "level at that time, not 31% above the yearly average.",
+            "**Tendenza, stagionalità, ciclo.** Una *tendenza* è una crescita o un calo di lungo periodo; un "
+            "andamento *stagionale* si ripete con una durata fissa (settimana, anno); un *ciclo* sale e scende senza "
+            "una durata fissa (il ciclo economico). I risultati parlano di tendenza e stagionalità; i cicli "
+            "richiedono molti anni di dati.\n\n"
+            "**Numeri rispetto alla tendenza.** \"+31% sulla tendenza\" vuol dire che quel giorno è tipicamente il "
+            "31% sopra il livello di fondo della serie in quel momento, non il 31% sopra la media dell'anno.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 2.3 Time series patterns", "Sezione 2.3 Time series patterns"),
+             "url": FPP + "02-graphics.html#sec-tspatterns", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 4.3 STL features (strength, peak and trough)",
+                                      "Sezione 4.3 STL features (forza, picco e minimo)"),
+             "url": FPP + "04-features.html#sec-stlfeatures", "status": "green", "checked": "2026-12-23"},
+        ],
+    },
+    "g_an_quality": {
+        "kind": "in_tool",
+        "title": ("Data quality", "Qualità dei dati"),
+        "tldr": (
+            "Six quick checks with traffic lights: gaps, unreadable dates, repeated dates, odd values, runs of zeros "
+            "and length of history. Green is fine, yellow is worth a look, red should be fixed before trusting a "
+            "forecast.",
+            "Sei controlli rapidi con semaforo: buchi, date illeggibili, date ripetute, valori strani, sequenze di "
+            "zeri e lunghezza dello storico. Verde va bene, giallo merita uno sguardo, rosso va sistemato prima di "
+            "fidarsi di una previsione.",
+        ),
+        "what": (
+            "- **Gaps**: dates with no data, and how they were filled.\n"
+            "- **Dates**: rows whose date couldn't be read (skipped).\n"
+            "- **Duplicates**: dates appearing more than once (combined).\n"
+            "- **Values**: text instead of numbers, or negative values.\n"
+            "- **Zeros**: long runs of zero, which may be stock-outs or closures.\n"
+            "- **History**: enough years to learn the seasons?\n"
+            "- **Out of stock**: how many periods had their demand estimated.\n"
+            "You can also look at the cleaned data and download it as CSV.\n\n"
+            "*Example: 14 zero days in a row in August may be a summer closure, not a lack of demand.*",
+            "- **Buchi**: date senza dati, e come sono state riempite.\n"
+            "- **Date**: righe la cui data non si è potuta leggere (saltate).\n"
+            "- **Duplicati**: date che compaiono più volte (combinate).\n"
+            "- **Valori**: testo al posto dei numeri, o valori negativi.\n"
+            "- **Zeri**: lunghe sequenze di zeri, che possono essere esauriti o chiusure.\n"
+            "- **Storico**: abbastanza anni per imparare le stagionalità?\n"
+            "- **Esaurito**: quanti periodi hanno avuto la domanda stimata.\n"
+            "Puoi anche guardare i dati puliti e scaricarli in CSV.\n\n"
+            "*Esempio: 14 giorni di fila a zero in agosto possono essere una chiusura estiva, non mancanza di "
+            "domanda.*",
+        ),
+        "how": (
+            "Each check counts the problem in the prepared series (after grouping into the chosen periods) and "
+            "colours it: green when there is nothing to report, yellow when it is worth a look, red when it would "
+            "seriously mislead the models (for example less than two full seasons of history).",
+            "Ogni controllo conta il problema nella serie preparata (dopo il raggruppamento nei periodi scelti) e "
+            "lo colora: verde quando non c'è nulla da segnalare, giallo quando merita uno sguardo, rosso quando "
+            "ingannerebbe seriamente i modelli (per esempio meno di due stagioni intere di storia).",
+        ),
+        "why": (
+            "Every model learns from the data as it is: a gap filled badly, a run of zeros from a closure or a "
+            "duplicated day becomes a pattern the model tries to repeat. Checking first is cheaper than "
+            "explaining a strange forecast later.",
+            "Ogni modello impara dai dati così come sono: un buco riempito male, una sequenza di zeri per una "
+            "chiusura o un giorno duplicato diventano un andamento che il modello cerca di ripetere. Controllare "
+            "prima costa meno che spiegare dopo una previsione strana.",
+        ),
+        "deep": (
+            "**Missing values can bias forecasts.** If a shop is closed on holidays and the day after is busier, "
+            "simply filling the gap hides that effect; the holiday factor helps the models learn it.\n\n"
+            "**Zero is not always \"no demand\".** A long run of zeros often means nothing could be sold (out of "
+            "stock, closed). Marking it with an out-of-stock column lets the app estimate the real demand.\n\n"
+            "**Outliers.** Unusual single values are handled in the Anomalies tab, where you can choose to let the "
+            "models ignore them.",
+            "**I valori mancanti possono distorcere le previsioni.** Se un negozio è chiuso nei festivi e il giorno "
+            "dopo è più pieno, riempire semplicemente il buco nasconde l'effetto; il fattore festività aiuta i "
+            "modelli a impararlo.\n\n"
+            "**Zero non vuol dire sempre \"nessuna domanda\".** Una lunga sequenza di zeri spesso significa che non "
+            "si poteva vendere (esaurito, chiuso). Segnarla con una colonna di esaurito permette all'app di stimare "
+            "la domanda reale.\n\n"
+            "**Valori anomali.** I singoli valori insoliti si gestiscono nella scheda Anomalie, dove puoi scegliere "
+            "di farli ignorare ai modelli.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 13.7 Dealing with outliers and missing values",
+                                      "Sezione 13.7 Dealing with outliers and missing values"),
+             "url": FPP + "13-practical.html#sec-missing-outliers", "status": "green", "checked": "2026-12-24"},
+            {"book": "DFBP", "where": ("Chapter 3, unconstrained demand vs sales (zeros and stock-outs)",
+                                       "Capitolo 3, domanda non vincolata e vendite (zeri ed esauriti)"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
+    "g_an_overview": {
+        "kind": "in_tool",
+        "title": ("Overview: five ways to look at the series", "Panoramica: cinque modi di guardare la serie"),
+        "tldr": (
+            "Key numbers, then five views of the same data: over time, year over year, as a calendar, as a "
+            "distribution, and as growth. Each view makes a different pattern easy to spot.",
+            "Numeri chiave, poi cinque viste degli stessi dati: nel tempo, anno su anno, come calendario, come "
+            "distribuzione e come crescita. Ogni vista rende facile notare un andamento diverso.",
+        ),
+        "what": (
+            "- **Numbers**: data points, average, lowest, highest, growth.\n"
+            "- **Over time**: the series as a line, with an optional moving average to see the direction.\n"
+            "- **Year over year**: each year as its own line on the same Jan–Dec axis.\n"
+            "- **Calendar**: one square per day, darker = higher.\n"
+            "- **Distribution**: how often each value occurs, and the spread by weekday or month.\n"
+            "- **Growth**: the rolling 12-month total vs the same 12 months a year earlier.\n\n"
+            "*Example: in the calendar, a pale column every Monday and pale squares at Christmas show the weekly "
+            "rhythm and the holidays at a glance.*",
+            "- **Numeri**: punti dati, media, minimo, massimo, crescita.\n"
+            "- **Nel tempo**: la serie come linea, con una media mobile facoltativa per vedere la direzione.\n"
+            "- **Anno su anno**: ogni anno come linea a sé sullo stesso asse gen–dic.\n"
+            "- **Calendario**: un quadratino per giorno, più scuro = più alto.\n"
+            "- **Distribuzione**: quanto spesso compare ogni valore, e la dispersione per giorno o mese.\n"
+            "- **Crescita**: il totale mobile di 12 mesi rispetto agli stessi 12 mesi dell'anno prima.\n\n"
+            "*Esempio: nel calendario, una colonna chiara ogni lunedì e quadratini chiari a Natale mostrano a colpo "
+            "d'occhio il ritmo settimanale e le festività.*",
+        ),
+        "how": (
+            "The moving average replaces each point with the average of the points around it (centred), so short "
+            "wiggles cancel out. Year over year puts every year on the same calendar axis (smoothed over 7 days on "
+            "daily data). The distribution boxes show the middle half of the values, with dots for unusual ones. "
+            "Growth compares rolling 12-month totals, which removes the season from the comparison.",
+            "La media mobile sostituisce ogni punto con la media dei punti intorno (centrata), così le piccole "
+            "oscillazioni si annullano. Anno su anno mette ogni anno sullo stesso asse di calendario (lisciato su 7 "
+            "giorni sui dati giornalieri). I box della distribuzione mostrano la metà centrale dei valori, con punti "
+            "per quelli insoliti. La crescita confronta totali mobili di 12 mesi, il che toglie la stagionalità dal "
+            "confronto.",
+        ),
+        "why": (
+            "No single chart shows everything: the line shows direction, year over year shows whether the season "
+            "is changing, the calendar shows rhythms and closures, the distribution shows how wide the swings are.",
+            "Nessun grafico mostra tutto: la linea mostra la direzione, anno su anno mostra se la stagionalità sta "
+            "cambiando, il calendario mostra ritmi e chiusure, la distribuzione mostra quanto sono ampie le "
+            "oscillazioni.",
+        ),
+        "deep": (
+            "**Moving-average window.** A window equal to the season length (7 on daily data) cancels the seasonal "
+            "wiggle. For an even season such as 12 months, the book uses a \"2×12\" average to stay exactly centred; "
+            "the app's simple 12-step average is very slightly off-centre.\n\n"
+            "**Seasonal plots.** Year over year is the book's *seasonal plot*. A close relative, the *subseries "
+            "plot* (one mini chart per month across the years), shows whether a single month is changing over "
+            "time; the app doesn't draw it.\n\n"
+            "**Five-number summary.** Each box is drawn from the minimum, quartiles and maximum: half the values "
+            "sit inside the box.",
+            "**Finestra della media mobile.** Una finestra pari alla durata della stagione (7 sui dati "
+            "giornalieri) annulla l'oscillazione stagionale. Per una stagione pari, come 12 mesi, il libro usa una "
+            "media \"2×12\" per restare esattamente centrata; la semplice media a 12 passi dell'app è leggermente "
+            "fuori centro.\n\n"
+            "**Grafici stagionali.** Anno su anno è il *seasonal plot* del libro. Un parente stretto, il *subseries "
+            "plot* (un mini grafico per ogni mese attraverso gli anni), mostra se un singolo mese sta cambiando nel "
+            "tempo; l'app non lo disegna.\n\n"
+            "**Riepilogo a cinque numeri.** Ogni box nasce da minimo, quartili e massimo: metà dei valori sta "
+            "dentro il box.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 2.2 Time plots", "Sezione 2.2 Time plots"),
+             "url": FPP + "02-graphics.html#time-plots", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Sections 2.4 and 2.5 Seasonal and subseries plots",
+                                      "Sezioni 2.4 e 2.5 Seasonal e subseries plots"),
+             "url": FPP + "02-graphics.html#seasonal-plots", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 3.3 Moving averages", "Sezione 3.3 Moving averages"),
+             "url": FPP + "03-decomposition.html#sec-moving-averages", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 4.1 Some simple statistics (five-number summary)",
+                                      "Sezione 4.1 Some simple statistics (riepilogo a cinque numeri)"),
+             "url": FPP + "04-features.html#some-simple-statistics", "status": "green", "checked": "2026-12-23"},
+        ],
+    },
+    "g_an_patterns": {
+        "kind": "in_tool",
+        "title": ("Patterns: trend and seasonality", "Andamenti: tendenza e stagionalità"),
+        "tldr": (
+            "The series split into three layers: the long-term trend, the repeating season, and the leftover "
+            "noise. Two scores from 0 to 1 say how strong the trend and the season are.",
+            "La serie divisa in tre strati: la tendenza di lungo periodo, la stagionalità che si ripete e il rumore "
+            "che resta. Due punteggi da 0 a 1 dicono quanto sono forti tendenza e stagionalità.",
+        ),
+        "what": (
+            "- **Trend strength, Seasonality strength**: 0 = no pattern, 1 = a perfectly clean one; above about "
+            "0.6 is worth modelling.\n"
+            "- **Repeating seasons found**: e.g. weekly and yearly.\n"
+            "- **Average seasonal pattern**: how far above or below the trend each weekday (or month, hour) "
+            "typically is.\n"
+            "- **Trend, seasonality and noise**: four stacked charts, the data and its three layers.\n"
+            "- **Show technical details**: a stationarity test and the autocorrelation charts (with their own guide).\n\n"
+            "*Example: a seasonal pattern of +30% on Saturday and −15% on Monday means a Saturday sells about half "
+            "as much again as a Monday.*",
+            "- **Forza della tendenza, Forza della stagionalità**: 0 = nessun andamento, 1 = uno perfettamente "
+            "pulito; sopra circa 0,6 vale la pena modellarlo.\n"
+            "- **Stagionalità ricorrenti trovate**: es. settimanale e annuale.\n"
+            "- **Schema stagionale medio**: quanto sopra o sotto la tendenza è tipicamente ogni giorno della "
+            "settimana (o mese, ora).\n"
+            "- **Tendenza, stagionalità e rumore**: quattro grafici impilati, i dati e i loro tre strati.\n"
+            "- **Mostra dettagli tecnici**: un test di stazionarietà e i grafici di autocorrelazione (con la loro guida).\n\n"
+            "*Esempio: uno schema stagionale di +30% il sabato e −15% il lunedì vuol dire che un sabato vende circa "
+            "una volta e mezza un lunedì.*",
+        ),
+        "how": (
+            "The app uses STL, a robust method that splits the series into trend + season + noise, adding up "
+            "(*additive*), and lets the season change slowly over time. The strength scores compare how much the "
+            "noise moves with how much each pattern moves. The seasons are found by checking which repeat lengths "
+            "really show up in the data.",
+            "L'app usa STL, un metodo robusto che divide la serie in tendenza + stagionalità + rumore, che si "
+            "sommano (*additivo*), e permette alla stagionalità di cambiare lentamente nel tempo. I punteggi di "
+            "forza confrontano quanto si muove il rumore con quanto si muove ciascun andamento. Le stagionalità si "
+            "trovano controllando quali durate di ripetizione compaiono davvero nei dati.",
+        ),
+        "why": (
+            "Knowing how much of the series is trend, season and noise tells you how forecastable it is and which "
+            "models make sense: strong seasons call for seasonal models, mostly noise means simple averages are "
+            "hard to beat.",
+            "Sapere quanto della serie è tendenza, stagionalità e rumore dice quanto è prevedibile e quali modelli "
+            "hanno senso: stagionalità forti chiedono modelli stagionali, soprattutto rumore vuol dire che le medie "
+            "semplici sono difficili da battere.",
+        ),
+        "deep": (
+            "**Additive or multiplicative.** In an additive split the season has the same size in euros whatever the "
+            "level; in a multiplicative one it grows with the level (a % effect). The chart is additive; the "
+            "anomaly check works on logged data, the multiplicative route, when all values are positive.\n\n"
+            "**Seasonally adjusted data** = the data minus its season. It answers \"real growth, or just the "
+            "time of year?\"; the trend panel is its smoothed version.\n\n"
+            "**Which season?** The pattern follows the season length in the sidebar: change it (e.g. 7 to 365 on "
+            "daily data) to see the other rhythm.\n\n"
+            "**Stationarity.** A series whose behaviour doesn't depend on when you look is *stationary*; a trend or "
+            "a season makes it non-stationary. The test shown only checks for a wandering level.",
+            "**Additivo o moltiplicativo.** In una scomposizione additiva la stagionalità ha la stessa ampiezza in "
+            "euro qualunque sia il livello; in una moltiplicativa cresce con il livello (un effetto in %). Il "
+            "grafico è additivo; il controllo delle anomalie lavora sui dati in logaritmo, la via moltiplicativa, "
+            "quando tutti i valori sono positivi.\n\n"
+            "**Dati destagionalizzati** = i dati meno la loro stagionalità. Rispondono a \"crescita vera, o solo il "
+            "periodo dell'anno?\"; il grafico della tendenza ne è la versione lisciata.\n\n"
+            "**Quale stagionalità?** Lo schema segue la lunghezza della stagionalità nella barra laterale: cambiala "
+            "(es. da 7 a 365 sui dati giornalieri) per vedere l'altro ritmo.\n\n"
+            "**Stazionarietà.** Una serie il cui comportamento non dipende da quando la si guarda è *stazionaria*; "
+            "una tendenza o una stagionalità la rendono non stazionaria. Il test mostrato controlla solo se il "
+            "livello vaga.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 3.2 Time series components (additive, multiplicative, seasonally adjusted)",
+                                      "Sezione 3.2 Time series components (additiva, moltiplicativa, destagionalizzata)"),
+             "url": FPP + "03-decomposition.html#sec-components", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 3.6 STL decomposition", "Sezione 3.6 STL decomposition"),
+             "url": FPP + "03-decomposition.html#sec-stl", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 4.3 STL features (the strength scores)", "Sezione 4.3 STL features (i punteggi di forza)"),
+             "url": FPP + "04-features.html#sec-stlfeatures", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 9.1 Stationarity and differencing", "Sezione 9.1 Stationarity and differencing"),
+             "url": FPP + "09-arima.html#sec-stationarity", "status": "green", "checked": "2026-12-24"},
+        ],
+    },
+    "g_an_forecastability": {
+        "kind": "in_tool",
+        "title": ("Forecastability: how predictable is it?", "Prevedibilità: quanto è prevedibile?"),
+        "tldr": (
+            "How wrong a simple average would have been on the recent past: the lower, the easier the series. It "
+            "is also the bar every model must beat. The demand type tells you whether sales are regular or "
+            "patchy.",
+            "Quanto avrebbe sbagliato una semplice media sul passato recente: più basso, più facile la serie. È "
+            "anche la soglia che ogni modello deve superare. Il tipo di domanda dice se le vendite sono regolari o "
+            "a singhiozzo.",
+        ),
+        "what": (
+            "- **Error of a simple average**: total miss ÷ total actual, when a moving average forecast the recent "
+            "past.\n"
+            "- **…too high (+) or too low (−)**: whether that average leaned one way.\n"
+            "- **Demand type**: smooth, erratic, intermittent (many zero periods) or lumpy (many zeros and very "
+            "different sizes).\n\n"
+            "*Example: 15% means a lazy forecast already gets within about 15% of reality; a model scoring 6% is a "
+            "real improvement.*",
+            "- **Errore di una media semplice**: errore totale ÷ totale reale, quando una media mobile ha previsto "
+            "il passato recente.\n"
+            "- **…troppo alta (+) o bassa (−)**: se quella media tendeva da una parte.\n"
+            "- **Tipo di domanda**: regolare, irregolare, intermittente (molti periodi a zero) o sporadica (molti "
+            "zeri e quantità molto diverse).\n\n"
+            "*Esempio: 15% vuol dire che una previsione pigra arriva già a circa il 15% dalla realtà; un modello al "
+            "6% è un miglioramento vero.*",
+        ),
+        "how": (
+            "The benchmark is the best of a few simple moving averages (for example the average of the same "
+            "weekday over the last weeks), tested three times on recent blocks using only the data before each "
+            "block. The demand type uses two numbers: the average gap between non-zero periods (ADI) and how much "
+            "the non-zero values vary (CV²), measured around the trend and the season.",
+            "Il riferimento è la migliore tra alcune medie mobili semplici (per esempio la media dello stesso "
+            "giorno della settimana nelle ultime settimane), messa alla prova tre volte su blocchi recenti usando "
+            "solo i dati prima di ogni blocco. Il tipo di domanda usa due numeri: la distanza media tra periodi non "
+            "nulli (ADI) e quanto variano i valori non nulli (CV²), misurata attorno a tendenza e stagionalità.",
+        ),
+        "why": (
+            "A forecast error means little without a comparison: 10% is excellent for a noisy product and poor for "
+            "a steady one. The simple average gives every series its own fair yardstick.",
+            "Un errore di previsione dice poco senza un confronto: 10% è ottimo per un prodotto rumoroso e scarso "
+            "per uno stabile. La media semplice dà a ogni serie il suo metro equo.",
+        ),
+        "deep": (
+            "**Benchmarks.** The book's standard benchmarks are the mean, naive (repeat the last value), seasonal "
+            "naive and drift. The app uses a tuned moving average, a slightly tougher bar, and also tests seasonal "
+            "naive as a model.\n\n"
+            "**Another measure.** *Spectral entropy* scores forecastability from 0 (easy) to 1 (pure noise) without "
+            "any forecast. The app prefers the benchmark error because it is in the same units as the model "
+            "errors.\n\n"
+            "**Demand types.** The cut-offs are ADI 1.32 and CV² 0.49. Intermittent and lumpy series suit the "
+            "Croston model, which forecasts an average rate rather than each period.",
+            "**Riferimenti.** I riferimenti classici del libro sono la media, il naive (ripetere l'ultimo valore), "
+            "il naive stagionale e il drift. L'app usa una media mobile ottimizzata, una soglia un po' più dura, e "
+            "mette alla prova anche il naive stagionale come modello.\n\n"
+            "**Un'altra misura.** L'*entropia spettrale* misura la prevedibilità da 0 (facile) a 1 (puro rumore) "
+            "senza fare alcuna previsione. L'app preferisce l'errore del riferimento perché è nelle stesse unità "
+            "degli errori dei modelli.\n\n"
+            "**Tipi di domanda.** Le soglie sono ADI 1,32 e CV² 0,49. Le serie intermittenti e sporadiche si adattano "
+            "al modello Croston, che prevede un ritmo medio invece di ogni periodo.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 5.2 Some simple forecasting methods (benchmarks)",
+                                      "Sezione 5.2 Some simple forecasting methods (riferimenti)"),
+             "url": FPP + "05-toolbox.html#sec-simple-methods", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 4.4 Other features (spectral entropy)", "Sezione 4.4 Other features (entropia spettrale)"),
+             "url": FPP + "04-features.html#other-features", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 13.2 Time series of counts (Croston)", "Sezione 13.2 Time series of counts (Croston)"),
+             "url": FPP + "13-practical.html#sec-counts", "status": "green", "checked": "2026-12-24"},
+            {"book": "DFBP", "where": ("Chapter 10, what is a good error? Benchmarks", "Capitolo 10, cos'è un buon errore? Riferimenti"),
+             "url": None, "status": "yellow", "checked": None},
+            {"book": "GENERAL", "where": ("The ADI-CV² demand classification and its cut-offs",
+                                          "La classificazione della domanda ADI-CV² e le sue soglie"),
+             "url": None, "status": "red", "checked": None},
+        ],
+    },
+    "g_an_drivers": {
+        "kind": "in_tool",
+        "title": ("Drivers: what moves the numbers", "Fattori: cosa muove i numeri"),
+        "tldr": (
+            "How much promotions, holidays and your other columns move the numbers: a % effect for on/off events, "
+            "a correlation for numeric factors like temperature.",
+            "Quanto promozioni, festività e le tue altre colonne muovono i numeri: un effetto in % per gli eventi "
+            "sì/no, una correlazione per i fattori numerici come la temperatura.",
+        ),
+        "what": (
+            "- **Event effect** (promo, holidays): e.g. +25% means event periods sell about a quarter more than "
+            "similar ordinary periods.\n"
+            "- **Correlation** (numeric factors): from −1 to +1, with a scatter chart of the factor against the "
+            "numbers.\n\n"
+            "*Example: holidays at −61% in the sample shops say they are mostly closed or quiet on public "
+            "holidays.*",
+            "- **Effetto degli eventi** (promo, festività): es. +25% vuol dire che i periodi con l'evento vendono "
+            "circa un quarto in più di periodi normali simili.\n"
+            "- **Correlazione** (fattori numerici): da −1 a +1, con un grafico a punti del fattore contro i "
+            "numeri.\n\n"
+            "*Esempio: festività a −61% nei negozi d'esempio dice che nei giorni festivi sono per lo più chiusi o "
+            "tranquilli.*",
+        ),
+        "how": (
+            "Each event period is compared with ordinary periods at the same point of the season, one or two "
+            "seasons before and after (for example the same weekday in nearby weeks), so the weekly rhythm doesn't "
+            "get mistaken for the event. For numeric factors, the correlation measures how closely the factor and "
+            "the numbers move together in a straight line.",
+            "Ogni periodo con l'evento viene confrontato con periodi normali nello stesso punto della stagione, una "
+            "o due stagioni prima e dopo (per esempio lo stesso giorno della settimana nelle settimane vicine), "
+            "così il ritmo settimanale non viene scambiato per l'evento. Per i fattori numerici, la correlazione "
+            "misura quanto il fattore e i numeri si muovono insieme in linea retta.",
+        ),
+        "why": (
+            "Knowing what moves demand helps plan it: if a promotion lifts sales by 25%, future promotions can be "
+            "planned into the forecast, and the models that use factors (ARIMA, Regression, LightGBM) can learn it.",
+            "Sapere cosa muove la domanda aiuta a pianificarla: se una promozione alza le vendite del 25%, le "
+            "promozioni future possono entrare nella previsione, e i modelli che usano i fattori (ARIMA, "
+            "Regressione, LightGBM) possono impararlo.",
+        ),
+        "deep": (
+            "**Correlation is not causation.** Two things moving together doesn't mean one causes the other: ice "
+            "cream sales and drownings both rise in summer. A factor can still help forecasting without causing "
+            "anything.\n\n"
+            "**Straight lines only.** Correlation sees straight-line links; a U-shape (electricity demand high on "
+            "both cold and hot days) can have a weak correlation and a strong effect. Always look at the scatter "
+            "chart.\n\n"
+            "**A first look.** This comparison is simple on purpose; the Regression model measures each factor's "
+            "effect more precisely, shown under \"What drives the numbers\" in the Forecast tab.",
+            "**Correlazione non è causalità.** Due cose che si muovono insieme non vuol dire che una causi l'altra: "
+            "vendite di gelati e annegamenti crescono entrambi d'estate. Un fattore può comunque aiutare a prevedere "
+            "senza causare nulla.\n\n"
+            "**Solo linee rette.** La correlazione vede i legami in linea retta; una forma a U (domanda di "
+            "elettricità alta sia nei giorni freddi sia in quelli caldi) può avere una correlazione debole e un "
+            "effetto forte. Guarda sempre il grafico a punti.\n\n"
+            "**Una prima occhiata.** Questo confronto è semplice di proposito; il modello di Regressione misura "
+            "l'effetto di ogni fattore con più precisione, mostrato in \"Cosa influenza i numeri\" nella scheda "
+            "Previsione.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 2.6, part \"Correlation\"", "Sezione 2.6, parte \"Correlation\""),
+             "url": FPP + "02-graphics.html#correlation", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 7.4, part \"Dummy variables\" (events and holidays)",
+                                      "Sezione 7.4, parte \"Dummy variables\" (eventi e festività)"),
+             "url": FPP + "07-regression.html#dummy-variables", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 7.8 Correlation, causation and forecasting",
+                                      "Sezione 7.8 Correlation, causation and forecasting"),
+             "url": FPP + "07-regression.html#sec-causality", "status": "green", "checked": "2026-12-23"},
+        ],
+    },
+    "g_an_all": {
+        "kind": "in_tool",
+        "title": ("All series at a glance", "Tutte le serie a colpo d'occhio"),
+        "tldr": (
+            "Every series side by side: a summary table, which few series make most of the total, all lines on one "
+            "chart, and which series rise and fall together.",
+            "Tutte le serie una accanto all'altra: una tabella riassuntiva, quali poche serie fanno la maggior "
+            "parte del totale, tutte le linee in un grafico, e quali serie salgono e scendono insieme.",
+        ),
+        "what": (
+            "- **Overview of every series**: size, growth, seasonality strength, demand type, benchmark error, data "
+            "quality.\n"
+            "- **Share of the total** (Pareto): series sorted by size, with the cumulative share.\n"
+            "- **Series map**: trend vs seasonality strength (its own guide).\n"
+            "- **Compare all series**: every line on one chart, optionally as % of each series' average.\n"
+            "- **Which series move together**: a grid of correlations between series.\n\n"
+            "*Example: if 2 shops out of 20 make 60% of sales, their accuracy matters most.*",
+            "- **Panoramica di ogni serie**: dimensione, crescita, forza della stagionalità, tipo di domanda, "
+            "errore del riferimento, qualità dei dati.\n"
+            "- **Quota sul totale** (Pareto): serie ordinate per dimensione, con la quota cumulata.\n"
+            "- **Mappa delle serie**: forza di tendenza e stagionalità (con la sua guida).\n"
+            "- **Confronta tutte le serie**: tutte le linee in un grafico, eventualmente con \"Mostra come % della "
+            "media di ogni serie\".\n"
+            "- **Quali serie si muovono insieme**: una griglia di correlazioni tra le serie.\n\n"
+            "*Esempio: se 2 negozi su 20 fanno il 60% delle vendite, la loro precisione conta di più.*",
+        ),
+        "how": (
+            "Each series is analysed the same way as the one picked above the tabs (without its factors, for "
+            "speed). The Pareto chart sorts series by total and adds up their shares. The similarity grid computes "
+            "the correlation between every pair of series over the same dates.",
+            "Ogni serie viene analizzata come quella scelta sopra le schede (senza i suoi fattori, per velocità). "
+            "Il grafico di Pareto ordina le serie per totale e ne somma le quote. La griglia di somiglianza calcola "
+            "la correlazione tra ogni coppia di serie sulle stesse date.",
+        ),
+        "why": (
+            "With many series, attention is the scarce resource: the overview shows where the volume is, which "
+            "series are hard, and which behave alike and could be treated the same way.",
+            "Con molte serie, l'attenzione è la risorsa scarsa: la panoramica mostra dove sta il volume, quali "
+            "serie sono difficili e quali si comportano in modo simile e potrebbero essere trattate allo stesso "
+            "modo.",
+        ),
+        "deep": (
+            "**Normalising.** Showing each series as % of its own average puts a big and a small shop on the same "
+            "scale, so their shapes can be compared.\n\n"
+            "**Correlation between series.** High correlation often means shared drivers (the same promotions, "
+            "weather, holidays). Beware of trends: two series that both grow will look correlated even if they "
+            "have nothing to do with each other.\n\n"
+            "**Many series.** Above 15 series the analysis runs only on request, to keep the app fast.",
+            "**Normalizzare.** Mostrare ogni serie in % della sua media mette un negozio grande e uno piccolo sulla "
+            "stessa scala, così se ne confrontano le forme.\n\n"
+            "**Correlazione tra serie.** Una correlazione alta spesso indica fattori comuni (le stesse promozioni, "
+            "il meteo, le festività). Attenzione alle tendenze: due serie che crescono entrambe sembreranno "
+            "correlate anche se non hanno nulla a che fare.\n\n"
+            "**Molte serie.** Sopra le 15 serie l'analisi parte solo su richiesta, per mantenere l'app veloce.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 2.6, part \"Scatterplot matrices\" (correlations between series)",
+                                      "Sezione 2.6, parte \"Scatterplot matrices\" (correlazioni tra serie)"),
+             "url": FPP + "02-graphics.html#scatterplot-matrices", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 7.3, part \"Spurious regression\" (trending series look related)",
+                                      "Sezione 7.3, parte \"Spurious regression\" (serie con tendenza sembrano collegate)"),
+             "url": FPP + "07-regression.html#spurious-regression", "status": "green", "checked": "2026-12-23"},
+            {"book": "DFBP", "where": ("Chapter 11, accuracy on a portfolio (where volume is)",
+                                       "Capitolo 11, precisione su un portafoglio (dove sta il volume)"),
              "url": None, "status": "yellow", "checked": None},
         ],
     },

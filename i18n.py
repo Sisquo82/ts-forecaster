@@ -19,6 +19,10 @@ _T = {
     # Teaching guide (texts of the entries are in guide.py)
     "g_button": ("📖 Guide", "📖 Guida"),
     "g_tldr": ("In short:", "In breve:"),
+    "g_other_models": ("Other models", "Altri modelli"),
+    "g_nn": ("Neural networks", "Reti neurali"),
+    "g_foundation": ("Pretrained models", "Modelli pre-addestrati"),
+    "g_not_used": ("Not used here", "Non usati qui"),
     "g_what": ("What am I looking at?", "Cosa sto guardando?"),
     "g_how": ("How is it calculated?", "Come viene calcolato?"),
     "g_why": ("Why does the app show it?", "Perché l'app lo mostra?"),

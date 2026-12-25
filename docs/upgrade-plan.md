@@ -414,6 +414,13 @@ stays as the pilot (the outside reader hasn't answered yet; adjust in one pass i
     the 8 All series items. Also fixed a stale tooltip: "Add a Total row" still said the Total was forecast on its
     own (out of date since decision 95). Labels aligned (EN 2, IT 4).
 
+106. **Batch 6, models and theory only: four guide entries.** `g_models` (moving average, Seasonal Naive, Theta,
+    CES, MSTL, Croston, Regression, LightGBM, Combination), and three theory-only entries required by handoff 4.5:
+    `g_theory_nn` (FPP ch.14, read 25 Dec 2026), `g_theory_foundation` (FPP ch.15; TimeGPT needs an outside service
+    and a key), `g_theory_other` (Prophet, bagging, VAR, reconciliation, Box-Cox, X-11/SEATS). Six named buttons in
+    "Advanced: choose the models". Third red source: Theta and CES aren't covered in the FPP chapters read.
+    The guide now has 28 entries; every Phase 0 inventory item is covered (section entries).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

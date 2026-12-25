@@ -1999,4 +1999,248 @@ GUIDE = {
              "url": FPP + "05-toolbox.html#scale-dependent-errors", "status": "green", "checked": "2026-12-23"},
         ],
     },
+    # ================================================================================================
+    # Phase 4, batch 6: the other models, and methods the app doesn't use (decision 106)
+    # ================================================================================================
+    "g_models": {
+        "kind": "in_tool",
+        "title": ("The other models in the line-up", "Gli altri modelli in gara"),
+        "tldr": (
+            "Besides ETS and ARIMA, the app tests nine more models, from very simple (repeat last week) to machine "
+            "learning. Each has data it suits best; all are judged on the same hidden tests, so you don't need to "
+            "pick one yourself.",
+            "Oltre a ETS e ARIMA, l'app mette alla prova altri nove modelli, dai più semplici (ripetere la "
+            "settimana scorsa) al machine learning. Ognuno ha i dati per cui è più adatto; tutti sono giudicati "
+            "sulle stesse prove nascoste, quindi non devi sceglierne uno tu.",
+        ),
+        "what": (
+            "- **Moving average (benchmark)**: the average of recent values, or of the same weekday/month in the "
+            "last few seasons. The bar every model must clear.\n"
+            "- **Seasonal Naive**: the next season is a copy of the last one.\n"
+            "- **Theta**: the long-term trend line blended with a smoothed recent level; simple and often strong.\n"
+            "- **Complex Exp. Smoothing (CES)**: a smoothing method that doesn't have to decide up front whether "
+            "there is a trend.\n"
+            "- **MSTL (several seasons)**: splits several rhythms (weekly + yearly) and a trend, forecasts each, "
+            "adds them back.\n"
+            "- **Croston (many zeros)**: for patchy demand, forecasts the average rate (how big an order is and how "
+            "often one comes).\n"
+            "- **Regression**: trend + season + your factors; says how much each factor adds.\n"
+            "- **LightGBM (machine learning)**: decision trees that learn from recent values, the calendar and "
+            "your factors.\n"
+            "- **Combination of top 3**: the average of the three best models.\n\n"
+            "*Example: a shop with a steady weekly rhythm often goes to Seasonal Naive or ETS; one with strong "
+            "promotions often to Regression or LightGBM.*",
+            "- **Media mobile (riferimento)**: la media dei valori recenti, o dello stesso giorno/mese nelle "
+            "ultime stagioni. La soglia che ogni modello deve superare.\n"
+            "- **Naive stagionale**: la prossima stagione è una copia dell'ultima.\n"
+            "- **Theta**: la linea di tendenza di lungo periodo unita a un livello recente lisciato; semplice e "
+            "spesso forte.\n"
+            "- **Livellamento esp. complesso (CES)**: un metodo di livellamento che non deve decidere prima se c'è "
+            "una tendenza.\n"
+            "- **MSTL (più stagionalità)**: separa più ritmi (settimanale + annuale) e una tendenza, prevede "
+            "ciascuno e li risomma.\n"
+            "- **Croston (molti zeri)**: per domanda a singhiozzo, prevede il ritmo medio (quanto è grande un "
+            "ordine e quanto spesso arriva).\n"
+            "- **Regressione**: tendenza + stagionalità + i tuoi fattori; dice quanto aggiunge ogni fattore.\n"
+            "- **LightGBM (machine learning)**: alberi decisionali che imparano dai valori recenti, dal calendario "
+            "e dai tuoi fattori.\n"
+            "- **Combinazione dei migliori 3**: la media dei tre modelli migliori.\n\n"
+            "*Esempio: un negozio con un ritmo settimanale stabile spesso va a Naive stagionale o ETS; uno con "
+            "promozioni forti spesso a Regressione o LightGBM.*",
+        ),
+        "how": (
+            "Every model gets the same three hidden test blocks and the same score (error + bias). Models that don't "
+            "suit the data are skipped with a reason shown: Croston only runs on series with many zero periods, "
+            "MSTL needs two seasons with enough history, Seasonal Naive needs a repeating season. LightGBM is "
+            "trained to minimise absolute error, like the app's main score.",
+            "Ogni modello riceve gli stessi tre blocchi di prova nascosti e lo stesso punteggio (errore + "
+            "distorsione). I modelli che non si adattano ai dati vengono saltati con il motivo mostrato: Croston "
+            "gira solo su serie con molti periodi a zero, MSTL richiede due stagionalità con abbastanza storia, "
+            "Naive stagionale richiede una stagionalità ricorrente. LightGBM è allenato a minimizzare l'errore "
+            "assoluto, come il punteggio principale dell'app.",
+        ),
+        "why": (
+            "No single method wins on every series. Testing a varied line-up, simple and advanced, and letting the "
+            "hidden tests decide is more reliable than any rule of thumb about which model to use.",
+            "Nessun metodo vince su ogni serie. Mettere alla prova una squadra varia, semplice e avanzata, e "
+            "lasciare decidere le prove nascoste è più affidabile di qualsiasi regola pratica su quale modello "
+            "usare.",
+        ),
+        "deep": (
+            "**Simple can win.** On noisy series a simple average or seasonal naive is often hard to beat; that's "
+            "why they are in the line-up and why the benchmark always runs.\n\n"
+            "**Combinations** usually beat single models, because different methods make different mistakes that "
+            "partly cancel out.\n\n"
+            "**Machine learning here** means one light model (LightGBM, decision trees) that runs on the free "
+            "cloud. Heavier deep-learning methods are explained separately as theory.",
+            "**Il semplice può vincere.** Sulle serie rumorose una media semplice o il naive stagionale sono spesso "
+            "difficili da battere; per questo sono in gara e per questo il riferimento gira sempre.\n\n"
+            "**Le combinazioni** di solito battono i modelli singoli, perché metodi diversi fanno errori diversi "
+            "che in parte si annullano.\n\n"
+            "**Il machine learning qui** è un solo modello leggero (LightGBM, alberi decisionali) che gira sul "
+            "cloud gratuito. I metodi di deep learning più pesanti sono spiegati a parte come teoria.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 5.2 Some simple forecasting methods", "Sezione 5.2 Some simple forecasting methods"),
+             "url": FPP + "05-toolbox.html#sec-simple-methods", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 12.1 Complex seasonality (MSTL)", "Sezione 12.1 Complex seasonality (MSTL)"),
+             "url": FPP + "12-advanced.html#sec-complexseasonality", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 13.2 Time series of counts (Croston)", "Sezione 13.2 Time series of counts (Croston)"),
+             "url": FPP + "13-practical.html#sec-counts", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 13.4 Forecast combinations", "Sezione 13.4 Forecast combinations"),
+             "url": FPP + "13-practical.html#sec-combinations", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Chapter 7 Time series regression models", "Capitolo 7 Time series regression models"),
+             "url": FPP + "07-regression.html", "status": "green", "checked": "2026-12-23"},
+            {"book": "MMTSF", "where": ("Chapters 7-8, feature engineering and machine learning (LightGBM)",
+                                        "Capitoli 7-8, feature engineering e machine learning (LightGBM)"),
+             "url": None, "status": "yellow", "checked": None},
+            {"book": "GENERAL", "where": ("Theta and Complex Exponential Smoothing (not covered in the FPP chapters read)",
+                                          "Theta e Complex Exponential Smoothing (non trattati nei capitoli FPP letti)"),
+             "url": None, "status": "red", "checked": None},
+        ],
+    },
+    "g_theory_nn": {
+        "kind": "theory_only",
+        "title": ("Neural networks", "Reti neurali"),
+        "why_not": (
+            "they need heavy libraries (such as PyTorch) and a lot of computing power, beyond the free cloud this "
+            "app runs on (about 1 GB of memory).",
+            "richiedono librerie pesanti (come PyTorch) e molta potenza di calcolo, oltre il cloud gratuito su cui "
+            "gira l'app (circa 1 GB di memoria).",
+        ),
+        "tldr": (
+            "Models built from layers of simple connected units that learn patterns from many examples. Powerful "
+            "with lots of data, but heavy to run; the app uses a lighter machine-learning model instead.",
+            "Modelli fatti di strati di unità semplici collegate che imparano andamenti da molti esempi. Potenti con "
+            "tanti dati, ma pesanti da far girare; l'app usa invece un modello di machine learning più leggero.",
+        ),
+        "deep": (
+            "**How they forecast.** The simplest kind (a *multilayer perceptron*) takes recent values as inputs, "
+            "passes them through hidden layers, and outputs the next values; with no hidden layer it is just a "
+            "linear regression. Modern designs (recurrent networks, NHITS and others) are built for sequences.\n\n"
+            "**What they need.** Data scaled to similar ranges, many settings to tune (layers, input length, "
+            "learning objective) and enough history, usually across many series. They can also output full "
+            "probability ranges and take outside factors.\n\n"
+            "**In this app.** LightGBM, a tree-based machine-learning model, covers much of the same ground (recent "
+            "values, calendar, factors, one model for many series) at a fraction of the cost.",
+            "**Come prevedono.** Il tipo più semplice (un *multilayer perceptron*) prende i valori recenti come "
+            "input, li fa passare per strati nascosti e restituisce i valori successivi; senza strati nascosti è "
+            "solo una regressione lineare. I modelli moderni (reti ricorrenti, NHITS e altri) sono pensati per le "
+            "sequenze.\n\n"
+            "**Di cosa hanno bisogno.** Dati riportati a scale simili, molte impostazioni da regolare (strati, "
+            "lunghezza degli input, obiettivo di apprendimento) e abbastanza storia, di solito su molte serie. "
+            "Possono anche dare interi intervalli di probabilità e usare fattori esterni.\n\n"
+            "**In questa app.** LightGBM, un modello di machine learning ad alberi, copre buona parte dello stesso "
+            "terreno (valori recenti, calendario, fattori, un modello per molte serie) a una frazione del costo.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Sections 14.1-14.2 Neural forecasting, multilayer perceptron",
+                                      "Sezioni 14.1-14.2 Neural forecasting, multilayer perceptron"),
+             "url": FPP + "14-neural-networks.html#sec-neural-forecasting", "status": "green", "checked": "2026-12-25"},
+            {"book": "FPP", "where": ("Sections 14.3-14.7 Modern architectures, scaling, objectives, exogenous variables, tuning",
+                                      "Sezioni 14.3-14.7 Architetture moderne, scalatura, obiettivi, variabili esogene, regolazione"),
+             "url": FPP + "14-neural-networks.html#sec-modern-architectures", "status": "green", "checked": "2026-12-25"},
+            {"book": "MMTSF", "where": ("Chapters 9-10, deep learning and Transformers", "Capitoli 9-10, deep learning e Transformer"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
+    "g_theory_foundation": {
+        "kind": "theory_only",
+        "title": ("Pretrained (foundation) models", "Modelli pre-addestrati (foundation model)"),
+        "why_not": (
+            "they need heavy libraries and computing power, and some (like TimeGPT) run on an outside service that "
+            "needs an account key, which would mean sending your data outside the app.",
+            "richiedono librerie e potenza di calcolo pesanti, e alcuni (come TimeGPT) girano su un servizio esterno "
+            "che richiede una chiave d'accesso, il che vorrebbe dire inviare i tuoi dati fuori dall'app.",
+        ),
+        "tldr": (
+            "Large models trained in advance on huge collections of time series, able to forecast a new series "
+            "without training on it first. Promising and still early; not used here.",
+            "Grandi modelli allenati in anticipo su enormi raccolte di serie storiche, capaci di prevedere una serie "
+            "nuova senza allenarsi prima su di essa. Promettenti e ancora agli inizi; qui non sono usati.",
+        ),
+        "deep": (
+            "**The idea.** Like large language models for text, a foundation model learns general patterns once, "
+            "from very many series, then forecasts new ones *zero-shot* (no training) or after a short "
+            "*fine-tuning* on your data. This is *transfer learning*.\n\n"
+            "**Examples.** TimeGPT, Lag-Llama, TimesFM, Tiny Time Mixers, Moirai, Chronos: mostly built on the "
+            "*transformer* design, which weighs which past points matter most.\n\n"
+            "**Trade-offs.** Easy to use and sometimes cheap to run, but results vary by dataset, the field is "
+            "young, and the hosted ones mean your data leaves your hands.",
+            "**L'idea.** Come i grandi modelli linguistici per il testo, un foundation model impara andamenti "
+            "generali una volta, da moltissime serie, poi prevede serie nuove *zero-shot* (senza allenamento) o "
+            "dopo un breve *fine-tuning* sui tuoi dati. È il *transfer learning*.\n\n"
+            "**Esempi.** TimeGPT, Lag-Llama, TimesFM, Tiny Time Mixers, Moirai, Chronos: per lo più costruiti sul "
+            "*transformer*, che pesa quali punti passati contano di più.\n\n"
+            "**Pro e contro.** Facili da usare e a volte economici da far girare, ma i risultati variano con i "
+            "dati, il campo è giovane, e quelli ospitati da terzi fanno uscire i tuoi dati dalle tue mani.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Section 15.1 Introduction (transformers, potential advantages)",
+                                      "Sezione 15.1 Introduction (transformer, possibili vantaggi)"),
+             "url": FPP + "15-foundation-models.html#introduction", "status": "green", "checked": "2026-12-25"},
+            {"book": "FPP", "where": ("Sections 15.2-15.3 Transfer learning, overview of foundation models",
+                                      "Sezioni 15.2-15.3 Transfer learning, panoramica dei foundation model"),
+             "url": FPP + "15-foundation-models.html#sec-transfer", "status": "green", "checked": "2026-12-25"},
+            {"book": "MMTSF", "where": ("Chapter 11, foundation models", "Capitolo 11, foundation model"),
+             "url": None, "status": "yellow", "checked": None},
+        ],
+    },
+    "g_theory_other": {
+        "kind": "theory_only",
+        "title": ("Other methods the app doesn't use", "Altri metodi che l'app non usa"),
+        "why_not": (
+            "each is either too slow for the free cloud, needs a heavy install, or overlaps with something the app "
+            "already does more cheaply; the details are below.",
+            "ognuno è troppo lento per il cloud gratuito, richiede un'installazione pesante, o si sovrappone a "
+            "qualcosa che l'app fa già in modo più economico; i dettagli sono sotto.",
+        ),
+        "tldr": (
+            "Well-known methods from the reference books that were reviewed and left out on purpose, each with its "
+            "reason: Prophet, bagging, vector autoregression, hierarchical reconciliation, Box-Cox transformations "
+            "and the official seasonal adjustment methods.",
+            "Metodi noti dei libri di riferimento esaminati e lasciati fuori di proposito, ognuno con il suo "
+            "motivo: Prophet, bagging, autoregressione vettoriale, riconciliazione gerarchica, trasformazioni "
+            "Box-Cox e i metodi ufficiali di destagionalizzazione.",
+        ),
+        "deep": (
+            "- **Prophet**: a regression with trend, seasons and holidays; heavy to install and slow. Regression and "
+            "MSTL cover the same ideas.\n"
+            "- **Bagging**: forecast many look-alike copies of the series and average them; it multiplies run time, "
+            "and the Combination of top 3 is a cheaper relative.\n"
+            "- **Vector autoregression (VAR)**: series that drive each other; the shared LightGBM already learns "
+            "across series.\n"
+            "- **Reconciliation (OLS, MinT)**: adjusting all levels so they add up; tested on the sample, it made the "
+            "shops worse, so the Total uses bottom-up.\n"
+            "- **Box-Cox transformations**: reshape the data before modelling; the app uses logs only where needed "
+            "(anomalies) and cuts forecasts at zero.\n"
+            "- **X-11 and SEATS**: the methods statistics offices use for seasonal adjustment; monthly and quarterly "
+            "only, and they need extra software.",
+            "- **Prophet**: una regressione con tendenza, stagionalità e festività; pesante da installare e lento. "
+            "Regressione e MSTL coprono le stesse idee.\n"
+            "- **Bagging**: prevedere molte copie simili della serie e farne la media; moltiplica il tempo di "
+            "calcolo, e la Combinazione dei migliori 3 è una parente più economica.\n"
+            "- **Autoregressione vettoriale (VAR)**: serie che si influenzano a vicenda; il LightGBM comune impara "
+            "già attraverso le serie.\n"
+            "- **Riconciliazione (OLS, MinT)**: correggere tutti i livelli perché tornino; provata sul campione, "
+            "peggiorava i negozi, quindi il Totale usa il bottom-up.\n"
+            "- **Trasformazioni Box-Cox**: rimodellano i dati prima del modello; l'app usa i logaritmi solo dove "
+            "serve (anomalie) e taglia le previsioni a zero.\n"
+            "- **X-11 e SEATS**: i metodi che gli istituti di statistica usano per destagionalizzare; solo mensili e "
+            "trimestrali, e richiedono altro software.",
+        ),
+        "sources": [
+            {"book": "FPP", "where": ("Sections 12.2-12.4 Prophet, VAR, bagging", "Sezioni 12.2-12.4 Prophet, VAR, bagging"),
+             "url": FPP + "12-advanced.html#sec-prophet", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 11.3 Forecast reconciliation", "Sezione 11.3 Forecast reconciliation"),
+             "url": FPP + "11-hierarchical-forecasting.html#sec-reconciliation", "status": "green", "checked": "2026-12-24"},
+            {"book": "FPP", "where": ("Section 3.1, part \"Mathematical transformations\" (Box-Cox)",
+                                      "Sezione 3.1, parte \"Mathematical transformations\" (Box-Cox)"),
+             "url": FPP + "03-decomposition.html#mathematical-transformations", "status": "green", "checked": "2026-12-23"},
+            {"book": "FPP", "where": ("Section 3.5 Methods used by official statistics agencies (X-11, SEATS)",
+                                      "Sezione 3.5 Methods used by official statistics agencies (X-11, SEATS)"),
+             "url": FPP + "03-decomposition.html#methods-used-by-official-statistics-agencies", "status": "green",
+             "checked": "2026-12-23"},
+        ],
+    },
 }

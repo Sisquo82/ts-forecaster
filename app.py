@@ -1154,9 +1154,14 @@ with tabs[2]:
     level = c2.select_slider(t("f_level"), [80, 90, 95], 95, format_func=lambda v: f"{v}%",
                              help=t("f_level_help"), key="level")
     with st.expander(t("f_advanced")):
-        c1, c2, _ = st.columns([1, 1, 3])  # one guide button per model; the others come in Phase 4
+        c1, c2, c3 = st.columns(3)  # one guide button per model family (decision 106)
         guide_button("g_model_ets", place=c1, name="ETS")
         guide_button("g_model_arima", place=c2, name="ARIMA")
+        guide_button("g_models", place=c3, name=t("g_other_models"))
+        c1, c2, c3 = st.columns(3)  # methods the app explains but doesn't run (handoff 4.5)
+        guide_button("g_theory_nn", place=c1, name=t("g_nn"))
+        guide_button("g_theory_foundation", place=c2, name=t("g_foundation"))
+        guide_button("g_theory_other", place=c3, name=t("g_not_used"))
         options = [key for key in core.MODEL_KEYS if key != core.BENCHMARK]  # the benchmark always runs
         # Hourly data: ARIMA's seasonal search takes minutes on the free hosting (3 min on a test file)
         # and rarely wins, so it starts unticked there. Hourly files remember their own choice.

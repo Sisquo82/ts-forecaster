@@ -20,7 +20,7 @@ from statsmodels.tsa.stattools import acf, adfuller, pacf
 
 import core
 import report
-from guide import BOOKS, GUIDE
+from guide import BOOKS, GUIDE, WALK
 from i18n import HELP, METHOD, TEXTS
 
 # ✏️ Your details: shown in the footer and in the Excel report
@@ -193,27 +193,34 @@ def guide_button(key, place=st, name=None, compact=False):
     Texts come from guide.py; the popover has a fixed key because its label is translated.
     name: shown on the button when several sit side by side (e.g. "📖 Guide · ARIMA").
     compact: just "📖" (with "Guide" on hover), for narrow places like the sidebar."""
-    entry, i = GUIDE[key], 0 if LANG == "en" else 1
+    entry = GUIDE[key]
     label = "📖" if compact else t("g_button") + (f" · {name}" if name else "")
     with place.popover(label, key=f"guide_{key}", help=t("g_button") if compact else None):
-        st.markdown(f"#### {entry['title'][i]}")
-        st.info(f"**{t('g_tldr')}** {entry['tldr'][i]}", icon="💡")  # the point first, for skimmers
-        if entry["kind"] == "theory_only":
-            st.info(t("g_theory_only", why=entry["why_not"][i]))
-        for part in ("what", "how", "why"):
-            if part in entry:
-                st.markdown(f"**{t('g_' + part)}**\n\n{entry[part][i]}")
-        with st.expander(t("g_deeper")):
-            st.markdown(entry["deep"][i])
-            st.markdown(f"**{t('g_sources')}**")
-            icons = {"green": "🟢", "yellow": "🟡", "red": "🔴"}
-            for book in dict.fromkeys(src["book"] for src in entry["sources"]):  # each book once, in order
-                lines = [f"*{BOOKS[book]}*"]
-                for src in (x for x in entry["sources"] if x["book"] == book):
-                    where = f"[{src['where'][i]}]({src['url']})" if src.get("url") else src["where"][i]
-                    when = f" · {t('g_checked', date=fdate(pd.Timestamp(src['checked'])))}" if src.get("checked") else ""
-                    lines.append(f"- {icons[src['status']]} {where} <small>({t('g_status_' + src['status'])}{when})</small>")
-                st.markdown("\n".join(lines), unsafe_allow_html=True)
+        render_entry(entry)
+
+
+def render_entry(entry):
+    """One guide entry: title, "In short", what / how / why, and the deeper layer with sources.
+    Shared by the 📖 pop-ups and the walk-through in the Guide tab."""
+    i = 0 if LANG == "en" else 1
+    st.markdown(f"#### {entry['title'][i]}")
+    st.info(f"**{t('g_tldr')}** {entry['tldr'][i]}", icon="💡")  # the point first, for skimmers
+    if entry["kind"] == "theory_only":
+        st.info(t("g_theory_only", why=entry["why_not"][i]))
+    for part in ("what", "how", "why"):
+        if part in entry:
+            st.markdown(f"**{t('g_' + part)}**\n\n{entry[part][i]}")
+    with st.expander(t("g_deeper")):
+        st.markdown(entry["deep"][i])
+        st.markdown(f"**{t('g_sources')}**")
+        icons = {"green": "🟢", "yellow": "🟡", "red": "🔴"}
+        for book in dict.fromkeys(src["book"] for src in entry["sources"]):  # each book once, in order
+            lines = [f"*{BOOKS[book]}*"]
+            for src in (x for x in entry["sources"] if x["book"] == book):
+                where = f"[{src['where'][i]}]({src['url']})" if src.get("url") else src["where"][i]
+                when = f" · {t('g_checked', date=fdate(pd.Timestamp(src['checked'])))}" if src.get("checked") else ""
+                lines.append(f"- {icons[src['status']]} {where} <small>({t('g_status_' + src['status'])}{when})</small>")
+            st.markdown("\n".join(lines), unsafe_allow_html=True)
 
 
 def ets_words(method):
@@ -1641,6 +1648,32 @@ with tabs[3]:
 # ---------------------------------------------------------------------------
 with tabs[4]:
     st.markdown(HELP[LANG])
+    # "Walk me through": every guide entry in the order a visitor meets it (decision 107)
+    st.divider()
+    st.subheader(t("w_title"))
+    st.caption(t("w_caption", n=len(WALK)))
+    st.session_state.setdefault("walk_step", 0)
+
+    def walk_to(step):
+        st.session_state.walk_step = step % len(WALK)
+        st.session_state[f"walk_jump__{LANG}"] = st.session_state.walk_step
+
+    def walk_label(j):
+        place, key = WALK[j]
+        return f"{j + 1}. {t(place).split('· ')[-1]} · {GUIDE[key]['title'][0 if LANG == 'en' else 1]}"
+
+    jump_key = f"walk_jump__{LANG}"
+    st.selectbox(t("w_jump"), range(len(WALK)), index=st.session_state.walk_step, key=jump_key,
+                 format_func=walk_label, on_change=lambda: walk_to(st.session_state[jump_key]))
+    c1, c2, c3 = st.columns([1, 2, 1])
+    c1.button(t("w_prev"), key="walk_prev", on_click=walk_to, args=(st.session_state.walk_step - 1,),
+              disabled=st.session_state.walk_step == 0)
+    c2.caption(t("w_where", n=st.session_state.walk_step + 1, total=len(WALK),
+                 place=t(WALK[st.session_state.walk_step][0])))
+    c3.button(t("w_next"), key="walk_next", on_click=walk_to, args=(st.session_state.walk_step + 1,),
+              disabled=st.session_state.walk_step == len(WALK) - 1)
+    with st.container(border=True):
+        render_entry(GUIDE[WALK[st.session_state.walk_step][1]])
 
 with tabs[5]:  # how everything is calculated, with the book credit [decisions 24, 26]
     st.markdown(METHOD[LANG])

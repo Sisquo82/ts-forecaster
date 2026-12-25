@@ -1659,10 +1659,10 @@ GUIDE = {
         ),
         "why": (
             "A forecast is for a decision: the horizon should match the time you need to act, because further ahead "
-            "is always less accurate. The band level sets how cautious the plan is: 95% is wider and safer, 80% "
+            "is usually less accurate. The band level sets how cautious the plan is: 95% is wider and safer, 80% "
             "narrower and riskier.",
             "Una previsione serve a una decisione: l'orizzonte deve corrispondere al tempo che ti serve per agire, "
-            "perché più avanti è sempre meno preciso. Il livello della fascia decide quanto è prudente il piano: 95% "
+            "perché più avanti è di solito meno preciso. Il livello della fascia decide quanto è prudente il piano: 95% "
             "è più larga e sicura, 80% più stretta e rischiosa.",
         ),
         "deep": (
@@ -1671,14 +1671,20 @@ GUIDE = {
             "**Ignoring anomalies** helps only for true one-offs (a data error, a one-day closure). If the surprise "
             "can happen again (a big event every year), keep it, or better, add it as a factor.\n\n"
             "**Hourly data.** ARIMA is off by default (slow), and the classic models learn from the last 8 weeks "
-            "only.",
+            "only.\n\n"
+            "**Messages you may see.** \"Not enough history\" means there is too little data to hide test blocks; "
+            "\"model failed\" means one model couldn't run on this series (the others still compete); \"not much "
+            "history\" is a warning to treat the forecast with caution.",
             "**L'orizzonte nella pratica.** Una regola comune è il tempo di consegna (quanto impiega ad arrivare la "
             "nuova merce) più il periodo di revisione (il tempo fino al prossimo ordine).\n\n"
             "**Ignorare le anomalie** aiuta solo per veri eventi isolati (un errore nei dati, una chiusura di un "
             "giorno). Se la sorpresa può ripetersi (un grande evento ogni anno), tienila, o meglio aggiungila come "
             "fattore.\n\n"
             "**Dati orari.** ARIMA è spento di default (lento), e i modelli classici imparano solo dalle ultime 8 "
-            "settimane.",
+            "settimane.\n\n"
+            "**Messaggi che puoi vedere.** \"Storico insufficiente\" vuol dire che i dati sono troppo pochi per "
+            "nascondere blocchi di prova; \"non riuscito\" vuol dire che un modello non ha potuto girare su questa "
+            "serie (gli altri restano in gara); \"poco storico\" è un avviso a usare la previsione con cautela.",
         ),
         "sources": [
             {"book": "FPP", "where": ("Section 5.5 Distributional forecasts and prediction intervals",
@@ -1733,9 +1739,9 @@ GUIDE = {
         ),
         "why": (
             "A model that fits the past well can still forecast badly. Testing on hidden data, the way the model "
-            "will really be used, is the only fair way to compare models and to know how much to trust the winner.",
+            "will really be used, is the fairest way to compare models and to know how much to trust the winner.",
             "Un modello che si adatta bene al passato può comunque prevedere male. Mettere alla prova su dati "
-            "nascosti, nel modo in cui il modello verrà davvero usato, è l'unico modo equo per confrontare i "
+            "nascosti, nel modo in cui il modello verrà davvero usato, è il modo più equo per confrontare i "
             "modelli e sapere quanto fidarsi del vincitore.",
         ),
         "deep": (
@@ -1904,14 +1910,14 @@ GUIDE = {
             "promotions).\n\n"
             "**Expected change** compares the next period's forecast with the same period last year when there is "
             "enough history (fairer for seasonal data), otherwise with the most recent period.\n\n"
-            "**Speed.** Every series runs every model, three times each; with many series this takes a while.",
+            "**Speed.** Every series runs every chosen model, three times each; with many series this takes a while.",
             "**Modelli locali e globali.** Un modello *locale* impara una serie; uno *globale* ne impara molte "
             "insieme. I modelli globali di machine learning spesso vincono quando le serie condividono andamenti "
             "(lo stesso ritmo settimanale, le stesse promozioni).\n\n"
             "**La variazione attesa** confronta la previsione del prossimo periodo con lo stesso periodo dell'anno "
             "scorso quando c'è abbastanza storia (più equo per dati stagionali), altrimenti con il periodo più "
             "recente.\n\n"
-            "**Velocità.** Ogni serie fa girare ogni modello, tre volte ciascuno; con molte serie richiede un po' "
+            "**Velocità.** Ogni serie fa girare ogni modello scelto, tre volte ciascuno; con molte serie richiede un po' "
             "di tempo.",
         ),
         "sources": [
@@ -1976,14 +1982,14 @@ GUIDE = {
             "**Value beats volume** when prices differ a lot: a 10% miss on an expensive item costs more than the "
             "same miss on a cheap one.\n\n"
             "**XYZ from forecastability, not variability.** Many tools use the coefficient of variation for XYZ; that "
-            "calls every seasonal series \"hard\". Using the benchmark error measures how hard the series really is "
+            "tends to call strongly seasonal series \"hard\". Using the benchmark error measures how hard the series really is "
             "to forecast.\n\n"
             "**Cut-offs** (60/80% and 15/30%) are common starting points, not laws; they are the same as in the "
             "Data analysis.",
             "**Il valore batte il volume** quando i prezzi sono molto diversi: un errore del 10% su un articolo "
             "costoso costa più dello stesso errore su uno economico.\n\n"
             "**XYZ dalla prevedibilità, non dalla variabilità.** Molti strumenti usano il coefficiente di "
-            "variazione per l'XYZ; così ogni serie stagionale risulta \"difficile\". Usare l'errore del riferimento "
+            "variazione per l'XYZ; così le serie molto stagionali tendono a risultare \"difficili\". Usare l'errore del riferimento "
             "misura quanto la serie è davvero difficile da prevedere.\n\n"
             "**Le soglie** (60/80% e 15/30%) sono punti di partenza comuni, non leggi; sono le stesse dell'Analisi "
             "dei dati.",
@@ -2244,3 +2250,50 @@ GUIDE = {
         ],
     },
 }
+
+
+# The "walk me through" tour (Guide tab): every entry once, in the order a visitor meets it (decision 107).
+# Each step is (where it is on screen, entry key); the place names are i18n keys of the tabs/sections.
+WALK = [
+    ("sb_data", "g_sb_data"), ("sb_columns", "g_sb_columns"), ("sb_time", "g_sb_time"),
+    ("tab_analysis", "g_an_findings"), ("tab_analysis", "g_an_quality"), ("tab_analysis", "g_an_overview"),
+    ("tab_analysis", "g_an_patterns"), ("tab_analysis", "g_an_acf"), ("tab_analysis", "g_an_forecastability"),
+    ("tab_analysis", "g_an_drivers"), ("tab_analysis", "g_an_all"), ("tab_analysis", "g_an_series_map"),
+    ("tab_anom", "g_anom_spikes"), ("tab_anom", "g_anom_lasting"),
+    ("tab_forecast", "g_fc_settings"), ("tab_forecast", "g_model_ets"), ("tab_forecast", "g_model_arima"),
+    ("tab_forecast", "g_models"), ("tab_forecast", "g_fc_step1"), ("tab_forecast", "g_fc_more_scores"),
+    ("tab_forecast", "g_fc_planner"), ("tab_forecast", "g_fc_step2"),
+    ("tab_all", "g_all_run"), ("tab_all", "g_all_total"), ("tab_all", "g_all_portfolio"),
+    ("tab_forecast", "g_theory_nn"), ("tab_forecast", "g_theory_foundation"), ("tab_forecast", "g_theory_other"),
+]
+
+# Phase 0 inventory item -> the guide entry that explains it (handoff section 8, check 1; decision 107).
+# Entries were written one per section (decisions 101-106), so several items share an entry.
+_SECTIONS = {
+    "g_sb_data": "g_sb_language g_start_format g_sb_source g_sb_upload",
+    "g_sb_columns": "g_sb_date_col g_sb_series_col g_sb_value_col g_sb_stockout g_sb_planner g_sb_price g_sb_factors "
+                    "g_sb_holidays g_start_series_pick",
+    "g_sb_time": "g_sb_freq g_sb_agg g_sb_fill g_sb_season g_sb_window",
+    "g_an_findings": "g_an_findings",
+    "g_an_quality": "g_an_quality",
+    "g_an_overview": "g_an_kpis g_an_growth g_an_line g_an_years g_an_calendar g_an_distribution g_an_growth_chart",
+    "g_an_patterns": "g_an_strength g_an_cycles g_an_profile g_an_decomposition g_an_stationarity",
+    "g_an_acf": "g_an_acf",
+    "g_an_forecastability": "g_an_demand_type g_an_benchmark g_an_bench_bias",
+    "g_an_drivers": "g_an_uplift g_an_correlation",
+    "g_an_all": "g_an_series_table g_an_pareto g_an_compare g_an_similarity",
+    "g_anom_spikes": "g_anom_sensitivity g_anom_counts g_anom_events g_anom_chart g_anom_table g_anom_holiday",
+    "g_anom_lasting": "g_anom_lasting",
+    "g_fc_settings": "g_fc_context g_fc_horizon g_fc_level g_fc_models g_fc_clean g_fc_messages",
+    "g_fc_step1": "g_fc_verdict g_fc_scores g_fc_backtest g_fc_by_step g_fc_band_check",
+    "g_fc_more_scores": "g_fc_more_scores",
+    "g_fc_planner": "g_fc_planner",
+    "g_fc_step2": "g_fc_drivers g_fc_show_model g_fc_chart g_fc_kpis g_fc_table g_fc_report",
+    "g_all_run": "g_all_settings g_all_global g_all_table",
+    "g_all_total": "g_all_total",
+    "g_all_portfolio": "g_all_kpis g_all_abc g_all_change g_all_forecasts",
+    "g_models": "g_model_baselines g_model_mstl g_model_croston g_model_regression",
+    "g_theory_nn": "g_theory_neural",
+}
+COVERS = {item: entry for entry, items in _SECTIONS.items() for item in items.split()}
+

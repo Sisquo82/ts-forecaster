@@ -421,6 +421,17 @@ stays as the pilot (the outside reader hasn't answered yet; adjust in one pass i
     "Advanced: choose the models". Third red source: Theta and CES aren't covered in the FPP chapters read.
     The guide now has 28 entries; every Phase 0 inventory item is covered (section entries).
 
+107. **"Walk me through" tour and the handoff section 8 checks.** The Guide tab now has a tour of all 28 entries in
+    journey order (`guide.WALK`), with Previous / Next and "Go to"; it keeps its step when the language changes.
+    Pop-ups and tour share one renderer (`render_entry`). Section 8 results:
+    1. every Phase 0 inventory item has an entry: PASS (`guide.COVERS`, tested);
+    2. every key and entry in both languages: PASS (tested);
+    3. every entry has source, status and kind: PASS (tested; 3 red sources, all said to the reader);
+    4. numbers identical before and after: PASS (golden test unchanged since decision 95);
+    5. simplifications re-read against the sources: 4 overstatements softened ("always less accurate", "the only
+       fair way", "every model", "every seasonal series"), the hourly "events" and out-of-stock markers checked
+       against the code, message names matched to the screen. Not checked: yellow sources (DFBP, MMTSF) need the PC.
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

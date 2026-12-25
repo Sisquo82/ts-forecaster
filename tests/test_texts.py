@@ -63,3 +63,30 @@ def test_every_guide_button_has_an_entry():
     code = (ROOT / "app.py").read_text(encoding="utf-8")
     for key in re.findall(r"""guide_button\(\s*["']([a-z0-9_]+)["']""", code):
         assert key in GUIDE, f"app.py: guide_button('{key}') has no entry in guide.py"
+
+
+def test_walk_through_covers_every_entry_once():
+    """Decision 107: the Guide tab's tour visits every guide entry exactly once, at a real place in the app."""
+    from guide import WALK
+    keys = [k for _, k in WALK]
+    assert sorted(keys) == sorted(GUIDE), set(GUIDE) ^ set(keys)
+    assert len(keys) == len(set(keys))
+    for place, _ in WALK:
+        assert place in i18n.TEXTS, place
+
+
+def test_every_guide_entry_has_a_button_or_is_in_the_tour():
+    """Handoff section 8: every entry can be opened from the screen (a 📖 button), not only from the tour."""
+    code = (ROOT / "app.py").read_text(encoding="utf-8")
+    buttons = set(re.findall(r"""guide_button\(\s*["']([a-z0-9_]+)["']""", code))
+    assert buttons == set(GUIDE), set(GUIDE) ^ buttons
+
+
+def test_every_inventory_item_has_a_guide_entry():
+    """Handoff section 8, check 1: every screen element listed in the Phase 0 inventory is explained by an entry."""
+    from guide import COVERS
+    inventory = (ROOT / "docs" / "phase0-inventory.md").read_text(encoding="utf-8")
+    items = set(re.findall(r"^\| \d+ \|.*?`(g_[a-z0-9_]+)`", inventory, flags=re.M))
+    assert len(items) >= 70, len(items)  # the inventory table was read
+    missing = sorted(i for i in items if COVERS.get(i) not in GUIDE and i not in GUIDE)
+    assert not missing, missing

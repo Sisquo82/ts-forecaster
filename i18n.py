@@ -23,6 +23,15 @@ _T = {
     "g_nn": ("Neural networks", "Reti neurali"),
     "g_foundation": ("Pretrained models", "Modelli pre-addestrati"),
     "g_not_used": ("Not used here", "Non usati qui"),
+    "w_title": ("🧭 Walk me through", "🧭 Accompagnami passo passo"),
+    "w_caption": ("All {n} guide entries in the order you meet them in the app, from loading data to the forecast. "
+                  "The same texts open from the 📖 buttons next to each section.",
+                  "Tutte le {n} voci della guida nell'ordine in cui le incontri nell'app, dal caricamento dei dati "
+                  "alla previsione. Gli stessi testi si aprono dai pulsanti 📖 accanto a ogni sezione."),
+    "w_jump": ("Go to", "Vai a"),
+    "w_prev": ("← Previous", "← Precedente"),
+    "w_next": ("Next →", "Successivo →"),
+    "w_where": ("Step {n} of {total} · in: {place}", "Passo {n} di {total} · in: {place}"),
     "g_what": ("What am I looking at?", "Cosa sto guardando?"),
     "g_how": ("How is it calculated?", "Come viene calcolato?"),
     "g_why": ("Why does the app show it?", "Perché l'app lo mostra?"),

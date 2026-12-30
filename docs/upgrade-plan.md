@@ -442,6 +442,13 @@ stays as the pilot (the outside reader hasn't answered yet; adjust in one pass i
     fixed code (lgbm, combo, bottom_up...); forecast_version = when the file was made + an id of the data and
     settings. Item/site/unit follow the sidebar at download time, so changing them needs no rerun.
 
+109. **Module 2 "Demand planning" designed, not built** (`docs/module2-demand-planning.md`, from a five-round
+    interview, DFBP ch.7.4, 12 and 16 read from the uploaded copy). One planner, monthly cycle, demand only;
+    adjustments with required reasons and gentle warnings; value added benchmark → model → planner with ups vs downs;
+    sign-off freezes the plan; plan file = data contract + 10 columns. **Overrides handoff 11.2 "no database":**
+    plans are stored in a database, private per planner with sign-in (`st.login`), no raw sales stored, provider
+    chosen at build time. Start building only after the forecaster has been used for real (handoff rule 11.5).
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

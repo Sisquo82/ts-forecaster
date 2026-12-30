@@ -25,6 +25,7 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
 | D4 | Step-change column for LightGBM | Needs a real file | 🟡 | Low |
 | D5 | Yearly waves for weekly data | Needs a real file | 🟡 | Low |
 | D6 | Multi-level hierarchies (shop × product) | Interview first | 🔴 | Low |
+| D7 | Build module 2 (demand planning), lean slice | After A1/A3 | 🔴 | Portfolio value: high |
 | E1 | Decide whether to archive this session | You | 🟢 | Anytime |
 
 ---
@@ -119,6 +120,11 @@ on average.
 | D4 | **Step-change column for LightGBM only** | LightGBM improved on Torino (7.7% → 7.1%) | More than one series with a real change | Decision 81 |
 | D5 | **Yearly waves for weekly data** in ARIMA | Gave mixed results on the sample | A real weekly client file | Decision 98 |
 | D6 | **Multi-level hierarchies** (shop × product, regions) | Bigger clients have them | Interview; handoff section 11 "future modules" | Decision 96 |
+
+### D7. Module 2, demand planning
+- **Designed, not built:** `docs/module2-demand-planning.md` (decision 109).
+- **Start rule:** only after the forecaster has been used for real (A1/A3).
+- **First step when building:** choose the database provider and set up sign-in (keys in Streamlit secrets).
 
 ## E. Housekeeping
 

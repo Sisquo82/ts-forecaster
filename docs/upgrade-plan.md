@@ -449,6 +449,14 @@ stays as the pilot (the outside reader hasn't answered yet; adjust in one pass i
     plans are stored in a database, private per planner with sign-in (`st.login`), no raw sales stored, provider
     chosen at build time. Start building only after the forecaster has been used for real (handoff rule 11.5).
 
+110. **All guide references checked against DFBP and MMTSF** (copies uploaded 30 Dec 2026, never committed). Every 🟡
+    reference now names its exact section and is 🟢 (24 references); the books agreed with every guide claim checked,
+    so no guide text had to be corrected. Two 🔴 settled in part: the ADI-CV² grid and its cut-offs are in MMTSF 2.3 /
+    2.4.1 (🟢); the median absolute deviation is in MMTSF 7.2.4 (🟢); Theta is in MMTSF 6.3.2 (🟢). Still 🔴: the
+    anomaly thresholds 6 / 4.5 / 3.5 (tuned in-house on the sample) and Complex Exponential Smoothing (in neither
+    book). **Decision 78 confirmed by DFBP 10.1:** naive is too easy to beat; try a few moving averages and keep the
+    best, which is the app's benchmark. The Forecastability entry now says so. Totals: 104 green, 2 red, 0 yellow.
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

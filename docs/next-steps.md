@@ -13,8 +13,8 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
 | A1 | Outside reader's feedback on the guide | You + reader | 🟢 | High |
 | A2 | Personal `CLAUDE.md` on your PC (Karpathy rules) | You | 🟢 | Medium |
 | A3 | Show the app to a first client or contact | You | 🟢 | Medium |
-| B1 | Check the 🟡 book references on the PC (26) | Session on the PC | 🟡 | Medium |
-| B2 | Benchmark choice vs DFBP ch.10 | Session on the PC | 🟢 | Medium |
+| B1 | ~~Check the 🟡 book references~~ **Done 30 Dec 2026** (decision 110) | | | |
+| B2 | ~~Benchmark choice vs DFBP ch.10~~ **Confirmed 30 Dec 2026** (decision 110) | | | |
 | B3 | Live check with your real PJM file | You | 🟢 | Medium |
 | C1 | Bug: "mirror" lasting changes | Session (PC for MMTSF ch.6) | 🟡 | High |
 | C2 | Known issue: very short daily files read as monthly | Session | 🟢 | Medium |
@@ -56,7 +56,7 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
 
 ## B. Things that need your PC (the books and the big file live there)
 
-### B1. Check the 🟡 book references (26 of them)
+### B1. Check the 🟡 book references: ✅ done 30 Dec 2026 (decision 110; 2 🔴 remain, no book covers them)
 - **Why:** the guide marks a reference 🟡 when I couldn't read the book (DFBP and MMTSF aren't in the cloud).
   A client-facing guide is stronger when every reference is 🟢, and the handoff forbids guessing chapter numbers.
 - **How:** open a Claude Code session on your PC (the books are in `references/`). Ask it to open each 🟡 source,
@@ -69,7 +69,7 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
   (6 / 4.5 / 3.5), Theta and CES. If DFBP or MMTSF covers them, they can turn 🟢 or 🟡.
 - **Done when:** no 🟡 left that a book can settle; the test `test_every_guide_entry_complete` still passes.
 
-### B2. Benchmark choice vs DFBP ch.10 (decision 78)
+### B2. Benchmark choice vs DFBP ch.10 (decision 78): ✅ confirmed by DFBP 10.1
 - **Why:** FPP uses naive / seasonal naive as THE benchmark; the app uses a tuned moving average (a slightly
   tougher bar). DFBP decides what business users see, so it should confirm or overrule.
 - **How:** same PC session as B1; read DFBP ch.10; if it disagrees, Claude explains and asks before changing.

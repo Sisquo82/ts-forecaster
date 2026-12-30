@@ -55,8 +55,9 @@ def test_every_guide_entry_complete():
         for s in e["sources"]:
             assert s["book"] in BOOKS and s["status"] in ("green", "yellow", "red"), (key, s)
             assert len(s["where"]) == 2 and all(x.strip() for x in s["where"]), (key, s)
-            if s["status"] == "green":  # checked against the book: must say where and when
-                assert s.get("url") and s.get("checked"), (key, s)
+            if s["status"] == "green":  # checked against the book: must say when, and link the online book (FPP)
+                assert s.get("checked"), (key, s)
+                assert s.get("url") or s["book"] in ("DFBP", "MMTSF"), (key, s)  # private copies have no link
 
 
 def test_every_guide_button_has_an_entry():

@@ -163,8 +163,8 @@ GUIDE = {
             {"book": "FPP", "where": ("Section 9.5, part \"ACF and PACF plots\"",
                                       "Sezione 9.5, parte \"ACF and PACF plots\""),
              "url": FPP + "09-arima.html#acf-and-pacf-plots", "status": "green", "checked": "2026-12-23"},
-            {"book": "MMTSF", "where": ("Chapter 4, ARIMA", "Capitolo 4, ARIMA"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "MMTSF", "where": ("Section 4.2.7 Using ACF/PACF in Box-Jenkins Methodology", "Sezione 4.2.7 Using ACF/PACF in Box-Jenkins Methodology"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
 
@@ -345,9 +345,8 @@ GUIDE = {
              "url": FPP + "05-toolbox.html#sec-accuracy", "status": "green", "checked": "2026-12-23"},
             {"book": "FPP", "where": ("Section 5.9, part \"Winkler Score\"", "Sezione 5.9, parte \"Winkler Score\""),
              "url": FPP + "05-toolbox.html#winkler-score", "status": "green", "checked": "2026-12-23"},
-            {"book": "DFBP", "where": ("Chapter 9, choosing the KPI (the MAE + |bias| score)",
-                                       "Capitolo 9, scelta del KPI (il punteggio MAE + |distorsione|)"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "DFBP", "where": ("Section 9.3 The best forecasting KPI (score = MAE + |bias|)", "Sezione 9.3 The best forecasting KPI (punteggio = MAE + |distorsione|)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
 
@@ -442,8 +441,8 @@ GUIDE = {
             {"book": "FPP", "where": ("Section 6.7 Judgmental adjustments (use them sparingly)",
                                       "Sezione 6.7 Judgmental adjustments (usarle con parsimonia)"),
              "url": FPP + "06-judgmental.html#sec-judgmental-adjustments", "status": "green", "checked": "2026-12-23"},
-            {"book": "DFBP", "where": ("Chapter 12, Forecast Value Added", "Capitolo 12, Forecast Value Added"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "DFBP", "where": ("Section 12.2.1 Process efficacy (Forecast Value Added)", "Sezione 12.2.1 Process efficacy (Forecast Value Added)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
 
@@ -527,8 +526,8 @@ GUIDE = {
             {"book": "FPP", "where": ("Section 8.6 Estimation and model selection (AICc)",
                                       "Sezione 8.6 Estimation and model selection (AICc)"),
              "url": FPP + "08-exponential-smoothing.html#sec-ets-estimation", "status": "green", "checked": "2026-12-24"},
-            {"book": "MMTSF", "where": ("Chapter 5, exponential smoothing", "Capitolo 5, livellamento esponenziale"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "MMTSF", "where": ("Sections 5.1.4 Mechanics of exponentially decaying weights, 5.2.5 Damped trend, 5.3 What modern libraries do", "Sezioni 5.1.4 pesi che decadono esponenzialmente, 5.2.5 tendenza smorzata, 5.3 cosa fanno le librerie moderne"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
 
@@ -630,8 +629,8 @@ GUIDE = {
             {"book": "FPP", "where": ("Section 10.5 Dynamic harmonic regression (the yearly shape)",
                                       "Sezione 10.5 Dynamic harmonic regression (l'andamento annuale)"),
              "url": FPP + "10-dynamic-regression.html#sec-dhr", "status": "green", "checked": "2026-12-24"},
-            {"book": "MMTSF", "where": ("Chapter 4, ARIMA", "Capitolo 4, ARIMA"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "MMTSF", "where": ("Sections 4.2.2 Differencing, 4.2.12 ARIMAX, 4.3 AutoARIMA (AICc)", "Sezioni 4.2.2 differenziazione, 4.2.12 ARIMAX, 4.3 AutoARIMA (AICc)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
 
@@ -706,8 +705,8 @@ GUIDE = {
             {"book": "FPP", "where": ("Section 11.3 Forecast reconciliation", "Sezione 11.3 Forecast reconciliation"),
              "url": FPP + "11-hierarchical-forecasting.html#sec-reconciliation", "status": "green",
              "checked": "2026-12-24"},
-            {"book": "DFBP", "where": ("Chapter 7, the one-number forecast", "Capitolo 7, la previsione unica"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "DFBP", "where": ("Sections 7.2 One number forecast and 7.4 One number mindset", "Sezioni 7.2 One number forecast e 7.4 One number mindset"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
     # ================================================================================================
@@ -862,11 +861,10 @@ GUIDE = {
              "url": FPP + "07-regression.html#ex-ante-versus-ex-post-forecasts", "status": "green", "checked": "2026-12-23"},
             {"book": "FPP", "where": ("Section 13.7, part \"Missing values\"", "Sezione 13.7, parte \"Missing values\""),
              "url": FPP + "13-practical.html#missing-values", "status": "green", "checked": "2026-12-24"},
-            {"book": "DFBP", "where": ("Chapter 3, unconstrained demand vs sales (out of stock)",
-                                       "Capitolo 3, domanda non vincolata e vendite (esaurito)"),
-             "url": None, "status": "yellow", "checked": None},
-            {"book": "DFBP", "where": ("Chapter 11, value-weighted KPIs (price)", "Capitolo 11, KPI pesati per valore (prezzo)"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "DFBP", "where": ("Section 3.2 Shortage-censoring and uncollected orders (out of stock)", "Sezione 3.2 Shortage-censoring and uncollected orders (esauriti)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
+            {"book": "DFBP", "where": ("Section 11.2 Value-weighted KPIs (price)", "Sezione 11.2 Value-weighted KPIs (prezzo)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
     "g_sb_time": {
@@ -948,8 +946,8 @@ GUIDE = {
              "url": FPP + "13-practical.html#forecasting-very-long-time-series", "status": "green", "checked": "2026-12-24"},
             {"book": "FPP", "where": ("Section 13.7, part \"Missing values\"", "Sezione 13.7, parte \"Missing values\""),
              "url": FPP + "13-practical.html#missing-values", "status": "green", "checked": "2026-12-24"},
-            {"book": "DFBP", "where": ("Chapter 5, choosing the aggregation level", "Capitolo 5, scegliere il livello di aggregazione"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "DFBP", "where": ("Section 5.3 How do you select the most appropriate aggregation level?", "Sezione 5.3 How do you select the most appropriate aggregation level?"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
     # ================================================================================================
@@ -1087,9 +1085,8 @@ GUIDE = {
             {"book": "FPP", "where": ("Section 13.7 Dealing with outliers and missing values",
                                       "Sezione 13.7 Dealing with outliers and missing values"),
              "url": FPP + "13-practical.html#sec-missing-outliers", "status": "green", "checked": "2026-12-24"},
-            {"book": "DFBP", "where": ("Chapter 3, unconstrained demand vs sales (zeros and stock-outs)",
-                                       "Capitolo 3, domanda non vincolata e vendite (zeri ed esauriti)"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "DFBP", "where": ("Section 3.2 Shortage-censoring and uncollected orders (zeros and stock-outs)", "Sezione 3.2 Shortage-censoring and uncollected orders (zeri ed esauriti)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
     "g_an_overview": {
@@ -1294,17 +1291,18 @@ GUIDE = {
             "per uno stabile. La media semplice dà a ogni serie il suo metro equo.",
         ),
         "deep": (
-            "**Benchmarks.** The book's standard benchmarks are the mean, naive (repeat the last value), seasonal "
-            "naive and drift. The app uses a tuned moving average, a slightly tougher bar, and also tests seasonal "
-            "naive as a model.\n\n"
+            "**Benchmarks.** FPP's standard benchmarks are the mean, naive (repeat the last value), seasonal naive "
+            "and drift. DFBP advises against naive (too easy to beat) and recommends trying a few moving averages and "
+            "keeping the best: that is what the app does. It also tests seasonal naive as a model.\n\n"
             "**Another measure.** *Spectral entropy* scores forecastability from 0 (easy) to 1 (pure noise) without "
             "any forecast. The app prefers the benchmark error because it is in the same units as the model "
             "errors.\n\n"
             "**Demand types.** The cut-offs are ADI 1.32 and CV² 0.49. Intermittent and lumpy series suit the "
             "Croston model, which forecasts an average rate rather than each period.",
-            "**Riferimenti.** I riferimenti classici del libro sono la media, il naive (ripetere l'ultimo valore), "
-            "il naive stagionale e il drift. L'app usa una media mobile ottimizzata, una soglia un po' più dura, e "
-            "mette alla prova anche il naive stagionale come modello.\n\n"
+            "**Riferimenti.** I riferimenti classici di FPP sono la media, il naive (ripetere l'ultimo valore), il "
+            "naive stagionale e il drift. DFBP sconsiglia il naive (troppo facile da battere) e raccomanda di provare "
+            "alcune medie mobili e tenere la migliore: è ciò che fa l'app. Mette alla prova anche il naive stagionale "
+            "come modello.\n\n"
             "**Un'altra misura.** L'*entropia spettrale* misura la prevedibilità da 0 (facile) a 1 (puro rumore) "
             "senza fare alcuna previsione. L'app preferisce l'errore del riferimento perché è nelle stesse unità "
             "degli errori dei modelli.\n\n"
@@ -1319,11 +1317,10 @@ GUIDE = {
              "url": FPP + "04-features.html#other-features", "status": "green", "checked": "2026-12-23"},
             {"book": "FPP", "where": ("Section 13.2 Time series of counts (Croston)", "Sezione 13.2 Time series of counts (Croston)"),
              "url": FPP + "13-practical.html#sec-counts", "status": "green", "checked": "2026-12-24"},
-            {"book": "DFBP", "where": ("Chapter 10, what is a good error? Benchmarks", "Capitolo 10, cos'è un buon errore? Riferimenti"),
-             "url": None, "status": "yellow", "checked": None},
-            {"book": "GENERAL", "where": ("The ADI-CV² demand classification and its cut-offs",
-                                          "La classificazione della domanda ADI-CV² e le sue soglie"),
-             "url": None, "status": "red", "checked": None},
+            {"book": "DFBP", "where": ("Section 10.1 Benchmarking (naive vs moving average) and 10.2 Why not the coefficient of variation", "Sezione 10.1 Benchmarking (naive o media mobile) e 10.2 perché non il coefficiente di variazione"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
+            {"book": "MMTSF", "where": ("Sections 2.3 and 2.4.1 ADI-CV framework (Syntetos and Boylan cut-offs 1.32 and 0.49)", "Sezioni 2.3 e 2.4.1 schema ADI-CV (soglie di Syntetos e Boylan 1,32 e 0,49)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
     "g_an_drivers": {
@@ -1458,9 +1455,9 @@ GUIDE = {
             {"book": "FPP", "where": ("Section 7.3, part \"Spurious regression\" (trending series look related)",
                                       "Sezione 7.3, parte \"Spurious regression\" (serie con tendenza sembrano collegate)"),
              "url": FPP + "07-regression.html#spurious-regression", "status": "green", "checked": "2026-12-23"},
-            {"book": "DFBP", "where": ("Chapter 11, accuracy on a portfolio (where volume is)",
-                                       "Capitolo 11, precisione su un portafoglio (dove sta il volume)"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "DFBP", "where": ("Section 11.1 Forecasting metrics and product portfolios (where volume is)",
+                                       "Sezione 11.1 metriche e portafogli di prodotti (dove sta il volume)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
     # ================================================================================================
@@ -1544,10 +1541,12 @@ GUIDE = {
             {"book": "FPP", "where": ("Section 3.6 STL decomposition (robust to outliers)",
                                       "Sezione 3.6 STL decomposition (robusta ai valori anomali)"),
              "url": FPP + "03-decomposition.html#sec-stl", "status": "green", "checked": "2026-12-23"},
-            {"book": "MMTSF", "where": ("Chapter 6, drift and changepoint detection", "Capitolo 6, deriva e punti di cambiamento"),
-             "url": None, "status": "yellow", "checked": None},
-            {"book": "GENERAL", "where": ("The robust z-score (median absolute deviation) and its thresholds",
-                                          "Lo z-score robusto (deviazione assoluta mediana) e le sue soglie"),
+            {"book": "MMTSF", "where": ("Section 6.2.2 Strategies for outliers, missing values and noise", "Sezione 6.2.2 Strategies for outliers, missing values and noise"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
+            {"book": "MMTSF", "where": ("Section 7.2.4 Robust statistical descriptors (median absolute deviation)", "Sezione 7.2.4 descrittori statistici robusti (deviazione assoluta mediana)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
+            {"book": "GENERAL", "where": ("The thresholds 6 / 4.5 / 3.5, tuned on the app's sample data",
+                                          "Le soglie 6 / 4,5 / 3,5, tarate sui dati d'esempio dell'app"),
              "url": None, "status": "red", "checked": None},
         ],
     },
@@ -1615,8 +1614,8 @@ GUIDE = {
             {"book": "FPP", "where": ("Section 7.4, part \"Intervention variables\" (level shifts)",
                                       "Sezione 7.4, parte \"Intervention variables\" (cambi di livello)"),
              "url": FPP + "07-regression.html#intervention-variables", "status": "green", "checked": "2026-12-23"},
-            {"book": "MMTSF", "where": ("Chapter 6, drift and changepoint detection", "Capitolo 6, deriva e punti di cambiamento"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "MMTSF", "where": ("Section 6.4 Drift detection in forecasting", "Sezione 6.4 Drift detection in forecasting"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
     # ================================================================================================
@@ -1696,8 +1695,8 @@ GUIDE = {
              "url": FPP + "05-toolbox.html#sec-prediction-intervals", "status": "green", "checked": "2026-12-23"},
             {"book": "FPP", "where": ("Section 13.7, part \"Outliers\"", "Sezione 13.7, parte \"Outliers\""),
              "url": FPP + "13-practical.html#outliers", "status": "green", "checked": "2026-12-24"},
-            {"book": "DFBP", "where": ("Chapter 6, forecast horizon", "Capitolo 6, orizzonte di previsione"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "DFBP", "where": ("Section 6.1 Lead times and review periods (risk horizon = lead time + review period)", "Sezione 6.1 tempi di consegna e periodi di revisione (orizzonte di rischio = consegna + revisione)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
     "g_fc_step1": {
@@ -1776,11 +1775,10 @@ GUIDE = {
                                       "Sezione 5.5, parte \"Conformal prediction\" (fasce dagli errori passati)"),
              "url": FPP + "05-toolbox.html#conformal-prediction-for-distribution-free-prediction-intervals",
              "status": "green", "checked": "2026-12-23"},
-            {"book": "DFBP", "where": ("Chapters 8-10, metrics, choosing the KPI, benchmarks",
-                                       "Capitoli 8-10, metriche, scelta del KPI, riferimenti"),
-             "url": None, "status": "yellow", "checked": None},
-            {"book": "MMTSF", "where": ("Chapter 6, performance evaluation", "Capitolo 6, valutazione delle prestazioni"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "DFBP", "where": ("Sections 8.2-8.3 Error, bias, MAE; 9.3 The best forecasting KPI; 10.1 Benchmarking", "Sezioni 8.2-8.3 errore, distorsione, MAE; 9.3 The best forecasting KPI; 10.1 Benchmarking"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
+            {"book": "MMTSF", "where": ("Section 6.5 Rolling-origin cross-validation (walk-forward validation)", "Sezione 6.5 Rolling-origin cross-validation (walk-forward validation)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
     "g_fc_step2": {
@@ -1939,10 +1937,10 @@ GUIDE = {
         "sources": [
             {"book": "FPP", "where": ("Section 5.10 Time series cross-validation", "Sezione 5.10 Time series cross-validation"),
              "url": FPP + "05-toolbox.html#sec-tscv", "status": "green", "checked": "2026-12-23"},
-            {"book": "MMTSF", "where": ("Chapter 8, global machine-learning models", "Capitolo 8, modelli globali di machine learning"),
-             "url": None, "status": "yellow", "checked": None},
-            {"book": "DFBP", "where": ("Chapter 15, machine learning", "Capitolo 15, machine learning"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "MMTSF", "where": ("Section 8.9 Global machine learning models", "Sezione 8.9 Global machine learning models"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
+            {"book": "DFBP", "where": ("Section 15.1.1 How does the machine learn? (local vs global models)", "Sezione 15.1.1 How does the machine learn? (modelli locali e globali)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
     "g_all_portfolio": {
@@ -2013,11 +2011,10 @@ GUIDE = {
             "dei dati.",
         ),
         "sources": [
-            {"book": "DFBP", "where": ("Chapter 11, accuracy on a portfolio, value-weighted KPIs",
-                                       "Capitolo 11, precisione su un portafoglio, KPI pesati per valore"),
-             "url": None, "status": "yellow", "checked": None},
-            {"book": "DFBP", "where": ("Chapter 13, ABC-XYZ segmentation", "Capitolo 13, segmentazione ABC-XYZ"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "DFBP", "where": ("Sections 11.1 Metrics and product portfolios, 11.2 Value-weighted KPIs", "Sezioni 11.1 metriche e portafogli di prodotti, 11.2 Value-weighted KPIs"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
+            {"book": "DFBP", "where": ("Sections 13.1 ABC XYZ segmentations (60/20/20 cut-offs), 13.2 Using ABC XYZ (importance from future value, forecastability from forecast errors)", "Sezioni 13.1 ABC XYZ segmentations (soglie 60/20/20), 13.2 Using ABC XYZ (importanza dal valore futuro, prevedibilità dagli errori)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
             {"book": "FPP", "where": ("Section 5.8, part \"Scale-dependent errors\" (pooling errors across series)",
                                       "Sezione 5.8, parte \"Scale-dependent errors\" (sommare errori tra serie)"),
              "url": FPP + "05-toolbox.html#scale-dependent-errors", "status": "green", "checked": "2026-12-23"},
@@ -2115,11 +2112,12 @@ GUIDE = {
              "url": FPP + "13-practical.html#sec-combinations", "status": "green", "checked": "2026-12-24"},
             {"book": "FPP", "where": ("Chapter 7 Time series regression models", "Capitolo 7 Time series regression models"),
              "url": FPP + "07-regression.html", "status": "green", "checked": "2026-12-23"},
-            {"book": "MMTSF", "where": ("Chapters 7-8, feature engineering and machine learning (LightGBM)",
-                                        "Capitoli 7-8, feature engineering e machine learning (LightGBM)"),
-             "url": None, "status": "yellow", "checked": None},
-            {"book": "GENERAL", "where": ("Theta and Complex Exponential Smoothing (not covered in the FPP chapters read)",
-                                          "Theta e Complex Exponential Smoothing (non trattati nei capitoli FPP letti)"),
+            {"book": "MMTSF", "where": ("Section 8.7 Gradient boosting for time series forecasting (LightGBM)", "Sezione 8.7 Gradient boosting for time series forecasting (LightGBM)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
+            {"book": "MMTSF", "where": ("Section 6.3.2 Stability characteristics of forecasting models (Theta method)", "Sezione 6.3.2 stabilità dei modelli di previsione (metodo Theta)"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
+            {"book": "GENERAL", "where": ("Complex Exponential Smoothing (not covered in FPP or MMTSF)",
+                                          "Complex Exponential Smoothing (non trattato in FPP né in MMTSF)"),
              "url": None, "status": "red", "checked": None},
         ],
     },
@@ -2164,8 +2162,8 @@ GUIDE = {
             {"book": "FPP", "where": ("Sections 14.3-14.7 Modern architectures, scaling, objectives, exogenous variables, tuning",
                                       "Sezioni 14.3-14.7 Architetture moderne, scalatura, obiettivi, variabili esogene, regolazione"),
              "url": FPP + "14-neural-networks.html#sec-modern-architectures", "status": "green", "checked": "2026-12-25"},
-            {"book": "MMTSF", "where": ("Chapters 9-10, deep learning and Transformers", "Capitoli 9-10, deep learning e Transformer"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "MMTSF", "where": ("Chapters 9 Deep learning and 10 Transformers for time series", "Capitoli 9 Deep learning e 10 Transformer per le serie storiche"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
     "g_theory_foundation": {
@@ -2206,8 +2204,8 @@ GUIDE = {
             {"book": "FPP", "where": ("Sections 15.2-15.3 Transfer learning, overview of foundation models",
                                       "Sezioni 15.2-15.3 Transfer learning, panoramica dei foundation model"),
              "url": FPP + "15-foundation-models.html#sec-transfer", "status": "green", "checked": "2026-12-25"},
-            {"book": "MMTSF", "where": ("Chapter 11, foundation models", "Capitolo 11, foundation model"),
-             "url": None, "status": "yellow", "checked": None},
+            {"book": "MMTSF", "where": ("Sections 11.1 What are foundation models for time series?, 11.2 Prominent foundation models", "Sezioni 11.1 cosa sono i foundation model, 11.2 i principali foundation model"),
+             "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },
     "g_theory_other": {

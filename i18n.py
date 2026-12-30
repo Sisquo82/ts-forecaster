@@ -794,6 +794,18 @@ _T = {
     "r_generated": ("Generated on", "Generato il"),
 
     # --- Phase 2: optional columns (out of stock, my forecast, price) ---
+    "opt_series_are": ("Each series is a…", "Ogni serie è un…"),
+    "opt_series_item": ("item (product)", "articolo (prodotto)"),
+    "opt_series_site": ("site (shop, warehouse)", "sito (negozio, magazzino)"),
+    "opt_series_are_help": ("Only for the forecast CSV: the series name goes in its 'item' or 'site' column, so "
+                            "other tools reading the file know what it is.",
+                            "Solo per il CSV della previsione: il nome della serie va nella colonna 'item' o 'site', "
+                            "così altri strumenti che leggono il file sanno cos'è."),
+    "opt_unit": ("Unit of measure", "Unità di misura"),
+    "opt_unit_ph": ("e.g. pieces, boxes, kg", "es. pezzi, casse, kg"),
+    "opt_unit_help": ("Optional. Written in the 'unit' column of the forecast CSV.",
+                      "Facoltativa. Scritta nella colonna 'unit' del CSV della previsione."),
+    "dl_forecast_csv": ("⬇️ Download forecast CSV", "⬇️ Scarica il CSV della previsione"),
     "sb_optional": ("Optional columns", "Colonne facoltative"),
     "opt_none": ("— not used —", "— non usata —"),
     "opt_stockout": ("Out of stock (1 = yes)", "Esaurito (1 = sì)"),

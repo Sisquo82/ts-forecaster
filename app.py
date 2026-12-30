@@ -432,6 +432,11 @@ with st.sidebar:
                              help=t("opt_planner_help"))
         price_col = stable("selectbox", st, t("opt_price"), others, f"pr_{k}", default=pick_default("price"),
                            format_func=none_label, help=t("opt_price_help"))
+        # For the forecast CSV only (the data contract, decision 108): what the series are, and their unit
+        series_are = stable("radio", st, t("opt_series_are"), ["item", "site"], "series_are", default="site"
+                            if k == "sample" else "item", format_func=lambda v: t(f"opt_series_{v}"),
+                            horizontal=True, help=t("opt_series_are_help"))
+        unit = st.text_input(t("opt_unit"), key="unit", placeholder=t("opt_unit_ph"), help=t("opt_unit_help"))
     opt = (stockout_col, planner_col, price_col)
     special = {stockout_col, planner_col}  # these aren't outside factors (price can be both)
     factor_opts = [c for c in value_opts if c != value_col and c not in special]
@@ -534,6 +539,8 @@ if coarser and len(y_all) > core.window_steps(freq, core.WINDOW_YEARS[freq]):
     st.info(t("tip_coarser", freq=t(f"freq_{freq_label}").lower(), years=round(len(y_all) / core.YEAR_STEPS[freq]),
               coarser=t(f"freq_{coarser}").lower()), icon="💡")
 
+# What the results depend on: used for the All series cache and the forecast CSV's version id
+base_sig = (data_id, date_col, value_col, series_col, tuple(factors), freq, agg, fill, m, country, win_years)
 tabs = st.tabs([t("tab_analysis"), t("tab_anom"), t("tab_forecast"), t("tab_all"), t("tab_help"),
                 t("tab_method")])
 
@@ -1400,6 +1407,11 @@ with tabs[2]:
         with st.expander(t("f_see_numbers")):
             st.dataframe(fc_table, width="stretch", hide_index=True)
         report_slot = st.container()  # filled in at the very end, once "All series" has run
+        contract = core.forecast_contract(target, fidx, r["mean"], r["lower"], r["upper"], series_are=series_are,
+                                          freq=freq, unit=unit, level=level, model=pick,
+                                          version=core.forecast_version(pd.Timestamp.now(), base_sig, horizon, level, pick))
+        st.download_button(t("dl_forecast_csv"), contract.to_csv(index=False),
+                           f"forecast_{str(target).replace(' ', '_')}.csv", "text/csv", key="dl_forecast_csv")
         forecast_ctx = dict(results=ok, best=best, pick=pick, fidx=fidx, horizon=horizon, level=level, fva=fva,
                             size=size, folds=len(starts), order=order, slot=report_slot, planner=planner_cmp)
 
@@ -1407,7 +1419,6 @@ with tabs[2]:
 # ---------------------------------------------------------------------------
 # Tab: All series
 # ---------------------------------------------------------------------------
-base_sig = (data_id, date_col, value_col, series_col, tuple(factors), freq, agg, fill, m, country, win_years)
 
 def abc_grid(df):
     """3x3 ABC-XYZ grid with the series names in each cell [DFBP ch.13]: Z (hard) on top, A on the left,
@@ -1507,6 +1518,7 @@ with tabs[3]:
             bar.empty()
 
             rows, fcs, kpi_items = [], [], []
+            run_version = core.forecast_version(pd.Timestamp.now(), sig)
             for name, r in runs.items():
                 Pi, o, h_i, fidx_i = r["P"], r["out"], r["h"], r["fidx"]
                 b = o["best"]
@@ -1532,9 +1544,11 @@ with tabs[3]:
                              "fva": core.value_added(o["results"], b), "steps": h_i, "before": before,
                              "ahead": ahead, "value": value, "basis": basis,
                              "change": (ahead / before - 1) * 100 if before else np.nan})
+                fcs.append(core.forecast_contract(  # the Total too, last, with item and site empty (decision 108)
+                    "Total" if name == "__total__" else name, fidx_i, fc, best_i["lower"], best_i["upper"],
+                    series_are=None if name == "__total__" else series_are, freq=freq, unit=unit, level=95,
+                    model=b, version=run_version).assign(_total=name == "__total__"))
                 if name != "__total__":
-                    fcs.append(pd.DataFrame({"series": name, "date": fidx_i, "forecast": fc,
-                                             "lower": best_i["lower"], "upper": best_i["upper"]}))
                     test_dates = np.concatenate([Pi.y.index[s:s + o["size"]] for s in o["starts"]])
                     price_t = Pi.price.reindex(test_dates).ffill().bfill().to_numpy().reshape(o["actual"].shape) \
                         if Pi.price is not None else None
@@ -1636,11 +1650,16 @@ with tabs[3]:
             fc_all = res_all["forecasts"]
             if len(fc_all):
                 fig = go.Figure()
-                for name, g in fc_all.groupby("series"):
+                for name, g in fc_all[~fc_all["_total"]].groupby("series"):  # the chart shows the series only
                     fig.add_scatter(x=g["date"], y=g["forecast"], name=str(name))
                 st.markdown(f"**{t('all_forecasts')}**")
                 st.plotly_chart(line_layout(fig, 380), width="stretch")
-                st.download_button(t("dl_csv"), fc_all.to_csv(index=False), "all_forecasts.csv", "text/csv")
+                # item / site / unit follow the sidebar as it is now, even if changed after the run
+                own = ~fc_all["_total"]
+                csv_all = fc_all.assign(item=np.where(own & (series_are == "item"), fc_all["series"], ""),
+                                        site=np.where(own & (series_are == "site"), fc_all["series"], ""),
+                                        unit=unit.strip())[core.CONTRACT_COLUMNS]
+                st.download_button(t("dl_csv"), csv_all.to_csv(index=False), "all_forecasts.csv", "text/csv")
 
 
 # ---------------------------------------------------------------------------

@@ -64,6 +64,9 @@ sample series, and keep it only if it is better on most series AND not worse on 
   Streamlit upgrade, check that the button still switches the theme: those names could change.
 
 ## Rules learned the hard way
+- **The forecast CSV is a data contract** (`core.CONTRACT_COLUMNS`, decision 108): same 12 columns in the Forecast
+  and All series tabs, English names in both languages. Never rename, reorder or remove a column; add new ones
+  at the end. `tests/test_contract.py` guards it.
 - Widgets whose labels are translated must use the `stable(...)` helper in `app.py`. Otherwise
   Streamlit forgets the user's choice when the language changes.
 - Don't import `statsmodels.api` (Windows Smart App Control blocks one of its files on this PC).

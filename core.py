@@ -30,6 +30,39 @@ FREQUENCIES = {
     "yearly": ("YS", 1),
 }
 AGGREGATIONS = ["sum", "mean", "last", "max", "min"]
+
+
+# ---------------------------------------------------------------------------
+# The forecast CSV is a data contract (decision 108, handoff section 11.2): other tools may read it, so its columns
+# are never renamed, reordered or removed, and they are the same whatever the screen language. New columns go at
+# the end. The first five are the original ones.
+# ---------------------------------------------------------------------------
+CONTRACT_COLUMNS = ["series", "date", "forecast", "lower", "upper",
+                    "item", "site", "granularity", "unit", "interval_level", "model", "forecast_version"]
+GRANULARITY = {"h": "hour", "D": "day", "W": "week", "MS": "month", "QS": "quarter", "YS": "year"}
+
+
+def forecast_version(when, *inputs):
+    """'2026-12-30 11:05 · a1b2c3': when the file was made, plus a short id of the inputs (data and settings),
+    so two files from the same data and settings share the id even if made at different times."""
+    import hashlib
+    return f"{when:%Y-%m-%d %H:%M} · " + hashlib.md5(repr(inputs).encode()).hexdigest()[:6]
+
+
+def forecast_contract(series, dates, forecast, lower, upper, *, series_are, freq, unit, level, model, version):
+    """One series' forecast as rows of the contract. series_are: "item" or "site" (which field the series name
+    fills; the other stays empty), or None for the Total row (both empty)."""
+    name = str(series)
+    out = pd.DataFrame({"series": name, "date": pd.DatetimeIndex(dates), "forecast": np.asarray(forecast, float),
+                        "lower": np.asarray(lower, float), "upper": np.asarray(upper, float)})
+    out["item"] = name if series_are == "item" else ""
+    out["site"] = name if series_are == "site" else ""
+    out["granularity"] = GRANULARITY.get(freq, str(freq))
+    out["unit"] = (unit or "").strip()
+    out["interval_level"] = int(level)
+    out["model"] = str(model)
+    out["forecast_version"] = version
+    return out[CONTRACT_COLUMNS]
 FILL_METHODS = ["interpolate", "ffill", "zero"]
 HOLIDAY_COUNTRIES = {
     "IT": "Italia", "US": "United States", "GB": "United Kingdom", "DE": "Deutschland",

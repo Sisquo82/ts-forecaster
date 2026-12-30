@@ -795,6 +795,8 @@ GUIDE = {
             "- **Out of stock (1 = yes)**: days when you couldn't sell, so sales show less than real demand.\n"
             "- **My forecast**: your own forecast, graded against the app's.\n"
             "- **Price**: to weigh series by value (units × price) in All series.\n"
+            "- **Each series is a…, Unit of measure**: only for the forecast CSV, so other tools know what the "
+            "numbers are (an item or a site, in pieces, boxes, kg...).\n"
             "- **Outside factors**: columns that move the numbers, like a promotion flag or temperature.\n"
             "- **Public holidays**: a country's holidays, added as a factor automatically.\n\n"
             "*Example: promo = 1 on promotion days lets the app measure the promotion's lift and plan for future "
@@ -806,6 +808,8 @@ GUIDE = {
             "domanda reale.\n"
             "- **La mia previsione**: la tua previsione, valutata contro quella dell'app.\n"
             "- **Prezzo**: per pesare le serie per valore (pezzi × prezzo) in Tutte le serie.\n"
+            "- **Ogni serie è un…, Unità di misura**: solo per il CSV della previsione, così altri strumenti sanno "
+            "cosa sono i numeri (un articolo o un sito, in pezzi, casse, kg...).\n"
             "- **Fattori esterni**: colonne che muovono i numeri, come un indicatore di promozione o la "
             "temperatura.\n"
             "- **Festività nazionali**: le festività di un paese, aggiunte automaticamente come fattore.\n\n"
@@ -1795,7 +1799,8 @@ GUIDE = {
             "- **The chart**: history, the forecast and its band, plus your own forecast if you gave one.\n"
             "- **Next step, Last step, Total, Average** over the horizon.\n"
             "- **See the forecast numbers**: the table, with the band's lower and upper limits.\n"
-            "- **Download Excel report**: summary, analysis, forecast with chart, model comparison, anomalies.\n\n"
+            "- **Download Excel report**: summary, analysis, forecast with chart, model comparison, anomalies.\n"
+            "- **Download forecast CSV**: the forecast as a plain table for other software (see below).\n\n"
             "*Example: a 95% band from 600 to 900 means that, if the future behaves like the tests, the real "
             "value should land in that range 19 times out of 20.*",
             "- **Cosa influenza i numeri** (sopra, con i fattori): l'effetto stimato di ogni fattore per periodo, "
@@ -1804,7 +1809,9 @@ GUIDE = {
             "- **Il grafico**: storia, previsione e sua fascia, più la tua previsione se l'hai data.\n"
             "- **Prossimo periodo, Ultimo periodo, Totale, Media** sull'orizzonte.\n"
             "- **Vedi i numeri della previsione**: la tabella, con i limiti inferiore e superiore della fascia.\n"
-            "- **Scarica il report Excel**: riepilogo, analisi, previsione con grafico, confronto modelli, anomalie.\n\n"
+            "- **Scarica il report Excel**: riepilogo, analisi, previsione con grafico, confronto modelli, anomalie.\n"
+            "- **Scarica il CSV della previsione**: la previsione come tabella semplice per altri programmi (vedi "
+            "sotto).\n\n"
             "*Esempio: una fascia al 95% da 600 a 900 vuol dire che, se il futuro si comporta come nelle prove, il "
             "valore reale dovrebbe cadere in quell'intervallo 19 volte su 20.*",
         ),
@@ -1829,14 +1836,23 @@ GUIDE = {
             "**Combinations.** When \"Combination of top 3\" wins, the forecast is the average of the three best "
             "models: averaging different methods usually beats picking one.\n\n"
             "**Staying positive.** The book keeps forecasts positive with a log transformation; the app simply cuts "
-            "at zero, which is enough when the band already comes from real errors.",
+            "at zero, which is enough when the band already comes from real errors.\n\n"
+            "**The forecast CSV** has the same 12 columns in this tab and in All series, in English whatever the "
+            "screen language, so a planning tool can read it: series, date, forecast, lower, upper, item, site, "
+            "granularity, unit, interval_level, model (a fixed code such as lgbm), forecast_version (when the file "
+            "was made, plus an id that stays the same for the same data and settings).",
             "**La fascia presume che il futuro si comporti come nelle prove.** Un nuovo concorrente, un cambio di "
             "prezzo o una crisi possono spingere la realtà fuori: la fascia misura l'incertezza nota, non le "
             "sorprese.\n\n"
             "**Combinazioni.** Quando vince \"Combinazione dei migliori 3\", la previsione è la media dei tre "
             "modelli migliori: fare la media di metodi diversi di solito batte sceglierne uno.\n\n"
             "**Restare positivi.** Il libro mantiene le previsioni positive con una trasformazione logaritmica; "
-            "l'app taglia semplicemente a zero, il che basta quando la fascia viene già dagli errori reali.",
+            "l'app taglia semplicemente a zero, il che basta quando la fascia viene già dagli errori reali.\n\n"
+            "**Il CSV della previsione** ha le stesse 12 colonne in questa scheda e in Tutte le serie, in inglese "
+            "qualunque sia la lingua dello schermo, così uno strumento di pianificazione può leggerlo: series, date, "
+            "forecast, lower, upper, item, site, granularity, unit, interval_level, model (un codice fisso come "
+            "lgbm), forecast_version (quando è stato creato il file, più un codice che resta uguale per gli stessi "
+            "dati e impostazioni).",
         ),
         "sources": [
             {"book": "FPP", "where": ("Section 5.5 Distributional forecasts and prediction intervals",
@@ -1947,7 +1963,8 @@ GUIDE = {
             "- **Where to focus: ABC-XYZ grid**: A = the series making up the first 60% of the forecast, B = up to 80%, C = the "
             "rest; X = easy (a simple average misses by under 15%), Y = moderate, Z = hard (over 30%).\n"
             "- **Expected change**: next period vs the same period last year, per series.\n"
-            "- **Forecasts**: every series on one chart, and a CSV download.\n\n"
+            "- **Forecasts**: every series on one chart, and the forecast CSV (same columns as the Forecast tab, 95% band, "
+            "with the Total as the last rows).\n\n"
             "*Example: AZ series (important and hard) deserve a planner's attention; CX series (small and easy) can "
             "be left to the app.*",
             "- **Il tuo portafoglio in sintesi**: l'**Errore di portafoglio**, gli errori di prova di tutte le serie sommati, divisi per le vendite reali "
@@ -1956,7 +1973,8 @@ GUIDE = {
             "- **Dove concentrarsi: griglia ABC-XYZ**: A = le serie che fanno il primo 60% della previsione, B = fino all'80%, C = il "
             "resto; X = facile (una semplice media sbaglia meno del 15%), Y = moderata, Z = difficile (oltre il 30%).\n"
             "- **Variazione attesa**: prossimo periodo rispetto allo stesso periodo dell'anno scorso, per serie.\n"
-            "- **Previsioni**: tutte le serie in un grafico, e un download CSV.\n\n"
+            "- **Previsioni**: tutte le serie in un grafico, e il CSV della previsione (stesse colonne della scheda "
+            "Previsione, fascia al 95%, con il Totale nelle ultime righe).\n\n"
             "*Esempio: le serie AZ (importanti e difficili) meritano l'attenzione di un pianificatore; le CX "
             "(piccole e facili) si possono lasciare all'app.*",
         ),

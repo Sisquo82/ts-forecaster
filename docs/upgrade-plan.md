@@ -432,6 +432,16 @@ stays as the pilot (the outside reader hasn't answered yet; adjust in one pass i
        fair way", "every model", "every seasonal series"), the hourly "events" and out-of-stock markers checked
        against the code, message names matched to the screen. Not checked: yellow sources (DFBP, MMTSF) need the PC.
 
+### After the handoff: the data contract (30 Dec 2026)
+108. **The forecast CSV becomes a data contract** (handoff 11.2, step towards module 2 "demand planning", which is
+    design only for now). The 5 original columns stay first and unchanged (checked: the 84 old rows are identical);
+    added at the end: item, site, granularity, unit, interval_level, model, forecast_version. Choices from the
+    interview: the series name fills item or site from a new "Each series is a…" choice (sample: site); one optional
+    "Unit of measure" box; English column names in both languages; the CSV in both tabs (Forecast tab: the chosen
+    80/90/95% level and the model shown; All series: 95%, Total as the last rows, item and site empty). model is the
+    fixed code (lgbm, combo, bottom_up...); forecast_version = when the file was made + an id of the data and
+    settings. Item/site/unit follow the sidebar at download time, so changing them needs no rerun.
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

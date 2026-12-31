@@ -16,7 +16,7 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
 | B1 | ~~Check the 🟡 book references~~ **Done 30 Dec 2026** (decision 110) | | | |
 | B2 | ~~Benchmark choice vs DFBP ch.10~~ **Confirmed 30 Dec 2026** (decision 110) | | | |
 | B3 | Live check with your real PJM file | You | 🟢 | Medium |
-| C1 | Bug: "mirror" lasting changes | Session (PC for MMTSF ch.6) | 🟡 | High |
+| C1 | ~~Bug: "mirror" lasting changes~~ **Fixed 31 Dec 2026** (decision 111) | | | |
 | C2 | Known issue: very short daily files read as monthly | Session | 🟢 | Medium |
 | C3 | Excel report still uses the old dark blue | Session | 🟢 | Low |
 | D1 | "What if" scenarios | Interview first | 🔴 | Portfolio value: high |
@@ -84,7 +84,7 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
 
 ## C. Known bugs and gaps
 
-### C1. "Mirror" lasting changes on daily data
+### C1. "Mirror" lasting changes on daily data: ✅ fixed 31 Dec 2026 (decision 111)
 - **What:** near the start of a series, the lasting-change check compares with the year *after*, so a real change
   can also show up as a fake opposite change one year earlier (test: a planted +25% on 1 Sep 2017 also reported
   −23.7% on 31 Aug 2016). Strong yearly cycles (energy, tourism) are most affected; the sample is fine.
@@ -93,6 +93,7 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
 - **Done when:** the planted test shows one change, the sample is unchanged, all tests green.
 - **Recorded in:** `docs/upgrade-plan.md` after decision 57; the guide entry "Lasting changes" tells readers a fix
   is planned.
+- **Result:** new method (decision 111); all "Done when" checks pass, and Torino now reads 6 May 2024 (was 8 May).
 
 ### C2. Very short daily files read as monthly (known issue 3)
 - **What:** a file with only days 1-12 of one month (e.g. 01/03 … 10/03) is read as monthly. You hit it on your

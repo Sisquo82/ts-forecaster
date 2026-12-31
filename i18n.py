@@ -855,14 +855,14 @@ _T = {
     "fi_shift_down": ("down", "sceso"),
     "sh_title": ("Lasting changes", "Cambiamenti duraturi"),
     "sh_caption": ("Unlike an anomaly (one odd period), here the series moved to a new normal: a competitor, a "
-                   "price change, a lost or new customer. Seasonal swings are ruled out by comparing with the "
-                   "same time of the other year. The dashed line on the chart marks the change.",
+                   "price change, a lost or new customer. Seasonal swings, promotions and holidays are taken out first, "
+                   "so they aren't mistaken for a change. The dashed line on the chart marks the change.",
                    "A differenza di un'anomalia (un periodo strano), qui la serie è passata a una nuova normalità: "
-                   "un concorrente, un cambio di prezzo, un cliente perso o nuovo. Le oscillazioni stagionali sono "
-                   "escluse confrontando con lo stesso periodo dell'altro anno. La linea tratteggiata sul grafico "
-                   "segna il cambiamento."),
-    "sh_none": ("✅ No lasting change of 10% or more (checked with {w} on each side of every date).",
-                "✅ Nessun cambiamento duraturo del 10% o più (verificato con {w} prima e dopo ogni data)."),
+                   "un concorrente, un cambio di prezzo, un cliente perso o nuovo. Stagionalità, promozioni e festività "
+                   "vengono tolte prima, così non vengono scambiate per un cambiamento. La linea tratteggiata sul "
+                   "grafico segna il cambiamento."),
+    "sh_none": ("✅ No lasting change of 10% or more (a change must hold for at least {w}).",
+                "✅ Nessun cambiamento duraturo del 10% o più (un cambiamento deve durare almeno {w})."),
     "sh_hourly_off": ("ℹ️ Not checked on hourly data: hour-by-hour series (like energy use) swing with the weather "
                       "for days or weeks, and those spells look like lasting changes. To check, switch to daily, "
                       "weekly or monthly data under Time settings.",
@@ -1087,9 +1087,10 @@ band made from the other blocks only.
 ### 7 · Anomalies and lasting changes
 - **Anomalies**: each point is compared with what trend, seasonality and known factors predict; points that
   are unusually far off (measured with a method that big outliers can't distort) are flagged.
-- **Lasting changes**: for every date, the typical level in the weeks after is compared with the weeks before.
-  Seasonal jumps (the Christmas rush) happen every year, so the same comparison one year earlier is
-  subtracted; what's left, if it's at least 10% and lasts, is a real change in level.
+- **Lasting changes**: the series is described without any change (trend, weekly pattern, a smooth yearly
+  wave, promotions and holidays), then the app looks for the date where "the level jumped and stayed" explains
+  most of what is left. A change counts if it is at least 10%, stands out clearly from the normal ups and downs,
+  and holds; its size is shown with the season taken out.
 - **Hourly data**: each hour is compared with the same hour on the same weekday, so quiet weekend mornings are
   not flagged as drops. Unusual hours close together are grouped into one **event** (a heatwave, an outage).
   Lasting changes are not checked on hourly data: weather spells of a few days look like changes in level.
@@ -1174,9 +1175,10 @@ ogni blocco di test è verificato con una fascia costruita solo dagli altri bloc
 - **Anomalie**: ogni punto è confrontato con ciò che prevedono tendenza, stagionalità e fattori noti; i punti
   insolitamente lontani (misurati con un metodo che i grandi valori anomali non possono falsare) vengono
   segnalati.
-- **Cambiamenti duraturi**: per ogni data, il livello tipico nelle settimane dopo viene confrontato con quello
-  delle settimane prima. I salti stagionali (la corsa di Natale) si ripetono ogni anno, quindi si sottrae lo
-  stesso confronto di un anno prima; ciò che resta, se è almeno del 10% e dura, è un vero cambio di livello.
+- **Cambiamenti duraturi**: la serie viene descritta senza alcun cambiamento (tendenza, ritmo settimanale, un'onda
+  annuale morbida, promozioni e festività), poi l'app cerca la data in cui "il livello è saltato ed è rimasto lì"
+  spiega di più ciò che resta. Un cambiamento conta se è almeno del 10%, spicca chiaramente rispetto ai normali
+  alti e bassi e dura; la sua ampiezza è mostrata senza la stagionalità.
 - **Dati orari**: ogni ora è confrontata con la stessa ora dello stesso giorno della settimana, così le mattine
   tranquille del fine settimana non vengono segnalate come cali. Le ore insolite vicine tra loro sono raggruppate
   in un unico **evento** (un'ondata di caldo, un guasto). I cambiamenti duraturi non vengono cercati sui dati

@@ -1555,35 +1555,36 @@ GUIDE = {
         "title": ("Lasting changes", "Cambiamenti duraturi"),
         "tldr": (
             "Not one odd day but a new normal: the series moved to a different level and stayed there, e.g. after a "
-            "competitor opened nearby. Seasonal swings are ruled out by comparing with the same time of the other "
-            "year.",
+            "competitor opened nearby. Seasonal swings, promotions and holidays are taken out first, so they aren't "
+            "mistaken for a change.",
             "Non un giorno strano ma una nuova normalità: la serie si è spostata su un altro livello e ci è "
-            "rimasta, per esempio dopo l'apertura di un concorrente vicino. Le oscillazioni stagionali vengono "
-            "escluse confrontando con lo stesso periodo dell'altro anno.",
+            "rimasta, per esempio dopo l'apertura di un concorrente vicino. Stagionalità, promozioni e festività "
+            "vengono tolte prima, così non vengono scambiate per un cambiamento.",
         ),
         "what": (
-            "A line per change: when it happened, how big it was (%), and the typical level before and after. "
-            "The anomaly chart marks each change with a dashed red line. A change counts only if it is 10% or more "
-            "and the rest of the series stays on the new side.\n\n"
-            "*Example: the sample's Torino shop drops about 24% around 8 May 2024 and never comes back: a planted "
+            "A line per change: when it happened, how big it was (%, with the season taken out), and the typical "
+            "level before and after. The anomaly chart marks each change with a dashed red line. A change counts "
+            "only if it is 10% or more and stands out clearly from the normal ups and downs.\n\n"
+            "*Example: the sample's Torino shop drops about 24% around 6 May 2024 and never comes back: a planted "
             "competitor.*",
-            "Una riga per cambiamento: quando è successo, quanto è grande (%), e il livello tipico prima e dopo. Il "
-            "grafico delle anomalie segna ogni cambiamento con una linea rossa tratteggiata. Un cambiamento conta "
-            "solo se è del 10% o più e il resto della serie resta dalla nuova parte.\n\n"
-            "*Esempio: il negozio di Torino del campione cala di circa il 24% intorno all'8 maggio 2024 e non torna "
+            "Una riga per cambiamento: quando è successo, quanto è grande (%, senza la stagionalità), e il livello "
+            "tipico prima e dopo. Il grafico delle anomalie segna ogni cambiamento con una linea rossa tratteggiata. "
+            "Un cambiamento conta solo se è del 10% o più e spicca chiaramente rispetto ai normali alti e bassi.\n\n"
+            "*Esempio: il negozio di Torino del campione cala di circa il 24% intorno al 6 maggio 2024 e non torna "
             "più su: un concorrente inserito apposta.*",
         ),
         "how": (
-            "For every date, the typical level in the weeks after it (9 weeks on daily data) is compared with the "
-            "weeks before. A seasonal jump, like the Christmas rush, would look like a change too, so the same "
-            "comparison is made one year earlier and subtracted: seasonal jumps repeat every year and cancel out, "
-            "real changes don't. Promotions and holidays are removed first, so a run of promotions isn't mistaken "
-            "for a change.",
-            "Per ogni data, il livello tipico nelle settimane dopo (9 settimane sui dati giornalieri) viene "
-            "confrontato con quello delle settimane prima. Un salto stagionale, come la corsa di Natale, sembrerebbe "
-            "anch'esso un cambiamento, quindi lo stesso confronto viene fatto un anno prima e sottratto: i salti "
-            "stagionali si ripetono ogni anno e si annullano, i cambiamenti veri no. Promozioni e festività vengono "
-            "tolte prima, così una serie di promozioni non viene scambiata per un cambiamento.",
+            "First the app describes what the series would do with no change at all: its trend, its weekly rhythm, a "
+            "smooth yearly wave, and the effect of promotions and holidays. Then it tries every date and asks: if "
+            "the level had jumped here and stayed, how much more would that explain? The best date is kept if the "
+            "jump is 10% or more and stands out clearly from the normal ups and downs; the search then repeats, up "
+            "to three changes, each at least a window apart (9 weeks on daily data).",
+            "Prima l'app descrive cosa farebbe la serie senza alcun cambiamento: la tendenza, il ritmo settimanale, "
+            "un'onda annuale morbida e l'effetto di promozioni e festività. Poi prova ogni data e si chiede: se il "
+            "livello fosse saltato qui e fosse rimasto lì, quanto in più spiegherebbe? La data migliore viene tenuta "
+            "se il salto è del 10% o più e spicca chiaramente rispetto ai normali alti e bassi; poi la ricerca "
+            "riparte, fino a tre cambiamenti, ciascuno ad almeno una finestra di distanza (9 settimane sui dati "
+            "giornalieri).",
         ),
         "why": (
             "A lasting change makes old history misleading: a model that averages over the old, higher level will "
@@ -1594,27 +1595,34 @@ GUIDE = {
             "l'oggi, e porta alla domanda \"cosa è cambiato?\".",
         ),
         "deep": (
+            "**Why not just compare with last year.** Comparing each date's jump with the same date a year earlier "
+            "sounds natural, but a hot summer followed by a mild one then looks like a change, and a real change "
+            "echoes as a fake opposite one a year later. Fitting the season and the change together avoids both: "
+            "on 11 real energy series the app went from 25 false changes to none (decision 111).\n\n"
             "**Shifts in models.** In a regression, a lasting change can be modelled with a before/after (0/1) "
             "column, an *intervention variable*. The app tried feeding detected changes to its models: it didn't "
             "improve the tested accuracy, so it isn't done.\n\n"
-            "**Known limits.** Near the start of a series, the check compares with the year *after* instead, so a "
-            "real change can also show a mirror-image \"change\" a year earlier (a fix is planned). The % shown is "
-            "the raw jump, seasonal movement included, so it can differ from the true size of the change.\n\n"
+            "**Limits.** A change in the first or last few weeks can't be confirmed yet (it needs a window after "
+            "it). With only two years of data, a change and an unusual year can look alike, so the bar is strict. "
             "**Not on hourly data**: weather spells of a few days look like changes in level there.",
+            "**Perché non confrontare semplicemente con l'anno prima.** Confrontare il salto di ogni data con la "
+            "stessa data dell'anno prima sembra naturale, ma un'estate calda seguita da una mite sembra allora un "
+            "cambiamento, e un cambiamento vero torna come un falso cambiamento opposto un anno dopo. Stimare "
+            "insieme stagionalità e cambiamento evita entrambi: su 11 serie reali di energia l'app è passata da 25 "
+            "falsi cambiamenti a nessuno (decisione 111).\n\n"
             "**Cambiamenti nei modelli.** In una regressione, un cambiamento duraturo si può rappresentare con una "
             "colonna prima/dopo (0/1), una *variabile di intervento*. L'app ha provato a dare ai modelli i "
             "cambiamenti trovati: la precisione nelle prove non è migliorata, quindi non lo fa.\n\n"
-            "**Limiti noti.** Vicino all'inizio di una serie, il controllo confronta invece con l'anno *dopo*, "
-            "quindi un cambiamento vero può mostrare anche un \"cambiamento\" speculare un anno prima (una "
-            "correzione è prevista). La % mostrata è il salto grezzo, movimento stagionale compreso, quindi può "
-            "differire dalla vera ampiezza del cambiamento.\n\n"
-            "**Non sui dati orari**: lì periodi di meteo particolare di qualche giorno sembrano cambi di livello.",
+            "**Limiti.** Un cambiamento nelle prime o ultime settimane non può ancora essere confermato (serve una "
+            "finestra dopo). Con soli due anni di dati, un cambiamento e un anno insolito si somigliano, quindi la "
+            "soglia è severa. **Non sui dati orari**: lì periodi di meteo particolare di qualche giorno sembrano "
+            "cambi di livello.",
         ),
         "sources": [
             {"book": "FPP", "where": ("Section 7.4, part \"Intervention variables\" (level shifts)",
                                       "Sezione 7.4, parte \"Intervention variables\" (cambi di livello)"),
              "url": FPP + "07-regression.html#intervention-variables", "status": "green", "checked": "2026-12-23"},
-            {"book": "MMTSF", "where": ("Section 6.4 Drift detection in forecasting", "Sezione 6.4 Drift detection in forecasting"),
+            {"book": "MMTSF", "where": ("Section 6.4.2 Detecting concept drift via residuals (offline changepoint search)", "Sezione 6.4.2 Detecting concept drift via residuals (ricerca offline dei punti di cambiamento)"),
              "url": None, "status": "green", "checked": "2026-12-30"},
         ],
     },

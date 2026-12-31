@@ -179,7 +179,7 @@ At medium sensitivity the PJM file flagged 243 single hours in 2 years, mostly r
     rejects), then drawn as bars (Excel picks a date axis by itself for date labels), then the legend covered
     the dates. All three fixed and confirmed in Excel. Lesson: test report charts in real Excel, not LibreOffice.
 
-**Planned, not done: "mirror" lasting changes on daily data.** Near the start of a series, the check compares
+**Fixed in decision 111: "mirror" lasting changes on daily data.** Near the start of a series, the check compares
 each date with the same date one year *later*. A real change then also shows up a year early, the other way
 round (test: a planted +25% on 1 Sep 2017 was reported as -23.7% on 31 Aug 2016, on daily totals). Strong yearly
 cycles (energy, tourism) are most affected; the sample passes. To fix on the PC, checked against MMTSF ch.6.
@@ -456,6 +456,30 @@ stays as the pilot (the outside reader hasn't answered yet; adjust in one pass i
     anomaly thresholds 6 / 4.5 / 3.5 (tuned in-house on the sample) and Complex Exponential Smoothing (in neither
     book). **Decision 78 confirmed by DFBP 10.1:** naive is too easy to beat; try a few moving averages and keep the
     best, which is the app's benchmark. The Forecastability entry now says so. Totals: 104 green, 2 red, 0 yellow.
+
+111. **Lasting changes rebuilt (to-do C1, MMTSF 6.4.2).** The old check compared each date's jump with the same date's
+    jump a year earlier (or later, near the start): hot vs mild summers looked like changes, and real changes echoed
+    a year away. New method: describe the series without any change (trend, weekly pattern, 8 smooth yearly
+    sine/cosine pairs on daily data, promotions and holidays), then search for the level step that explains most of
+    what is left (all dates in one pass), keep it if it is 10% or more and its F-statistic is 30 or more (daily
+    values counted per week), and repeat up to 3 times. The % shown is now the step's size with the season removed.
+    Tried in a scratch copy first (seasonal decomposition + local medians, then a step regression; the second won).
+    Measured on the 11 PJM regions (last 4 years of daily totals; weekly and monthly sums of the same), clean and
+    with a planted +25% step at 60% of the series:
+
+    | | Old: false changes | Old: planted found | Old: echoes | New: false changes | New: planted found | New: echoes |
+    |---|---|---|---|---|---|---|
+    | Daily | 33 | 8 / 11 | 1 | **0** | 8 / 11 | **0** |
+    | Weekly | 32 | 11 / 11 | 1 | **0** | 9 / 11 | **0** |
+    | Monthly | 8 | 11 / 11 | 0 | **0** | 9 / 11 | **0** |
+
+    On the last 3 years (daily): old 25 false / 3 of 11 found / 8 echoes; new 0 / 9 of 11 / 0. Sizes found: old
+    +10% to +56% (season mixed in), new +16% to +30% for a true +25%. The misses are planted steps landing in a
+    Christmas-to-January stretch, where the yearly wave and a step look alike: the method then stays silent rather
+    than guess. Sample: Milano and Roma none, Torino 6 May 2024, -23.5% (was 8 May, -23.5%) on daily, weekly and
+    monthly views; golden file refreshed for that one line. Weekly and monthly leave the holiday share out (the
+    busiest weeks are holiday weeks, so the two fought). New test `tests/test_lasting_changes.py` fails on the old
+    method and passes on the new one.
 
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.

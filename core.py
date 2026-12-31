@@ -1383,67 +1383,97 @@ def group_events(an: pd.DataFrame, max_gap: int = EVENT_GAP) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=cols)
 
 
-SHIFT_WINDOW = {"h": 336, "D": 63, "W": 9, "MS": 4, "QS": 2, "YS": 2}  # steps compared on each side
+SHIFT_WINDOW = {"h": 336, "D": 63, "W": 9, "MS": 4, "QS": 2, "YS": 2}  # shortest stretch a change must hold for
 SHIFT_MIN = 0.10  # a lasting change smaller than 10% isn't worth flagging to a business user
+SHIFT_F_MIN = 30  # how strongly a step must stand out from the normal ups and downs (an F-statistic)
+SHIFT_BLOCK = {"D": 7}  # daily values within a week move together: count weeks, not days, as independent points
+
+
+def _shift_design(index, m, freq, X):
+    """What the series does WITHOUT any lasting change: a level and a straight trend, the weekly pattern, a smooth
+    yearly wave (sine/cosine pairs on the calendar date, as in decision 90) and the known factors."""
+    n = len(index)
+    cols = [np.ones(n), np.arange(n) / n]
+    if 1 < m <= 24:  # one on/off column per position in the season (e.g. weekday), like the Regression model
+        pos = np.arange(n) % m
+        cols += [(pos == k).astype(float) for k in range(1, m)]
+    year = {"D": 365.25, "W": 52.18, "MS": 12, "QS": 4}.get(freq)
+    if year and n >= 1.5 * year and not (1 < m <= 24 and abs(m - year) < 1):  # monthly/quarterly columns = the year
+        phase = index.dayofyear.to_numpy() / 365.25
+        waves = {"D": 8, "W": 12}.get(freq, max(1, int(year // 2) - 1))  # 8 pairs can follow a 3-week Christmas rush
+        for k in range(1, waves + 1):
+            cols += [np.sin(2 * np.pi * k * phase), np.cos(2 * np.pi * k * phase)]
+    if X is not None and freq != "D" and "holiday" in X.columns:
+        # Weekly/monthly: a holiday is only a share of the period, and the busiest weeks (Christmas) are holiday
+        # weeks too, so the two pull against each other; the yearly wave already carries fixed-date holidays.
+        X = X.drop(columns="holiday")
+    Xu, _ = _usable(X, None)
+    if Xu is not None:
+        cols += [Xu[c].to_numpy(float) for c in Xu.columns]
+    return np.column_stack(cols)
+
+
+def _best_step(z, B, L, taken):
+    """Which date, if the level jumped there and stayed, would explain most of what B leaves unexplained?
+    Tries every date in one pass (cumulative sums), instead of refitting a regression per date.
+    Returns (position, share of the unexplained part it explains), or None."""
+    n = len(z)
+    Q, _ = np.linalg.qr(B)
+    rest = z - Q @ (Q.T @ z)                                 # what the base model can't explain
+    tail_rest = np.cumsum(rest[::-1])[::-1]                  # sum from each date to the end
+    tail_Q = np.cumsum(Q[::-1], axis=0)[::-1]
+    size = (n - np.arange(n)) - np.sum(tail_Q ** 2, axis=1)  # how much of the step the base model can't mimic
+    gain = np.where(size > 1e-9, tail_rest ** 2 / np.where(size > 1e-9, size, 1), 0)
+    allowed = np.zeros(n, bool)
+    allowed[L:n - L + 1] = True                              # a change needs a full window before and after
+    for t in taken:
+        allowed[max(0, t - L):t + L] = False                 # and must be a window away from another change
+    if not allowed.any():
+        return None
+    c = int(np.argmax(np.where(allowed, gain, -1)))
+    return c, gain[c] / max(float(rest @ rest), 1e-12)
 
 
 def detect_shifts(y: pd.Series, m: int, freq: str, X: pd.DataFrame | None = None, max_shifts=3):
-    """Lasting changes in level (a competitor opens, a price change, a new contract) [MMTSF ch.6.4].
+    """Lasting changes in level (a competitor opens, a price change, a new contract) [MMTSF 6.4.2].
     Unlike an anomaly (one odd day), the series moves to a new level and stays there.
-    How: for every date, compare the typical level in the weeks after it with the weeks before it.
-    Seasonal swings (the Christmas rush) also look like jumps, so we subtract the same comparison
-    one year earlier (or later): a seasonal jump happens every year and cancels out; a real shift
-    doesn't. Returns a list of {"date", "change" (in %), "before", "after"} (levels in the data's units)."""
+    How: describe the series without any change (trend + weekly pattern + smooth yearly wave + promotions and
+    holidays), then look for the date where "the level jumped and stayed" explains the most of what is left, add
+    it, and look again (up to 3 times). A change counts if it is 10% or more and stands out strongly (F >= 30).
+    Rebuilt 31 Dec 2026 (decision 111): the old method compared each date's jump with the same date in another
+    year, which let hot and mild summers look like changes and echoed real changes a year earlier or later.
+    Returns a list of {"date", "change" (in %, season removed), "before", "after"} (levels in the data's units)."""
     L = SHIFT_WINDOW.get(freq, 4)
-    year = {"D": 364, "W": 52, "MS": 12, "QS": 4}.get(freq)  # 364 days keeps weekdays aligned
     n = len(y)
     if n < 2 * L + 2:
         return []
-    use_log = bool((y > 0).all())
-    z = np.log(y) if use_log else y / max(np.abs(y).mean(), 1e-9)
-    # Remove known one-off effects (promotions, holidays) so a run of promos doesn't look like a shift
-    Xu, _ = _usable(X, None)
-    if Xu is not None:
-        fit = OLS(z.to_numpy(), add_constant(Xu, has_constant="add")).fit()
-        z = z - (fit.fittedvalues - fit.params["const"])
-    if freq in ("D", "h") and 1 < m <= 168:  # smooth away the weekly/daily rhythm
-        z = z.rolling(m, center=True, min_periods=1).mean()
-    v = z.to_numpy(float)
-
-    local = np.full(n, np.nan)  # level after minus level before, at each date
-    for c in range(L, n - L + 1):
-        local[c] = np.median(v[c:c + L]) - np.median(v[c - L:c])
-    compare_year = year is not None and n >= year + 2 * L
-    excess = local.copy()
-    if compare_year:
-        for c in range(L, n - L + 1):
-            other = c - year if c - year >= L else c + year  # same date in the other year
-            excess[c] = local[c] - local[other] if L <= other <= n - L and np.isfinite(local[other]) else np.nan
-    limit = np.log1p(SHIFT_MIN) if use_log else SHIFT_MIN
-    if not compare_year:
-        limit *= 1.5  # no way to rule out seasonality: be stricter
-    hit = (np.abs(local) >= limit) & (np.abs(excess) >= limit) & (np.sign(local) == np.sign(excess))
-
-    found, c = [], L
-    while c <= n - L:  # each run of flagged dates = one shift, placed where the jump is biggest
-        if not hit[c]:
-            c += 1
-            continue
-        end = c
-        while end + 1 <= n - L and hit[end + 1]:
-            end += 1
-        best = c + int(np.nanargmax(np.abs(excess[c:end + 1])))
-        # Lasting: the whole rest of the series stays on the new side
-        rest = np.median(v[best:]) - np.median(v[best - L:best])
-        if np.sign(rest) == np.sign(local[best]) and abs(rest) >= 0.5 * abs(local[best]):
-            found.append(best)
-        c = end + L  # the next shift must be at least one window later
-    found = sorted(sorted(found, key=lambda i: -abs(local[i]))[:max_shifts])
+    use_log = bool((y > 0).all())  # on a log scale a +10% change is the same size at any level
+    z = (np.log(y) if use_log else y / max(np.abs(y).mean(), 1e-9)).to_numpy(float)
+    base = _shift_design(y.index, m, freq, X)
+    pct = lambda b: (np.exp(b) - 1) if use_log else b  # a step's size as a plain share (0.10 = 10%), up or down
+    step = lambda t: (np.arange(n) >= t).astype(float)  # 0 before the change, 1 from the change on
+    steps = []
+    for _ in range(max_shifts):
+        B = np.column_stack([base] + [step(t) for t in steps])
+        found = _best_step(z, B, L, steps)
+        if found is None:
+            break
+        c, share = found
+        coef = np.linalg.lstsq(np.column_stack([B, step(c)]), z, rcond=None)[0]
+        f_stat = share / max(1 - share, 1e-9) * max((n - B.shape[1]) / SHIFT_BLOCK.get(freq, 1), 1)
+        if f_stat < SHIFT_F_MIN or abs(pct(coef[-1])) < SHIFT_MIN:
+            break  # nothing (more) that stands out enough
+        steps.append(c)
+    steps.sort()
+    if not steps:
+        return []
+    coef = np.linalg.lstsq(np.column_stack([base] + [step(t) for t in steps]), z, rcond=None)[0]
     out = []
-    for i in found:
+    for j, i in enumerate(steps):
+        b = coef[base.shape[1] + j]  # the size of this change, with season, trend and factors taken out
         before, after = float(y.iloc[i - L:i].median()), float(y.iloc[i:i + L].median())
-        change = (np.exp(local[i]) - 1) * 100 if use_log else (after / before - 1) * 100 if before else np.nan
-        out.append({"date": y.index[i], "change": float(change), "before": before, "after": after})
+        out.append({"date": y.index[i], "change": float(pct(b) * 100),
+                    "before": before, "after": after})
     return out
 
 

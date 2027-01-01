@@ -19,7 +19,7 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
 | C1 | ~~Bug: "mirror" lasting changes~~ **Fixed 31 Dec 2026** (decision 111) | | | |
 | C2 | ~~Short daily files read as monthly~~ **Fixed 1 Jan 2027** (decision 112) | | | |
 | C3 | ~~Excel report still uses the old blue~~ **Fixed 1 Jan 2027** | | | |
-| C4 | Memory: the PJM hourly file peaks at about 860 MB (Cloud guarantees only 690 MB) | Session | 🟡 | Medium |
+| C4 | ~~Memory on big hourly files~~ **Left as a known limit, 1 Jan 2027** (measurements in C4) | | | |
 | D1 | "What if" scenarios | Interview first | 🔴 | Portfolio value: high |
 | D2 | Working-days option for monthly data | Interview first | 🟡 | Medium |
 | D3 | Lagged promotion effects | Needs a real file | 🟡 | Low |
@@ -115,7 +115,7 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
 - **How:** change `BLUE` in `report.py`, open a report in real Excel (lesson from decision 57), light and dark.
 - **Done when:** report and app share the same palette.
 
-### C4. Memory on a big hourly file
+### C4. Memory on a big hourly file: ⏸️ left as a known limit (Francesco, 1 Jan 2027)
 - **What:** with the PJM file (12 series, 121,296 hours each), one visitor running every tab peaks at about
   **860 MB** (measured 1 Jan 2027, fresh server). Streamlit Community Cloud gives an app between **690 MB and
   2.7 GB** ("as of February 2024", docs.streamlit.io, Manage your app → Resource limits). Over the limit, visitors

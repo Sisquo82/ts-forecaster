@@ -481,6 +481,16 @@ stays as the pilot (the outside reader hasn't answered yet; adjust in one pass i
     busiest weeks are holiday weeks, so the two fought). New test `tests/test_lasting_changes.py` fails on the old
     method and passes on the new one.
 
+112. **Short files whose dates fit two readings: the user picks (to-do C2, known issue 3).** A file like 01/03/2024 …
+    10/03/2024 is ten days in March (day first) or January to October (month first); nothing in the file decides.
+    Francesco chose: show a choice under the date column only in that case, day first preselected (the Italian and
+    European order). `core.date_readings` spots the case (both readings valid for every row, both evenly spaced,
+    and different); longer files never trigger it, because the wrong reading jumps. Italian short daily and monthly
+    files are now right without a click; short US-style files need one click. The frequency is guessed again when
+    the reading changes (found on screen: it kept "monthly" and showed "only 1 time step"). Tests: known issue 3
+    now passes; the weekly/monthly/quarterly brute-force test accepts "the right reading is offered" for ambiguous
+    short files; a new brute-force test checks the default and the choice. Sample numbers identical.
+
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
 - Model engine and line-up above (except LightGBM), applicability rules, ensemble, conformal bands, Advanced model picker.

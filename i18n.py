@@ -109,6 +109,13 @@ _T = {
                       "Le festività del Paese vengono aggiunte automaticamente come fattore esterno."),
     "sb_time": ("3 · Time settings", "3 · Impostazioni temporali"),
     "freq": ("One data point per…", "Un dato ogni…"),
+    "dates_two_ways": ("⚠️ These dates can be read two ways", "⚠️ Queste date si possono leggere in due modi"),
+    "dates_two_ways_help": ("The file is short and every date fits both orders (day/month and month/day), so the app "
+                            "can't tell. Day first is the Italian and European order.",
+                            "Il file è corto e ogni data va bene in entrambi gli ordini (giorno/mese e mese/giorno), "
+                            "quindi l'app non può capirlo da sola. Giorno prima è l'ordine italiano ed europeo."),
+    "dates_day_first": ("Day first: {span}", "Giorno prima: {span}"),
+    "dates_month_first": ("Month first: {span}", "Mese prima: {span}"),
     "freq_help": ("If your data is more detailed than this (e.g. daily data viewed monthly), it gets combined "
                   "using the rule below.",
                   "Se i dati sono più dettagliati (es. giornalieri visti per mese), vengono combinati con la "

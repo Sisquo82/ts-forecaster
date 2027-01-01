@@ -17,7 +17,7 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
 | B2 | ~~Benchmark choice vs DFBP ch.10~~ **Confirmed 30 Dec 2026** (decision 110) | | | |
 | B3 | Live check with your real PJM file | You | 🟢 | Medium |
 | C1 | ~~Bug: "mirror" lasting changes~~ **Fixed 31 Dec 2026** (decision 111) | | | |
-| C2 | Known issue: very short daily files read as monthly | Session | 🟢 | Medium |
+| C2 | ~~Short daily files read as monthly~~ **Fixed 1 Jan 2027** (decision 112) | | | |
 | C3 | Excel report still uses the old dark blue | Session | 🟢 | Low |
 | D1 | "What if" scenarios | Interview first | 🔴 | Portfolio value: high |
 | D2 | Working-days option for monthly data | Interview first | 🟡 | Medium |
@@ -95,7 +95,7 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
   is planned.
 - **Result:** new method (decision 111); all "Done when" checks pass, and Torino now reads 6 May 2024 (was 8 May).
 
-### C2. Very short daily files read as monthly (known issue 3)
+### C2. Very short daily files read as monthly (known issue 3): ✅ fixed 1 Jan 2027 (decision 112)
 - **What:** a file with only days 1-12 of one month (e.g. 01/03 … 10/03) is read as monthly. You hit it on your
   first try with a hand-made file.
 - **How (proposal):** when both readings are valid and the file is short, prefer daily (nobody uploads 10 months as

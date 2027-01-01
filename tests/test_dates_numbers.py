@@ -105,7 +105,26 @@ def test_any_daily_series_any_style(start, n, style):
 @given(days, st.integers(3, 60), st.sampled_from(DATE_STYLES), st.sampled_from(["W-MON", "MS", "QS"]))
 def test_any_weekly_monthly_quarterly_series_any_style(start, n, style, freq):
     real = pd.date_range(start, periods=n, freq=freq)
-    assert (read_dates(real.strftime(style)).values == real.values).all()
+    texts = pd.Series(list(real.strftime(style)))
+    readings = core.date_readings(texts)
+    if readings:  # short file that fits both orders: the app asks, and the right reading must be offered
+        assert any((r.values == real.values).all() for r in readings.values())
+    else:
+        assert (read_dates(texts).values == real.values).all()
+
+
+@given(days, st.integers(3, 12), st.sampled_from(["%d/%m/%Y", "%m/%d/%Y"]), st.sampled_from(["D", "MS"]))
+def test_short_ambiguous_files_offer_the_right_reading(start, n, style, freq):
+    """Decision 112: when a short file fits both orders, the right reading is one of the two choices, and day
+    first (the Italian order) is the default."""
+    real = pd.date_range(start, periods=n, freq=freq)
+    texts = pd.Series(list(real.strftime(style)))
+    readings = core.date_readings(texts)
+    if readings:
+        assert (read_dates(texts).values == readings[True].values).all()  # default = day first
+        assert any((r.values == real.values).all() for r in readings.values())
+        if style == "%d/%m/%Y":
+            assert (read_dates(texts).values == real.values).all()  # Italian files: right without a click
 
 
 # ---- Formerly known issues 1 and 2 (fixed 23 Dec 2026, decision 72) --------------------------------------
@@ -121,9 +140,8 @@ def test_fixed_issue_2_whole_numbers_with_one_separator():
 # ---- Known issue found by Hypothesis (23 Dec 2026), waiting for a decision --------------------------------
 
 
-@pytest.mark.xfail(strict=True, reason="KNOWN ISSUE 3: daily dates covering only days 1-12 of one month "
-                   "(01/03/2024 ... 10/03/2024) are read as monthly. Truly ambiguous on such short files. "
-                   "Reported, waiting for a decision.")
-def test_known_issue_very_short_daily_file():
+def test_fixed_issue_3_very_short_daily_file():
+    """Formerly known issue 3 (fixed 1 Jan 2027, decision 112): an Italian file with days 1-10 of one month was
+    read as January to October. Now read day first, and the app offers the other reading too."""
     real = pd.date_range("2024-03-01", periods=10, freq="D")
     assert (read_dates(real.strftime("%d/%m/%Y")).values == real.values).all()

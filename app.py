@@ -415,6 +415,18 @@ with st.sidebar:
     c1.header(t("sb_columns"))
     guide_button("g_sb_columns", place=c2, compact=True)  # one guide entry per sidebar section (decision 101)
     date_col = st.selectbox(t("date_col"), date_cols, key=f"date_{k}")
+    # Short files whose dates fit two readings (01/03 ... 10/03: ten days in March, or January to October):
+    # ask which one is meant, day first preselected (decision 112). Longer files never show this.
+    readings = core.date_readings(raw[date_col])
+    if readings:
+        span = lambda d: (f"{d.min().day} {MONTHS[LANG][d.min().month - 1]} {d.min().year} … "
+                          f"{d.max().day} {MONTHS[LANG][d.max().month - 1]} {d.max().year}")
+        dayfirst = stable("radio", st, t("dates_two_ways"), [True, False], f"dfirst_{k}_{date_col}", default=True,
+                          format_func=lambda v: t("dates_day_first" if v else "dates_month_first",
+                                                  span=span(readings[v].dropna())),
+                          help=t("dates_two_ways_help"))
+        raw = raw.copy()  # the loaded file is cached: change a copy, not the original
+        raw[date_col] = readings[dayfirst]
     series_col = stable("selectbox", st, t("series_col"), [None] + cat_cols, f"scol_{k}",
                          default=cat_cols[0] if cat_cols else None,
                          format_func=lambda c: t("none_single") if c is None else c, help=t("series_col_help"))
@@ -451,7 +463,8 @@ with st.sidebar:
     c1.header(t("sb_time"))
     guide_button("g_sb_time", place=c2, compact=True)  # one guide entry per sidebar section (decision 101)
     guessed = core.guess_frequency(core.to_dates(raw[date_col]))
-    freq_label = stable("selectbox", st, t("freq"), core.FREQUENCIES, f"freq_{k}_{date_col}", default=guessed,
+    freq_key = f"freq_{k}_{date_col}" + (f"_{dayfirst}" if readings else "")  # new reading = fresh guess
+    freq_label = stable("selectbox", st, t("freq"), core.FREQUENCIES, freq_key, default=guessed,
                         format_func=lambda f: t(f"freq_{f}"), help=t("freq_help"))
     agg = stable("selectbox", st, t("agg"), core.AGGREGATIONS, f"agg_{k}", format_func=lambda a: t(f"agg_{a}"),
                  help=t("agg_help"))

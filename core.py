@@ -122,7 +122,37 @@ def to_number(col: pd.Series) -> pd.Series:
     return out.where(col.notna())
 
 
-def to_dates(col: pd.Series) -> pd.Series:
+def date_readings(col: pd.Series):
+    """Short files can fit two readings equally well: 01/03/2024 ... 10/03/2024 is ten days in March (day first)
+    or January to October (month first); nothing in the file tells them apart (decision 112). Returns
+    {True: day-first dates, False: month-first dates} in that case, so the user can choose; otherwise None.
+    Longer files never get here: the wrong reading jumps (e.g. 12 Jan, then 1 Jan of the next year)."""
+    if pd.api.types.is_datetime64_any_dtype(col) or pd.api.types.is_numeric_dtype(col):
+        return None
+    text = col.dropna().astype(str).str.strip()
+    if not len(text) or text.str.match(r"^\d{4}[-/.]").mean() > 0.8:  # year first: only one reading
+        return None
+    out = {}
+    for dayfirst in (True, False):
+        try:
+            out[dayfirst] = pd.to_datetime(col, errors="coerce", dayfirst=dayfirst)
+        except (ValueError, TypeError):
+            return None
+    both_full = all(r.notna().sum() == len(text) for r in out.values())
+    both_regular = all(_irregularity(r) < 0.15 for r in out.values())  # monthly gaps (28-31 days) still pass
+    differ = not out[True].dropna().equals(out[False].dropna())
+    return out if both_full and both_regular and differ else None
+
+
+def _irregularity(dates):
+    """How uneven the gaps between dates are (0 = perfectly even). Real data is regular; a wrong reading jumps."""
+    gaps = dates.dropna().drop_duplicates().sort_values().diff().dropna().dt.total_seconds()
+    return gaps.std() / gaps.mean() if len(gaps) > 1 and gaps.mean() > 0 else np.inf
+
+
+def to_dates(col: pd.Series, dayfirst: bool | None = None) -> pd.Series:
+    """Read a date column. dayfirst=None guesses; True / False forces the reading (the user's choice when
+    date_readings() finds two)."""
     if pd.api.types.is_datetime64_any_dtype(col):
         return col
     if pd.api.types.is_numeric_dtype(col):
@@ -134,13 +164,13 @@ def to_dates(col: pd.Series) -> pd.Series:
     # Try month-first (12/31/2024) and day-first (31/12/2024). Keep whichever reads more rows;
     # if both read everything (e.g. 01/02/2021 is valid either way), keep the one whose dates
     # are more evenly spaced: real data is regular, a wrong reading makes it jumpy.
-    def irregularity(dates):
-        gaps = dates.dropna().drop_duplicates().sort_values().diff().dropna().dt.total_seconds()
-        return gaps.std() / gaps.mean() if len(gaps) > 1 and gaps.mean() > 0 else np.inf
-
     text = col.dropna().astype(str).str.strip()
     if len(text) and text.str.match(r"^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}").mean() > 0.8:
         return pd.to_datetime(col, errors="coerce", format="mixed")  # year first: never day-first
+    if dayfirst is not None:
+        return pd.to_datetime(col, errors="coerce", dayfirst=dayfirst)
+    if date_readings(col):  # both fit equally well: day first, the Italian and European order (decision 112)
+        return pd.to_datetime(col, errors="coerce", dayfirst=True)
 
     best, best_key = pd.Series(pd.NaT, index=col.index), (0, False, -np.inf)
     for dayfirst in (False, True):
@@ -149,7 +179,7 @@ def to_dates(col: pd.Series) -> pd.Series:
         except (ValueError, TypeError):
             continue
         same_day = parsed.dropna().dt.day.nunique() == 1  # e.g. always the 1st: monthly data
-        key = (parsed.notna().sum(), same_day, -irregularity(parsed))
+        key = (parsed.notna().sum(), same_day, -_irregularity(parsed))
         if key > best_key:
             best, best_key = parsed, key
     if best.notna().mean() < 0.8:  # dates written in several different styles

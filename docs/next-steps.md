@@ -15,7 +15,7 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
 | A3 | Show the app to a first client or contact | You | 🟢 | Medium |
 | B1 | ~~Check the 🟡 book references~~ **Done 30 Dec 2026** (decision 110) | | | |
 | B2 | ~~Benchmark choice vs DFBP ch.10~~ **Confirmed 30 Dec 2026** (decision 110) | | | |
-| B3 | ~~Live check with the PJM hourly file~~ **Done 1 Jan 2027** on the same code (see B3) | | | |
+| B3 | ~~Live check with the PJM hourly file~~ **Done 1 Jan 2027**, live app included: same as before | | | |
 | C1 | ~~Bug: "mirror" lasting changes~~ **Fixed 31 Dec 2026** (decision 111) | | | |
 | C2 | ~~Short daily files read as monthly~~ **Fixed 1 Jan 2027** (decision 112) | | | |
 | C3 | ~~Excel report still uses the old blue~~ **Fixed 1 Jan 2027** | | | |
@@ -86,6 +86,8 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
   reachable from here). AEP at Medium: **10 events, 63 hours, same as before.** Forecast tab: no errors, Combination
   of top 3 best, 51.5% smaller error than the benchmark. All series: 12 series in 97 seconds, no errors, Total row
   and ABC-XYZ grid shown. Lasting changes: correctly "not checked on hourly data". **New finding: memory** (see C4).
+  **Then on the live Cloud app** (same day, after allowing its address in this project's environment): identical
+  results (10 events / 63 hours, 92.4% inside the band), All series in 136 seconds, no errors, no memory message.
 
 ## C. Known bugs and gaps
 
@@ -118,6 +120,7 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
   **860 MB** (measured 1 Jan 2027, fresh server). Streamlit Community Cloud gives an app between **690 MB and
   2.7 GB** ("as of February 2024", docs.streamlit.io, Manage your app → Resource limits). Over the limit, visitors
   see "😦 Oh no." until a reboot. Two visitors at once reached about 960 MB here.
+  The live app survived one visitor's full run on 1 Jan 2027; two or more at once are untested there.
 - **How (proposal):** measure which step uses the most (likely the 12 full hourly histories kept in the cache);
   options are limits on the cache (`max_entries`) or keeping less history per series. Interview first.
 - **Done when:** the same PJM run stays well under 690 MB, with AEP still 10 events / 63 hours.

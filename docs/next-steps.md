@@ -15,10 +15,11 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
 | A3 | Show the app to a first client or contact | You | 🟢 | Medium |
 | B1 | ~~Check the 🟡 book references~~ **Done 30 Dec 2026** (decision 110) | | | |
 | B2 | ~~Benchmark choice vs DFBP ch.10~~ **Confirmed 30 Dec 2026** (decision 110) | | | |
-| B3 | Live check with your real PJM file | You | 🟢 | Medium |
+| B3 | ~~Live check with the PJM hourly file~~ **Done 1 Jan 2027** on the same code (see B3) | | | |
 | C1 | ~~Bug: "mirror" lasting changes~~ **Fixed 31 Dec 2026** (decision 111) | | | |
 | C2 | ~~Short daily files read as monthly~~ **Fixed 1 Jan 2027** (decision 112) | | | |
 | C3 | ~~Excel report still uses the old blue~~ **Fixed 1 Jan 2027** | | | |
+| C4 | Memory: the PJM hourly file peaks at about 860 MB (Cloud guarantees only 690 MB) | Session | 🟡 | Medium |
 | D1 | "What if" scenarios | Interview first | 🔴 | Portfolio value: high |
 | D2 | Working-days option for monthly data | Interview first | 🟡 | Medium |
 | D3 | Lagged promotion effects | Needs a real file | 🟡 | Low |
@@ -81,6 +82,10 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
 - **How:** upload it on the live app; check the AEP region still shows about 10 events (63 hours) at Medium, and
   that nothing errors in the Forecast and All series tabs.
 - **Done when:** you report "same as before" or paste what changed.
+- **Result (1 Jan 2027):** run in this cloud session on the same code as the live app (Linux, the live site isn't
+  reachable from here). AEP at Medium: **10 events, 63 hours, same as before.** Forecast tab: no errors, Combination
+  of top 3 best, 51.5% smaller error than the benchmark. All series: 12 series in 97 seconds, no errors, Total row
+  and ABC-XYZ grid shown. Lasting changes: correctly "not checked on hourly data". **New finding: memory** (see C4).
 
 ## C. Known bugs and gaps
 
@@ -107,6 +112,15 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
   `#1F4E79`. Cosmetic only.
 - **How:** change `BLUE` in `report.py`, open a report in real Excel (lesson from decision 57), light and dark.
 - **Done when:** report and app share the same palette.
+
+### C4. Memory on a big hourly file
+- **What:** with the PJM file (12 series, 121,296 hours each), one visitor running every tab peaks at about
+  **860 MB** (measured 1 Jan 2027, fresh server). Streamlit Community Cloud gives an app between **690 MB and
+  2.7 GB** ("as of February 2024", docs.streamlit.io, Manage your app → Resource limits). Over the limit, visitors
+  see "😦 Oh no." until a reboot. Two visitors at once reached about 960 MB here.
+- **How (proposal):** measure which step uses the most (likely the 12 full hourly histories kept in the cache);
+  options are limits on the cache (`max_entries`) or keeping less history per series. Interview first.
+- **Done when:** the same PJM run stays well under 690 MB, with AEP still 10 events / 63 hours.
 
 ## D. Candidate features (ideas recorded, not promised)
 

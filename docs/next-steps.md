@@ -18,7 +18,7 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
 | B3 | Live check with your real PJM file | You | 🟢 | Medium |
 | C1 | ~~Bug: "mirror" lasting changes~~ **Fixed 31 Dec 2026** (decision 111) | | | |
 | C2 | ~~Short daily files read as monthly~~ **Fixed 1 Jan 2027** (decision 112) | | | |
-| C3 | Excel report still uses the old dark blue | Session | 🟢 | Low |
+| C3 | ~~Excel report still uses the old blue~~ **Fixed 1 Jan 2027** | | | |
 | D1 | "What if" scenarios | Interview first | 🔴 | Portfolio value: high |
 | D2 | Working-days option for monthly data | Interview first | 🟡 | Medium |
 | D3 | Lagged promotion effects | Needs a real file | 🟡 | Low |
@@ -102,7 +102,7 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
   10 rows). Interview first: confirm the rule.
 - **Done when:** the xfail test in `tests/test_dates_numbers.py` passes (pytest will flag it automatically).
 
-### C3. Excel report still uses the old dark blue
+### C3. Excel report still uses the old dark blue: ✅ fixed 1 Jan 2027 (`report.py` BLUE = 3B6EA5)
 - **What:** the app moved to the mid blue `#3b6ea5` in Phase 1; the report's headers and titles still use
   `#1F4E79`. Cosmetic only.
 - **How:** change `BLUE` in `report.py`, open a report in real Excel (lesson from decision 57), light and dark.

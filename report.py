@@ -13,7 +13,7 @@ from openpyxl.chart.series import SeriesLabel
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-BLUE = "1F4E79"
+BLUE = "3B6EA5"  # same mid blue as the app (history color, app.py)
 HEADER_FILL = PatternFill("solid", fgColor=BLUE)
 HEADER_FONT = Font(bold=True, color="FFFFFF")
 

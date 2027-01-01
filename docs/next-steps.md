@@ -124,6 +124,20 @@ Effort: 🟢 under 30 minutes · 🟡 a session · 🔴 several sessions, needs 
 - **How (proposal):** measure which step uses the most (likely the 12 full hourly histories kept in the cache);
   options are limits on the cache (`max_entries`) or keeping less history per series. Interview first.
 - **Done when:** the same PJM run stays well under 690 MB, with AEP still 10 events / 63 hours.
+- **Measured 1 Jan 2027** (one visitor, full PJM run: upload, Data analysis, Anomalies, Forecast, All series;
+  fresh server each time, peak memory):
+
+  | Setup | Run 1 | Run 2 | Earlier runs |
+  |---|---|---|---|
+  | Today's code | 819 MB | 710 MB | 694, 884 MB |
+  | Fast CSV reader (same table, 5x faster) | 701 MB | 822 MB | |
+  | Fast reader + `MALLOC_ARENA_MAX=2` | 697 MB | 754 MB | |
+
+  Where it goes: about 300 MB before any upload (libraries + sample), +350 MB on upload and first analysis,
+  then a spike of up to +150 MB while All series runs 12 hourly forecasts. Run-to-run noise (about ±100 MB) is
+  bigger than what either tweak saves (30 to 60 MB), so neither was kept. The live app handled the full run.
+  Open: leave as is (daily files, the usual case, use far less), or a bigger change (e.g. All series on hourly
+  data forecasting fewer series at a time), which needs an interview.
 
 ## D. Candidate features (ideas recorded, not promised)
 

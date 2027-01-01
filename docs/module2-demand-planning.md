@@ -149,3 +149,38 @@ widening the band by the planner's track record, multi-user.
 | Handoff section 11 | Module order, data contract, start rule | 🟢 |
 | Streamlit `st.login` | Sign-in | 🟢 checked in Streamlit 1.68 docstring, 30 Dec 2026 |
 | Database providers' free tiers | Where to store | 🟡 to check at build time |
+
+## 10. Second interview and build plan (1 Jan 2027): paused until the reader test
+
+**Decided by Francesco (decision 113):** test first with a real reader (`docs/first-reader-test.md`) · first version
+**with** sign-in and a database · forecast **by month** · a fourth gentle warning against counting promotions twice.
+
+**Gaps found in this design, to settle when building:**
+
+| Gap | Proposal |
+|---|---|
+| Section 6 doesn't store the benchmark forecast, but section 4 needs it (DFBP 12.2.4: keep every step's version) | Store the benchmark with the plan at sign-off |
+| Section 6 says no raw sales are stored, but monthly actuals are | Say so plainly in the privacy note |
+| The monthly number can differ from the daily one in the Forecast tab | One sentence on the screen explaining why |
+| How many months a plan covers | 3: with two years of history the app's own tests reach only 3 months ahead |
+| Visitors who won't sign in | Open question: let them try the sample, and ask for sign-in only to save |
+
+**Why by month** (scratch test, sample data, 3 shops × 3 quarters of 2024, monthly error as % of sales; without ARIMA,
+CES, MSTL, holidays and the out-of-stock column): by month **6.5%**, days added up **9.1%**, monthly benchmark
+**11.4%**. By month was closer in 7 of 9 cases; it lost twice, both on Torino, the shop with the lasting drop. Small
+test on invented data: a hint, not proof.
+
+**Fourth warning:** when the reason is "Promotion" and the model already uses a promotion column: "The model already
+knows about this promotion. Adjust only if this one is different." (DFBP 16.1 makes the same point about price.)
+
+**Build steps (proposed, waiting for Francesco's go-ahead):**
+
+| # | Step | Checked by |
+|---|---|---|
+| 0 | Reader test | The go rule in `docs/first-reader-test.md` |
+| 1 | Choose the database (EU, free tier, current limits), set up sign-in keys | One test plan saved and read back; a second account can't see it |
+| 2 | The maths: monthly forecast, adjustment, band, sign-off, value added | New tests with numbers worked out by hand |
+| 3 | The tab: adjust, reasons, four warnings | An adjustment without a reason can't be saved; each warning appears when it should |
+| 4 | Sign off, save, download | A signed-off plan can't be changed; the 12 contract columns are unchanged, the 10 new ones at the end |
+| 5 | Review with a ready-made last cycle, clearly labelled as invented | Value added matches the hand calculation |
+| 6 | Guide entries, English and Italian, light and dark | All 53 existing tests and the golden numbers unchanged; browser check |

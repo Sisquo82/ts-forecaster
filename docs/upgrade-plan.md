@@ -490,6 +490,10 @@ stays as the pilot (the outside reader hasn't answered yet; adjust in one pass i
     the reading changes (found on screen: it kept "monthly" and showed "only 1 time step"). Tests: known issue 3
     now passes; the weekly/monthly/quarterly brute-force test accepts "the right reading is offered" for ambiguous
     short files; a new brute-force test checks the default and the choice. Sample numbers identical.
+113. **Module 2: reader test first, then build** (Francesco, 1 Jan 2027, second interview). The start rule of decision
+     109 stays: no code until a first reader has used the app on their own file (`docs/first-reader-test.md`). When
+     built: sign-in and a database from the first version, forecast by month, and a warning against counting a
+     promotion twice. Measurements, gaps and build steps: `docs/module2-demand-planning.md`, section 10.
 
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.

@@ -558,6 +558,38 @@ base_sig = (data_id, date_col, value_col, series_col, tuple(factors), freq, agg,
 guide_tab, *tabs = st.tabs([t("tab_help"), t("tab_analysis"), t("tab_anom"), t("tab_forecast"), t("tab_all"),
                             t("tab_method")])
 
+# ---------------------------------------------------------------------------
+# Tab: Guide. Filled before the others: it is the first thing visitors see, and the forecasts take a while
+# ---------------------------------------------------------------------------
+with guide_tab:
+    st.markdown(HELP[LANG])
+    # "Walk me through": every guide entry in the order a visitor meets it (decision 107)
+    st.divider()
+    st.subheader(t("w_title"))
+    st.caption(t("w_caption", n=len(WALK)))
+    st.session_state.setdefault("walk_step", 0)
+
+    def walk_to(step):
+        st.session_state.walk_step = step % len(WALK)
+        st.session_state[f"walk_jump__{LANG}"] = st.session_state.walk_step
+
+    def walk_label(j):
+        place, key = WALK[j]
+        return f"{j + 1}. {t(place).split('· ')[-1]} · {GUIDE[key]['title'][0 if LANG == 'en' else 1]}"
+
+    jump_key = f"walk_jump__{LANG}"
+    st.selectbox(t("w_jump"), range(len(WALK)), index=st.session_state.walk_step, key=jump_key,
+                 format_func=walk_label, on_change=lambda: walk_to(st.session_state[jump_key]))
+    c1, c2, c3 = st.columns([1, 2, 1])
+    c1.button(t("w_prev"), key="walk_prev", on_click=walk_to, args=(st.session_state.walk_step - 1,),
+              disabled=st.session_state.walk_step == 0)
+    c2.caption(t("w_where", n=st.session_state.walk_step + 1, total=len(WALK),
+                 place=t(WALK[st.session_state.walk_step][0])))
+    c3.button(t("w_next"), key="walk_next", on_click=walk_to, args=(st.session_state.walk_step + 1,),
+              disabled=st.session_state.walk_step == len(WALK) - 1)
+    with st.container(border=True):
+        render_entry(GUIDE[WALK[st.session_state.walk_step][1]])
+
 
 def add_stockout_marks(fig, Pi=None):
     """Grey markers on periods that were out of stock: their values are estimates, not real sales.
@@ -1677,37 +1709,8 @@ with tabs[3]:
 
 
 # ---------------------------------------------------------------------------
-# Tab: Help
+# Tab: Method
 # ---------------------------------------------------------------------------
-with guide_tab:
-    st.markdown(HELP[LANG])
-    # "Walk me through": every guide entry in the order a visitor meets it (decision 107)
-    st.divider()
-    st.subheader(t("w_title"))
-    st.caption(t("w_caption", n=len(WALK)))
-    st.session_state.setdefault("walk_step", 0)
-
-    def walk_to(step):
-        st.session_state.walk_step = step % len(WALK)
-        st.session_state[f"walk_jump__{LANG}"] = st.session_state.walk_step
-
-    def walk_label(j):
-        place, key = WALK[j]
-        return f"{j + 1}. {t(place).split('· ')[-1]} · {GUIDE[key]['title'][0 if LANG == 'en' else 1]}"
-
-    jump_key = f"walk_jump__{LANG}"
-    st.selectbox(t("w_jump"), range(len(WALK)), index=st.session_state.walk_step, key=jump_key,
-                 format_func=walk_label, on_change=lambda: walk_to(st.session_state[jump_key]))
-    c1, c2, c3 = st.columns([1, 2, 1])
-    c1.button(t("w_prev"), key="walk_prev", on_click=walk_to, args=(st.session_state.walk_step - 1,),
-              disabled=st.session_state.walk_step == 0)
-    c2.caption(t("w_where", n=st.session_state.walk_step + 1, total=len(WALK),
-                 place=t(WALK[st.session_state.walk_step][0])))
-    c3.button(t("w_next"), key="walk_next", on_click=walk_to, args=(st.session_state.walk_step + 1,),
-              disabled=st.session_state.walk_step == len(WALK) - 1)
-    with st.container(border=True):
-        render_entry(GUIDE[WALK[st.session_state.walk_step][1]])
-
 with tabs[4]:  # how everything is calculated, with the book credit [decisions 24, 26]
     st.markdown(METHOD[LANG])
 

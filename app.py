@@ -554,8 +554,9 @@ if coarser and len(y_all) > core.window_steps(freq, core.WINDOW_YEARS[freq]):
 
 # What the results depend on: used for the All series cache and the forecast CSV's version id
 base_sig = (data_id, date_col, value_col, series_col, tuple(factors), freq, agg, fill, m, country, win_years)
-tabs = st.tabs([t("tab_analysis"), t("tab_anom"), t("tab_forecast"), t("tab_all"), t("tab_help"),
-                t("tab_method")])
+# The Guide comes first on screen (on trial, 2 Jan 2027); tabs[0] is still Data analysis, and Method stays last
+guide_tab, *tabs = st.tabs([t("tab_help"), t("tab_analysis"), t("tab_anom"), t("tab_forecast"), t("tab_all"),
+                            t("tab_method")])
 
 
 def add_stockout_marks(fig, Pi=None):
@@ -1678,7 +1679,7 @@ with tabs[3]:
 # ---------------------------------------------------------------------------
 # Tab: Help
 # ---------------------------------------------------------------------------
-with tabs[4]:
+with guide_tab:
     st.markdown(HELP[LANG])
     # "Walk me through": every guide entry in the order a visitor meets it (decision 107)
     st.divider()
@@ -1707,7 +1708,7 @@ with tabs[4]:
     with st.container(border=True):
         render_entry(GUIDE[WALK[st.session_state.walk_step][1]])
 
-with tabs[5]:  # how everything is calculated, with the book credit [decisions 24, 26]
+with tabs[4]:  # how everything is calculated, with the book credit [decisions 24, 26]
     st.markdown(METHOD[LANG])
 
 

@@ -554,7 +554,7 @@ if coarser and len(y_all) > core.window_steps(freq, core.WINDOW_YEARS[freq]):
 
 # What the results depend on: used for the All series cache and the forecast CSV's version id
 base_sig = (data_id, date_col, value_col, series_col, tuple(factors), freq, agg, fill, m, country, win_years)
-# The Guide comes first on screen (on trial, 2 Jan 2027); tabs[0] is still Data analysis, and Method stays last
+# The Guide comes first on screen (decision 114); tabs[0] is still Data analysis, and Method stays last
 guide_tab, *tabs = st.tabs([t("tab_help"), t("tab_analysis"), t("tab_anom"), t("tab_forecast"), t("tab_all"),
                             t("tab_method")])
 

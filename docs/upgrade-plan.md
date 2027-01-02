@@ -494,6 +494,9 @@ stays as the pilot (the outside reader hasn't answered yet; adjust in one pass i
      109 stays: no code until a first reader has used the app on their own file (`docs/first-reader-test.md`). When
      built: sign-in and a database from the first version, forecast by month, and a warning against counting a
      promotion twice. Measurements, gaps and build steps: `docs/module2-demand-planning.md`, section 10.
+114. **Guide is the first tab and the one the app opens on; Method stays last** (Francesco, 2 Jan 2027, after trying it
+     live). Streamlit fills tabs in code order, so the Guide's code must stay before the other tabs: placed after them,
+     it showed a blank page for over 12 seconds while the models ran.
 
 ## Phase 1: data analysis + forecast quality (check with you after)
 - **First:** the EDA module (decisions 33–44), with the season detection and demand class the models will use.
